@@ -59,6 +59,8 @@ The following Go skills MUST always load for Go-related work on this project:
 | Skill | Description |
 | --- | --- |
 | [cursor-plan-pipeline](skills/cursor-plan-pipeline) | Cursor Plan Mode 流水线：拷问 → think 审查清单 → CreatePlan；UI 批准后实现，再 check。仅在 Cursor 且需要 Plan Mode 闸口时使用。用户说 cursor-plan-pipeline、 Plan Mode 拷问落地、Cursor 里 grill 出计划时触发。Not for other runtimes (→ grill-and-think). Not for live incident 排障 (→ hunt). |
+| [entropy-governance](skills/entropy-governance) | 整个代码库的架构降熵：摸底热点与重复实现 → 选标准实现 → 迁完所有调用方 → 删旧实现 → 加机器防回归 → 独立复审，分批提交。支持 survey（只摸底）/ governance（默认）/ incremental。 用户说 entropy-governance、架构降熵、熵减治理、canonical implementation、规范归一、 codebase governance 时触发。Not for 快速试方向的原型或两个月内会整体替换的代码。 Not for live incident 排障 (→ hunt). |
+| [entropy-review](skills/entropy-review) | 对当前分支 / PR / 指定 commit 做只读的严格审查：正确性、安全性、兼容性、DevEx， 以及架构熵（平行实现、边界泄漏、复杂度增长）。由主线程并行拉起两个独立 reviewer， 再统一核验、去重、定级。也用于审查 entropy-governance 的单批改动（focus=governance-batch）。 用户说 entropy-review、熵审查、架构熵、governance-batch、平行实现、branch audit 时触发。 Not for thermo-nuclear / thermos 插件审查 (→ thermos)。 Not for live incident 排障 (→ hunt). Not for 通用代码风格或规范审查 (→ code-review). Not for git 考古 (→ git-semantic-search). |
 | [git-atomic-commit](skills/git-atomic-commit) | 生成原子化的 Git 提交——每个提交只包含一个逻辑变更（One logical change → One revertable commit），格式遵循与项目风格一致的 Conventional Commits。 Use when the user has multiple files or concerns to commit, needs to split a mixed index into atomic commits, or asks for Conventional Commits / 原子提交. Not for history rewriting or rebase (→ git-rebase-surgeon). Not for pickaxe / blame / bisect archaeology (→ git-semantic-search). |
 | [git-rebase-surgeon](skills/git-rebase-surgeon) | 带前置校验的安全 Git 历史重写。用于用户要求 rebase、squash 提交、与上游同步分支， 或重写历史时。Use when the user asks to rebase, squash commits, sync a branch with upstream, or rewrite history with a safety net and force-with-lease. Not for creating new atomic commits (→ git-atomic-commit). Not for pickaxe / blame / bisect archaeology (→ git-semantic-search). |
 | [git-semantic-search](skills/git-semantic-search) | Git 考古 —— 用 Pickaxe、Bisect、Blame 追溯代码何时被引入、删除或修改。 Use when the user asks who wrote a line, when a bug started, where a symbol came from, or needs archaeology of any code change. Not for generic git log browsing. Not for creating atomic commits (→ git-atomic-commit). Not for rebase or history rewriting (→ git-rebase-surgeon). |
@@ -239,7 +241,11 @@ These are not installed by `npx skills add`. Copy the `.md` files into `~/.curso
 ### Custom
 
 <!-- agents:custom:start -->
-*(none)*
+| Agent | Description |
+| --- | --- |
+| [entropy-architecture-reviewer](agents/entropy-architecture-reviewer.md) | 独立只读 reviewer：审查 diff 引入的架构熵——平行实现、权威来源偏离、模块边界泄漏、 复杂度增长、无价值抽象。由父 skill entropy-review 以 Task 拉起。 |
+| [entropy-correctness-reviewer](agents/entropy-correctness-reviewer.md) | 独立只读 reviewer：审查 diff 引入的业务 Bug、安全漏洞、兼容性回归、DevEx 破坏、 Feature Gate 泄漏。由父 skill entropy-review 以 Task 拉起。 |
+| [entropy-surveyor](agents/entropy-surveyor.md) | 只读摸底 Agent：为 entropy-governance 做热点、重复实现、并存技术方案、规范偏离的扫描， 返回带证据的候选清单。重扫描放在独立上下文里，避免撑爆主线程。由父 skill entropy-governance 以 Task 拉起。 |
 <!-- agents:custom:end -->
 
 ### Synced from upstream

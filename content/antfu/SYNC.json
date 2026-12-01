@@ -1,6 +1,6 @@
 {
-  "upstream_committed_sha": "4a6bb39e7b45e26402eb215393c51ccf5df1ca4c",
-  "upstream_committed_at": "2026-11-16T16:11:08+09:00",
+  "upstream_committed_sha": "0ecc25a6dcc805074133f7315fb6965450c70990",
+  "upstream_committed_at": "2026-11-27T09:36:06+09:00",
   "items_digest": "sha256:fc52cccd7ede773817c9874a1c31b8d5a50390b0eb8c1f2387acff32780a96c9",
   "items_changed_at": "2026-11-27T02:52:15.351Z",
   "items": [

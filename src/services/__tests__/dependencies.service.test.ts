@@ -47,11 +47,12 @@ const dependencies: Dependencies = {
 
 describe('buildItemIndex', () => {
   it('indexes mapped and custom items by kind', () => {
-    const { index } = buildItemIndex(repositories, customSkillNames)
+    const { index } = buildItemIndex(repositories, customSkillNames, ['custom-agent'])
 
     expect(index.skill.get('a-main')).toEqual({ kind: 'skill', repoKey: 'alpha' })
     expect(index.skill.get('custom-one')).toEqual({ kind: 'skill', repoKey: null })
     expect(index.agent.get('a-main')).toEqual({ kind: 'agent', repoKey: 'alpha' })
+    expect(index.agent.get('custom-agent')).toEqual({ kind: 'agent', repoKey: null })
     expect(index.rule.get('rule-one')).toEqual({ kind: 'rule', repoKey: 'alpha' })
     expect(index.command.size).toBe(0)
   })

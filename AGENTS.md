@@ -31,7 +31,7 @@ User-facing install catalog and bundles live in [README.md](README.md). Reposito
 └── meta.ts                 # repo keys, pins, mappings, transforms
 ```
 
-Synced skills land at `content/{repoKey}/skills/{name}/SKILL.md`. Hand-maintained skills stay under `content/custom/skills/{name}/`. Synced agents land at `content/{repoKey}/agents/{name}.md` (Cursor single-file subagent format). Synced rules and commands land at `content/{repoKey}/{rules,commands}/{name}.md` — copied verbatim, no frontmatter injection. Skill-bundled helper prompts under a skill's own `agents/` directory stay inside that skill.
+Synced skills land at `content/{repoKey}/skills/{name}/SKILL.md`. Hand-maintained skills stay under `content/custom/skills/{name}/`. Synced agents land at `content/{repoKey}/agents/{name}.md` (Cursor single-file subagent format). Hand-maintained agents stay under `content/custom/agents/{name}.md` (no `meta.ts` mapping; same orphan/deps exemption as custom skills). Synced rules and commands land at `content/{repoKey}/{rules,commands}/{name}.md` — copied verbatim, no frontmatter injection. Skill-bundled helper prompts under a skill's own `agents/` directory stay inside that skill.
 
 **发布面**（main）：release 把 content/ 扁平为 `skills/{name}/`、`agents/{name}.md`、`commands/{name}.md`、`rules/{name}.md` + 根级 `manifest.json`（`{ schema, sources: { <repoKey>+custom: 四类内容清单 + 上游同步信息 } }`；custom 无同步字段），再拼 README/LICENSE/deploy.yml。根级 `skills/` 是 skills CLI 原生发现位置，main 不带 skills.sh.json。同一物化管线由 `publish-tree.service.ts` 提供，release、prepare-site（Pages 面）与 `pnpm release:tree`（本地/CI 复核）三处共用。
 
@@ -75,7 +75,7 @@ Transforms are kebab-case names. Repo-level `transforms.skills` / `transforms.ag
 ## Working on this repo
 
 1. **Change what syncs** → edit `meta.ts` (`skills` / `agents` / `rules` / `commands` mappings, `tag` / `branch` / `commit` pins, `transforms`), then run `pnpm sync`.
-2. **Add a hand-maintained skill** → put it under `content/custom/skills/{name}/` with a `SKILL.md`; do not invent a fake upstream entry for it.
+2. **Add a hand-maintained skill** → put it under `content/custom/skills/{name}/` with a `SKILL.md`; do not invent a fake upstream entry for it. Hand-maintained agents go under `content/custom/agents/{name}.md` the same way.
 3. **Declare runtime dependencies** → add an entry to `dependencies.ts`; the `collection-connectivity` skill audits the whole record.
 4. **Add or adjust a skill pack** → edit `packs.ts` (named groups, skills only); `pnpm packs` validates members on next run.
 5. **Upstream with empty `skills`, `agents`, `rules`, and `commands`** → repo may be listed for future use; Sync skips that repo until a mapping exists. A repo with only one kind still syncs.

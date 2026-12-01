@@ -1,13 +1,13 @@
 {
-  "upstream_committed_sha": "2fc5e1459efbbf06d92c7306517c286bf12490cf",
-  "upstream_committed_at": "2026-11-26T02:23:55+01:00",
-  "items_digest": "sha256:649b76c9ae932baf191dc29d9df2ec265d2ffa65e12d503bef7b864dfdeaf3cb",
-  "items_changed_at": "2026-11-27T02:52:15.351Z",
+  "upstream_committed_sha": "d0a9235405a0e7878f6dc674679806d580fd5d8e",
+  "upstream_committed_at": "2026-12-01T04:03:58+01:00",
+  "items_digest": "sha256:47e6726f59cd32d9c140eb1b4c4f155b0acdf4e6096043fcc4b5efd3eb40f513",
+  "items_changed_at": "2026-12-01T03:17:18.201Z",
   "items": [
     {
       "kind": "skill",
       "name": "impeccable",
-      "digest": "sha256:5c19aa30f85b8b0b593c81629a564cd8f1897172e45ba626e001599d29284961"
+      "digest": "sha256:06aea3943f10ee320fbb065249e8b75aeddbd1f4539a0af4308ebf7a962a6137"
     },
     {
       "kind": "agent",

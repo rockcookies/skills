@@ -325,7 +325,7 @@ async function checkSyncManifests(
 
 /**
  * O1：meta.ts 映射与磁盘双向对齐——孤儿 dest（删了映射没删产物）、映射缺失
- * （映射了没同步）、未知 repoKey 目录。custom 技能不需要映射
+ * （映射了没同步）、未知 repoKey 目录。custom 技能与 custom agents 不需要映射
  */
 function checkOrphans(
   repositories: Record<string, RepositoryConfig>,
@@ -367,6 +367,7 @@ function checkOrphans(
     for (const m of config.commands ?? []) expectedCommands.add(`content/${repoKey}/commands/${m.name}.md`)
   }
   for (const f of agents) {
+    if (f.file.startsWith('content/custom/')) continue
     if (!expectedAgents.has(f.file)) {
       findings.push({
         rule: 'O1',
@@ -481,9 +482,13 @@ export async function check(input: CheckInput): Promise<CheckResult> {
 
   // D1 依赖声明可解析：复用 dependencies.service 的索引与解析，command 引用按设计悬空，豁免
   const customSkillNames = skills.filter((s) => s.vendor === 'custom').map((s) => s.name)
+  const customAgentNames = agents
+    .filter((a) => a.file.startsWith('content/custom/'))
+    .map((a) => a.name)
   const { index, duplicates }: { index: ItemIndex; duplicates: DuplicateNames } = buildItemIndex(
     input.repositories,
     customSkillNames,
+    customAgentNames,
   )
   const { unknownKeys, dangling } = resolveDependencyGraph(input.dependencies, index, duplicates)
   for (const u of unknownKeys) {

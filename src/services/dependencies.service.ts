@@ -60,12 +60,13 @@ function emptyDuplicates(): DuplicateNames {
 
 /**
  * Index every dest name by kind: mapped skills/agents/rules plus hand-maintained
- * custom skills. A name claimed by 2+ owners inside one kind (incl. custom vs mapped)
- * goes to duplicates instead of the index.
+ * custom skills and custom agents. A name claimed by 2+ owners inside one kind
+ * (incl. custom vs mapped) goes to duplicates instead of the index.
  */
 export function buildItemIndex(
   repositories: Record<string, RepositoryConfig>,
   customSkillNames: string[] = [],
+  customAgentNames: string[] = [],
 ): { index: ItemIndex; duplicates: DuplicateNames } {
   const owners: Record<SourceKind, Map<string, Set<string | null>>> = {
     skill: new Map(),
@@ -87,6 +88,7 @@ export function buildItemIndex(
     for (const mapping of config.commands ?? []) add('command', mapping.name, repoKey)
   }
   for (const name of customSkillNames) add('skill', name, null)
+  for (const name of customAgentNames) add('agent', name, null)
 
   const index = emptyIndex()
   const duplicates = emptyDuplicates()

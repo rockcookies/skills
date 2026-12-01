@@ -264,6 +264,27 @@ describe('check', () => {
     expect(o1[0]!.message).toContain('unknown vendor "ghost-vendor"')
   })
 
+  it('accepts hand-maintained custom agents without meta.ts mapping (O1/D1)', async () => {
+    const root = await createRoot()
+    await writeCleanFixture(root)
+    await mkdir(join(root, 'content', 'custom', 'agents'), { recursive: true })
+    await writeFile(
+      join(root, 'content', 'custom', 'agents', 'mine-agent.md'),
+      '---\nname: mine-agent\ndescription: Custom leaf\n---\n\nbody\n',
+    )
+    const dependencies: Dependencies = {
+      skills: { one: { agents: ['mine-agent'] } },
+      agents: { 'mine-agent': { skills: ['one'] } },
+      rules: {},
+      commands: {},
+    }
+
+    const result = await check(inputFor(root, { dependencies }))
+
+    expect(result.findings.filter((f) => f.severity === 'error')).toEqual([])
+    expect(result.agents.map((a) => a.name).toSorted()).toEqual(['agent-one', 'mine-agent'])
+  })
+
   it('flags mapped skills missing on disk (O1)', async () => {
     const root = await createRoot()
     await writeCleanFixture(root)
