@@ -15,10 +15,7 @@ import type { Dependencies } from './src/types'
 export const dependencies: Dependencies = {
   skills: {
     'grill-and-think': {
-      skills: ['grill-me', 'grill-with-docs', 'think', 'check', 'git-atomic-commit'],
-    },
-    'cursor-plan-pipeline': {
-      skills: ['grilling', 'domain-modeling', 'think', 'check', 'git-atomic-commit'],
+      skills: ['grilling', 'domain-modeling', 'think', 'check'],
     },
     thermos: {
       agents: ['thermo-nuclear-review-subagent', 'thermo-nuclear-code-quality-review-subagent'],
