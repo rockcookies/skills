@@ -24,8 +24,8 @@
       "rules": [],
       "commands": [],
       "repo": "https://github.com/antfu/skills",
-      "upstream_committed_sha": "4a6bb39e7b45e26402eb215393c51ccf5df1ca4c",
-      "upstream_committed_at": "2026-11-16T16:11:08+09:00",
+      "upstream_committed_sha": "0ecc25a6dcc805074133f7315fb6965450c70990",
+      "upstream_committed_at": "2026-11-27T09:36:06+09:00",
       "items_digest": "sha256:fc52cccd7ede773817c9874a1c31b8d5a50390b0eb8c1f2387acff32780a96c9",
       "items_changed_at": "2026-11-27T02:52:15.351Z"
     },
@@ -225,16 +225,20 @@
       "rules": [],
       "commands": [],
       "repo": "https://github.com/cursor/plugins",
-      "upstream_committed_sha": "b7b93c36be9bcc36a74db438e0fd385d660bc559",
-      "upstream_committed_at": "2026-11-26T01:04:53-08:00",
+      "upstream_committed_sha": "eb55343ae3a4756eb49fee9367d1e870992414b4",
+      "upstream_committed_at": "2026-11-30T14:23:52-06:00",
       "items_digest": "sha256:ff86bd278627134417fa068a3a39467c11c78d9e4f4f4b10d332788e50bcac70",
       "items_changed_at": "2026-11-27T02:52:15.351Z"
     },
     "custom": {
       "skills": [
         {
-          "name": "cursor-plan-pipeline",
-          "digest": "sha256:fe05f06bdf1ef1e5fe8e99a04bdf82c42e3e1e759e65da01288ddaba8299384e"
+          "name": "entropy-governance",
+          "digest": "sha256:353cea687fff5005119e43b2d66eaf113e67c0d532fef90833bdd0f66fe541dd"
+        },
+        {
+          "name": "entropy-review",
+          "digest": "sha256:0dd11d1d694d08f43f12f751cce91aa424a72a96046c28c60b92b08e6d8e004d"
         },
         {
           "name": "git-atomic-commit",
@@ -250,7 +254,7 @@
         },
         {
           "name": "grill-and-think",
-          "digest": "sha256:d48d70da69f687055d9742f5ad7fcb5235be3939731405be2cce2389263088c8"
+          "digest": "sha256:0cef8399eda2b0b47137831a26e0ee7adb1a961398221f267aa54b673ba37a94"
         },
         {
           "name": "hierarchical-agents-md",
@@ -281,7 +285,20 @@
           "digest": "sha256:78249573449594071ca71a08afd4d9fee6557956105655c6fb326c4078837925"
         }
       ],
-      "agents": [],
+      "agents": [
+        {
+          "name": "entropy-architecture-reviewer",
+          "digest": "sha256:4443cbd036f916f7ebe71ddf741d4833ca6eac709e40aa4dd353ac90f9bfb230"
+        },
+        {
+          "name": "entropy-correctness-reviewer",
+          "digest": "sha256:ef678e048f915ac57232eaa28be595358697e40a1831074102095cb848205e3f"
+        },
+        {
+          "name": "entropy-surveyor",
+          "digest": "sha256:e523e66f33360cbfe419597266f56cd45b118fc951c9a73e2292996bf86345a4"
+        }
+      ],
       "rules": [],
       "commands": []
     },
@@ -325,7 +342,7 @@
       "skills": [
         {
           "name": "impeccable",
-          "digest": "sha256:5c19aa30f85b8b0b593c81629a564cd8f1897172e45ba626e001599d29284961"
+          "digest": "sha256:06aea3943f10ee320fbb065249e8b75aeddbd1f4539a0af4308ebf7a962a6137"
         }
       ],
       "agents": [
@@ -353,10 +370,10 @@
       "rules": [],
       "commands": [],
       "repo": "https://github.com/pbakaus/impeccable",
-      "upstream_committed_sha": "2fc5e1459efbbf06d92c7306517c286bf12490cf",
-      "upstream_committed_at": "2026-11-26T02:23:55+01:00",
-      "items_digest": "sha256:649b76c9ae932baf191dc29d9df2ec265d2ffa65e12d503bef7b864dfdeaf3cb",
-      "items_changed_at": "2026-11-27T02:52:15.351Z"
+      "upstream_committed_sha": "d0a9235405a0e7878f6dc674679806d580fd5d8e",
+      "upstream_committed_at": "2026-12-01T04:03:58+01:00",
+      "items_digest": "sha256:47e6726f59cd32d9c140eb1b4c4f155b0acdf4e6096043fcc4b5efd3eb40f513",
+      "items_changed_at": "2026-12-01T03:17:18.201Z"
     },
     "lieflat-less-ai-tone": {
       "skills": [
@@ -394,17 +411,17 @@
         },
         {
           "name": "ip-check",
-          "digest": "sha256:a80dfacd0ea9ff0bd68f0d274edbbc684990ccfba6e208feed06689eb6ad664a"
+          "digest": "sha256:45bc4ce1e09d007f6eb484d87913658be2e435918d5e80302399a0dde03b7812"
         }
       ],
       "agents": [],
       "rules": [],
       "commands": [],
       "repo": "https://github.com/majiayu000/spellbook",
-      "upstream_committed_sha": "5b3c90b13410571bfd44c1d712af6f6259cea464",
-      "upstream_committed_at": "2026-11-23T15:56:20+08:00",
-      "items_digest": "sha256:958caceffe1cf7ac2d6acdb51815e9d020cc8986d0362e80a19cb20661d5f102",
-      "items_changed_at": "2026-11-27T02:52:15.351Z"
+      "upstream_committed_sha": "ad9384675409745830136cf0539d3146131b1082",
+      "upstream_committed_at": "2026-11-30T22:14:21+08:00",
+      "items_digest": "sha256:0e42e61521b995b239a3b608968aa81926de086cbb2a2e9c220365612c0f9a88",
+      "items_changed_at": "2026-12-01T03:17:20.541Z"
     },
     "mattpocock": {
       "skills": [
@@ -538,8 +555,8 @@
       "rules": [],
       "commands": [],
       "repo": "https://github.com/microsoft/playwright-cli",
-      "upstream_committed_sha": "dc5f4d5616ab5a28ded12fd7101a4d49bd59a820",
-      "upstream_committed_at": "2026-11-24T20:31:21Z",
+      "upstream_committed_sha": "bca79d3697a752a0b7fbfaeb09bcff18b9dab0a2",
+      "upstream_committed_at": "2026-11-30T15:36:14-07:00",
       "items_digest": "sha256:3cd20885bdbb8166769537d13a8f08ce6c8c62edcd69d7b2cf1c7c9c2ab6fcc9",
       "items_changed_at": "2026-11-27T02:52:15.351Z"
     },
@@ -882,8 +899,8 @@
       "rules": [],
       "commands": [],
       "repo": "https://github.com/vercel-labs/skills",
-      "upstream_committed_sha": "57217cf86ba38148a57af9e90d14a4c049558330",
-      "upstream_committed_at": "2026-11-17T09:58:01+09:00",
+      "upstream_committed_sha": "204afa81a6c726b402cf6631a8058af824b96837",
+      "upstream_committed_at": "2026-12-01T10:45:32+09:00",
       "items_digest": "sha256:3c33b1d6dbe7c65349efaedd4f880597d528ccbc8fda96ea520adceadbd13091",
       "items_changed_at": "2026-11-27T02:52:15.351Z"
     },
@@ -918,8 +935,8 @@
       "rules": [],
       "commands": [],
       "repo": "https://github.com/vercel-labs/agent-browser",
-      "upstream_committed_sha": "a67ba089fec5fbfec07346aebad11666463d9799",
-      "upstream_committed_at": "2026-11-25T23:28:06-03:00",
+      "upstream_committed_sha": "f70fe8d918b364ad735d5535c853893d15d32cdb",
+      "upstream_committed_at": "2026-11-30T14:53:44-03:00",
       "items_digest": "sha256:b2af49a7216d56ed2726ced343b0ca59a133237210fc77685f26d614487f8f97",
       "items_changed_at": "2026-11-27T02:52:15.351Z"
     },
