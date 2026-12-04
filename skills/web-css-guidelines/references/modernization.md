@@ -5,7 +5,7 @@
 对照旧时代 / 过时 CSS 写法与现代做法。本文件回答：还该不该用、换成什么、Tailwind v4 怎么写。
 
 - 当前基线：Tailwind v4（Safari 16.4+ / Chrome 111+ / Firefox 128+）。
-- 复核日期：**2026-11-05**。`✔复核` = 当日检索；`未逐项复核` = 既有知识；生产前以 MDN / caniuse 为准。`[验]` 核对过程见文末「复核记录」。
+- 复核日期：**2026-11-05**。`✔复核` = 已在 2026-11-05 前后检索核对；标「二手来源」或「未逐项复核」的条目需自行确认。`未逐项复核` = 既有知识、未检索；生产前以 MDN / caniuse 为准。`[验]` 核对过程见文末「复核记录」。
 - 分类：**🔄 现代化替换**｜**🗑️ 丢弃**｜**✅ 保留**｜**⚖️ 立场调整**。
 
 ---
@@ -84,7 +84,7 @@
 | 纯 `vw` 布局 | `clamp(MIN, … + vw, MAX)` | `text-[clamp(...)]` | |
 | `-webkit-min-device-pixel-ratio` | `min-resolution: 2dppx` | `[@media(min-resolution:2dppx)]:` | |
 | 按设备断点 / 全局媒体查询调组件 | 容器查询 | `@container` + `@md:` | 组件级响应 |
-| 过渡 `all` / 正延时交错 | 指定属性 / 负延时 | `transition-[opacity,transform]` / `[animation-delay:-0.3s]` | |
+| 过渡 `all` / 正延时交错 | 指定属性 / 负延时 | `transition-transform` / `transition-[opacity,translate,scale]` / `[animation-delay:-0.3s]` | |
 
 ---
 

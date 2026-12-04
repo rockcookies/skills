@@ -19,7 +19,7 @@ useEffect(() => {
 
 标准：读 JSX 时是否还要在脑子里求值。
 
-- 可以留在 JSX 里：单次可选链、简单三元、一个 `&&` 守卫、`label ?? 'Untitled'`。
+- 可以留在 JSX 里：单次可选链、简单三元、一个 `&&` 守卫（条件须为布尔；值可能为 `0`/`NaN` 等 falsy 时改三元，见 `react-best-practices`）、`label ?? 'Untitled'`。
 - 必须上提：多步数组变换、嵌套三元、`map` 内的业务分支。
 
 React 把派生值放在组件体里，不在 JSX 里写多步表达式。示例见 `examples.md`。

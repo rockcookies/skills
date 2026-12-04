@@ -46,3 +46,6 @@
 | P-013 | codebase-audit · quick 模式、台账 diff、refuted 附录、技术栈模式表 | 分档与可信度 | workflow + stacks | tiers.md 的 S 档；ledger.md；dismissed；stacks.md | merged |
 | P-014 | how / why / architect / arena / blast-radius / interrogate / tdd / correct | 只依赖 principle-*，需自包含 | workflow | playbooks.md（内置要点，以原文为准） | merged |
 | P-015 | tokei | 用代码行而不是文件数来量规模与分档 | probe + automate | entropy.mjs `plan`（含无 tokei 的回退） | merged |
+| P-016 | pstack · principle-* 叶子（24 个，上游 `pstack/skills`） | 只导入 principle，原样引用 | automate | `dependencies.ts` 声明这 24 个叶子（`content/cursor-plugins/skills/`），安装时一并装上；`entropy.mjs` 的 lock 对照与回执 | merged |
+| P-017 | pstack · poteto-mode 的 Harness 做法（按宿主映射能力、缺能力就跳过并留一行说明） | 工具无关 | workflow | `references/hosts.md`；`meta.host_degraded` | merged |
+| P-018 | 对本技能的审计（2026-12-04） | read 自报、`--same` 不迁键、partial 自填、证据自报、build-the-lever 分类 | automate + verdict-rule | 读取回执、rekey、`partial_reasons`、证据核对、`build-the-lever` → process；`evals/smoke.mjs` 覆盖 | merged |

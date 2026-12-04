@@ -40,19 +40,19 @@ metadata:
 
 ## 模式
 
-- **Coding**：写新代码时按速查表与对应 references 组织。
-- **Review**：只找工具抓不到的问题：布尔裸名、`handleClick`、`utils`、数字枚举当真实零值、概念名不一致、文件命名与仓约定不符，以及过深嵌套、墙式条件、单调用者包装、JSX 里的复杂表达式、复述型注释。按「审查输出」汇报。
-- **Audit**：全库审查按关注点分组（命名、控制流与函数、UI 与 JSX、文件组织、注释），可并行扫描后合并去重。
+- **Coding**：写新代码时按速查表与对应 references 组织。完成判据：代码通过仓内 typecheck / lint / test，且速查表与对应 reference 的规则逐条满足。
+- **Review**：只找工具抓不到的问题：布尔裸名、`handleClick`、`utils`、数字枚举当真实零值、概念名不一致、文件命名与仓约定不符，以及过深嵌套、墙式条件、单调用者包装、JSX 里的复杂表达式、复述型注释。按「审查输出」汇报。完成判据：每条发现含 `文件:行`、对应规则、最小修改，按「审查输出」的顺序排。
+- **Audit**：全库审查按关注点分组（命名、控制流与函数、UI 与 JSX、文件组织、注释），可并行扫描后合并去重。完成判据：五个关注点各出结论（含「无」），合并去重后按「审查输出」汇报。
 
 ## 速查表（命名摘要）
 
-速查表是摘要，不是独立的规则源。通用命名由 `references/naming-core.md` 定义，文件命名由 `references/naming-files.md` 定义，React 专属命名由 `references/naming-react.md` 定义。速查表与各 reference 保持一致，不得产生额外或相反的规则；修改规则先改 reference，再同步本表。
+速查表是摘要，不是独立的规则源。通用命名由 `references/naming-core.md` 定义，文件命名由 `references/naming-files.md` 定义，React 专属命名由 `references/naming-react.md` 定义。速查表与各 reference 保持一致，不得产生额外或相反的规则；修改规则先改 reference，再同步本表。本表只列最常命中的项；禁令与例外的全集以对应 reference 为准。
 
 | 元素 | 约定 | ✓ | ✗ |
 |------|------|---|---|
 | 变量、函数、方法 | `camelCase` | `fetchUser` | `FetchUser` |
 | 类、接口、类型 | `PascalCase`；接口无 `I` 前缀 | `Repository` | `IRepository` |
-| 顶层不可变常量 | `SCREAMING_SNAKE_CASE`，按**角色**命名；局部 `const` 用 `camelCase` | `MAX_RETRY_COUNT` | `THREE` |
+| 顶层常量 | `SCREAMING_SNAKE_CASE`，按**角色**命名；局部 `const` 用 `camelCase` | `MAX_RETRY_COUNT` | `THREE` |
 | 类内私有字段 | `#camelCase`；仓已用 `private` 关键字则跟仓 | `#token` | `_token` |
 | 布尔变量/参数/字段/prop | `is`/`has`/`can`/`should` 前缀 | `isReady` | `active` |
 | 类型守卫（`x is T`） | `isX` / `hasX` | `isUser` | `checkUser` |
@@ -63,10 +63,10 @@ metadata:
 | 离散状态 | string union 或 `as const` 对象 | `'pending' \| 'paid'` | 数字 `enum` |
 | 事件处理器 | 按**动作**命名 | `saveUserData` | `handleClick` |
 | 文件名结构 | `concept[.role].ext`；`-` 分隔概念单词，`.` 分隔语义角色 | `create-user.command.ts` | `create-user-command.ts` |
-| 非组件模块文件 | `kebab-case` + 可选角色点后缀 | `user.api.ts`、`format-date.ts` | `user-api.ts`、`utils.ts` |
+| 非组件模块文件 | `kebab-case` + 可选角色点后缀 | `user.api.ts`、`format-date.ts` | `user-api.ts`、`utils.ts`、`order.helpers.ts` |
 | 业务概念 | 同一领域边界内一个词 | `user` 全库统一 | 同一上下文 `user`/`account`/`person` 混用 |
 
-React 专属的文件名、props、测试后缀等见对应 references，这里不重复。
+React 专属的文件名、props 见 `naming-react.md`；测试文件名与目录见 `naming-files.md`，这里不重复。
 
 ## 审查输出
 

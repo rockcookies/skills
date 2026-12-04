@@ -1,53 +1,46 @@
 ---
 name: git-atomic-commit
 description: >-
-  生成原子化的 Git 提交——每个提交只包含一个逻辑变更（One logical change → One
-  revertable commit），格式遵循与项目风格一致的 Conventional Commits。
-  Use when the user has multiple files or concerns to commit, needs to split a
-  mixed index into atomic commits, or asks for Conventional Commits / 原子提交.
-  Not for history rewriting or rebase (→ git-rebase-surgeon). Not for pickaxe /
-  blame / bisect archaeology (→ git-semantic-search).
+  把一批改动拆成多个原子提交，每个提交只含一个可独立回退的逻辑变更，提交信息遵循项目
+  既有风格（优先 Conventional Commits）。用户要一次提交多个文件或多个关注点、暂存区混了
+  多个逻辑、或点名原子提交 / Conventional Commits 时使用。
+  Not for 重写已推送历史（→ git-rebase-surgeon）。Not for 追溯符号或回归来源（→ git-semantic-search）。
 when_to_use: >-
-  原子提交, 拆 commit, 多个改动一起提交, Conventional Commits, 暂存区混了多个逻辑,
-  按逻辑拆分提交
+  拆 commit, 按逻辑拆分提交
 user-invocable: true
 metadata:
   author: rockcookies
   version: 3.0.0
 ---
 
-**范围：** 制造历史（commit）。不重写已推送历史（→ `git-rebase-surgeon`）。不追溯符号/回归来源（→ `git-semantic-search`）。
-
-**核心 invariant：** One logical change → One revertable commit。
-
 # Git 原子提交
 
 将一批改动拆分为多个原子提交，每个提交只做一件事，并写出符合规范的 Conventional Commit。
+
+**范围：** 制造历史（commit）。不重写已推送历史（→ `git-rebase-surgeon`）。不追溯符号/回归来源（→ `git-semantic-search`）。
+
+**核心 invariant：** One logical change → One revertable commit。
 
 ## Preconditions
 
 不满足则停止，不进入 Plan：
 
 1. 在 git 仓库内：`git rev-parse --is-inside-work-tree`
-2. 记录 `ORIGINAL_HEAD=$(git rev-parse HEAD)`
+2. 记录 `ORIGINAL_HEAD`：`git rev-parse HEAD`
 3. 识别分支：`git rev-parse --abbrev-ref HEAD`
    - detached HEAD → 提示用户，确认是否仍要继续提交
 4. 无进行中操作：`.git/MERGE_HEAD`、`.git/rebase-merge`、`.git/rebase-apply`、`.git/CHERRY_PICK_HEAD`、`.git/BISECT_LOG` 任一存在 → 停止，先处理完当前操作
-5. 解析 upstream（可选）：`git rev-parse --abbrev-ref --symbolic-full-name @{u}`
-   - 失败 → 记 `no upstream configured`，**不当作失败**
-6. 受保护分支（`main` / `master` / `develop` / `release/*`）→ 提示一次，等待确认后再继续
+5. 受保护分支（`main` / `master` / `develop` / `release/*`）→ 提示一次，等待确认后再继续
+
+**shell 状态不跨命令存活：** 本文件里的 `ORIGINAL_HEAD`、patch 路径只是记号。每一步用命令重新取值（`git rev-parse HEAD`、`git rev-parse --abbrev-ref HEAD`），不要指望上一条命令里赋的变量还在。临时 patch 写进系统临时目录，不写死 `/tmp`。
 
 ### NEVER
 
 - `git reset --hard`（除非用户对某个 backup 明确确认恢复）
 - `git clean -fd`
-- `git push --force`（无 lease）
-- 未 fetch 且未记录 expected remote SHA 的 `--force-with-lease`
 - `--no-verify` / 绕过 hooks
 - 丢弃无关工作区改动
-- 用 ours/theirs 自动解冲突
 - `git add -p`（交互式；改用 `git apply --cached`）
-- 会打开编辑器的 `git rebase -i`
 
 ## Plan
 
@@ -114,8 +107,6 @@ git log -30 --pretty=format:"%s"
 
 ### 6. 展示计划
 
-**Direct 模式：**
-
 ```
 === 提交计划 ===
 
@@ -126,25 +117,10 @@ git log -30 --pretty=format:"%s"
 [2/2] test(auth): add validator unit tests
   - tests/auth/validator.test.ts  (new, index)
 
-工作区未暂存 / untracked：保持不动（除非用户确认进入 Plan 模式一并处理）
-
 是否按此计划提交？[y/n]
 ```
 
-**Plan 模式：**
-
-```
-=== 暂存计划 ===
-
-[1/2] feat(auth): add login validation
-  - src/auth/validator.ts
-  - src/auth/types.ts
-
-[2/2] test(auth): add validator unit tests
-  - tests/auth/validator.test.ts
-
-是否按此计划暂存并提交？[y/n]
-```
+Direct 模式在末尾追加一行：`工作区未暂存 / untracked：保持不动（除非用户确认进入 Plan 模式一并处理）`。Plan 模式把标题换成 `=== 暂存计划 ===`、问题换成「是否按此计划暂存并提交？」。
 
 用户确认前不执行任何 mutation。
 
@@ -156,11 +132,13 @@ git log -30 --pretty=format:"%s"
 
 ```bash
 git diff --unified=0 -- <path>   # 或 git diff --cached --unified=0
-# 构造仅含目标 hunk 的 patch 文件
-git apply --cached /tmp/group-N.patch
+# 构造仅含目标 hunk 的 patch 文件（放系统临时目录）
+git apply --cached --unidiff-zero <patch>
 git diff --cached --stat
 git diff --cached
 ```
+
+`--unified=0` 生成的 patch 没有上下文行，而 `git apply` 默认要求至少一行上下文；不加 `--unidiff-zero` 会直接失败。
 
 **完成标准：** `git diff --cached` 与计划中该组内容一致。不匹配则停止（计入 Failure Recovery），不 `reset --hard`。
 
@@ -168,7 +146,7 @@ git diff --cached
 
 ### Direct：同文件 staged + unstaged 混合
 
-1. 保存当前 index：`git diff --cached > /tmp/index-snapshot.patch`
+1. 保存当前 index：`git diff --cached > <系统临时目录>/index-snapshot.patch`，记下路径（Failure Recovery 要用）
 2. 确认工作区是否已包含全部 index 内容（对比 `git diff --cached` 与工作区）
 3. 若工作区已覆盖 index：`git reset`（mixed，默认）清空 index，再按组 `git apply --cached` 逐组提交；每组提交后工作区未纳入的 hunk 保持未暂存
 4. 若 index 有工作区没有的 hunk → **停止**，向用户说明，等确认后再继续（不可擅自丢弃 index 或 worktree）
@@ -184,14 +162,10 @@ git diff --cached --stat
 
 `--check` 捕获 trailing whitespace 与冲突标记（`<<<<<<<` 等）。失败则停止，不 commit。
 
-然后：
+然后把消息写进文件再提交（heredoc 在 cmd / PowerShell 下不可用）：
 
 ```bash
-git commit -m "$(cat <<'EOF'
-<message>
-
-EOF
-)"
+git commit -F <消息文件>
 ```
 
 **任何 commit 失败（hook / lint / test / editor）→ 立即停止后续分组。** 运行 `git status` 与 `git diff --staged` 诊断；不跳过、不 `--no-verify`、不自动 restore 无关改动。
@@ -218,3 +192,5 @@ git status --short
 3. 停止并报告现状（含 `git status`、`ORIGINAL_HEAD`）
 
 任何命令失败：立刻 `git status`，不吞错，不继续下一组。
+
+需要把 index 恢复成 Direct 混合场景开始时的样子：`git apply --cached <index-snapshot.patch>`，仅在用户确认后执行。

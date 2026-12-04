@@ -18,7 +18,7 @@ metadata:
 
 **范围：** CSS 布局、层叠、文本、变量主题、响应式性能与视觉效果的可执行规则；默认 Tailwind v4。仓内 `AGENTS.md`、本地约定与相邻代码优先。类名命名见 `web-code-style`。
 
-规则标记：`[补]` = 基线外补充；`[验]` = 使用前用 MDN / caniuse 复核；`✔复核` = 已于 2026-11-05 核对（见 `references/modernization.md` 文末）。
+规则标记：`[补]` = 基线外补充；`[验]` = 使用前用 MDN / caniuse 复核；`✔复核` = 已在 2026-11-05 前后检索核对，标「二手来源」或「未逐项复核」的条目需自行确认；`未逐项复核` = 既有知识、未检索（见 `references/modernization.md` 文末）。
 
 ## 1. 工作方式
 
@@ -52,25 +52,25 @@ metadata:
 
 ## 4. 核心规则速查
 
-详细解释、反例和例外在对应 reference 里，ID 可直接检索。本表是缓存；改规则先改 reference，再同步本表。
+详细解释、反例和例外在对应 reference 里，ID 可直接检索。本表是缓存；改规则先改 reference，再同步本表。ID 前缀对应文件：`L`=layout-sizing · `S`=stacking-hiding · `T`=inline-text · `V`=variables-theming · `R`=responsive-performance · `E`=visual-effects。
 
 | ID | 规则 | Tailwind v4 |
 |---|---|---|
 | L-01 | 块级元素不写宽度，靠流铺满；要限宽用 `max-width` | 省略 `w-*`；`max-w-prose` |
-| L-03 | flex/grid 子项内容溢出：补 `min-width:0` | `min-w-0` |
+| L-03 | flex/grid 子项内容溢出：补 `min-width:0` `[补]` | `min-w-0` |
 | L-04 | 居中：先 grid/flex；绝对定位用 `inset-0 + m-auto + fit-content`；不占用 `transform` | `grid place-items-center` / `absolute inset-0 m-auto size-fit` |
 | L-05 | **无依赖绝对定位**（不写方位值，原地悬浮）；覆盖用对立方位/`inset-0`，不用 `width/height:100%`；`relative` 只挂最小容器 | `absolute -mt-1.5 ml-0.5` / `absolute inset-0` |
 | L-07 | `flex:1` ≡ `1 1 0%`（basis 不是 auto）；防挤压用 `flex:none` | `flex-1` / `flex-none` / `shrink-0` |
-| L-08 | 一维用 flex，二维、列数不定、末行对齐用 grid；间距用 `gap` | `flex gap-4` / `grid gap-4` |
+| L-08 | 一维用 flex，二维、列数不定、末行对齐用 grid；间距用 `gap` `[补]` | `flex gap-4` / `grid gap-4` |
 | L-09 | 响应式卡片：`repeat(auto-fit, minmax(min,1fr))`；`fr` 只能当 `minmax` 第二参 | `grid-cols-[repeat(auto-fit,minmax(220px,1fr))]` |
-| L-10 | sticky 不动，查三件事：祖先 overflow、父容器等高、是否同容器 | `sticky top-0`；祖先 `overflow-clip` |
-| L-11 | 清浮动/阻断 margin 合并/自适应栏用 `flow-root`；float 只用于文字环绕 | `flow-root` |
-| L-13 | 整屏高度用 `dvh/svh`，不用 `100vh`；`height:100%` 需要高度链，否则换 flex/grid | `min-h-dvh` |
+| L-10 | sticky 不动，查三件事：祖先 overflow、父容器等高、是否同容器 `[补]` | `sticky top-0`；祖先 `overflow-clip` |
+| L-11 | 清浮动/阻断 margin 合并/自适应栏用 `flow-root`；float 只用于文字环绕 `[补]` | `flow-root` |
+| L-13 | 整屏高度用 `dvh/svh`，不用 `100vh`；`height:100%` 需要高度链，否则换 flex/grid `[补]` | `min-h-dvh` |
 | S-03 | z-index 无效先找**结界**（层叠上下文）；主动创建用 `isolation:isolate` | `isolate` |
 | S-04 | 页面主体 z-index ≤ 2；浮层用统一层级变量，不搞 999 军备竞赛 | `z-(--z-modal)` / 自定义 `z-modal` |
-| S-07 | 模态/浮层优先用 `<dialog>`、Popover（进 top layer，不吃 z-index） | `backdrop:bg-black/50` / `open:` |
-| S-09 | 隐藏要选语义：不占位 `hidden`、占位 `invisible`、读屏可达 `sr-only`、可点 `opacity-0` | 见 stacking-hiding |
-| S-10 | 展开收起：`grid-template-rows: 0fr → 1fr`，不用魔法数 `max-height` | `grid grid-rows-[0fr] data-open:grid-rows-[1fr]` |
+| S-07 | 模态/浮层优先用 `<dialog>`、Popover（进 top layer，不吃 z-index） `[补]` | `backdrop:bg-black/50` / `open:` |
+| S-09 | 隐藏要选语义：不占位 `hidden`、占位 `invisible`、读屏可达 `sr-only`、可点 `opacity-0` | `hidden` / `invisible` / `sr-only` / `opacity-0` |
+| S-10 | 展开收起：`grid-template-rows: 0fr → 1fr`，不用魔法数 `max-height` `[补]` | `grid grid-rows-[0fr] data-open:grid-rows-[1fr]` + 子项 `min-h-0 overflow-hidden` |
 | T-01 | 图片/图标下方多几像素 → **strut**；块状化最干净 | `block`（Preflight 已对 img/svg 等设置） |
 | T-02 | 全局行高只用数值（不用 `%` / `em`） | `leading-normal` / `leading-relaxed` |
 | T-06 | 单行省略三件套缺一不可；多行用 line-clamp | `truncate` / `line-clamp-3` |
@@ -78,14 +78,14 @@ metadata:
 | V-01 | 要生成工具类的 token 放 `@theme`；运行时变量放 `:root` | `@theme { --color-brand: … }` |
 | V-02 | `var()` 的 fallback 只救「一定无效」；不要 `var(--n)px` 拼单位 | `w-[calc(var(--n)*1px)]` |
 | V-05 | 变量要过渡/动画，必须 `@property` 注册类型 | 原生 CSS；`[transition:--c_.3s]` |
-| V-06 | 深色模式：变量 + `dark:` 变体，不为每个元素手写两套 | `@custom-variant dark (…)` |
+| V-06 | 深色模式：变量 + 变体；推荐语义变量 + `@theme inline`，可完全不用 `dark:` 逐个覆盖 | `@custom-variant dark (…)` |
 | R-02 | 流式字号/宽度用 `clamp(MIN, 基准 + 斜率·vw, MAX)`；不用全站纯 vw | `text-[clamp(1rem,.8rem+1vw,1.5rem)]` |
 | R-04 | 安全区：`viewport-fit=cover` + `env(safe-area-inset-*)` | `pb-[max(1rem,env(safe-area-inset-bottom))]` |
 | R-09 | 弹层滚动穿透 `overscroll-behavior: contain`；锚点留白 `scroll-margin` | `overscroll-contain` / `scroll-mt-20` |
 | R-10 | 长列表 `content-visibility:auto` 必配 `contain-intrinsic-size` | 自定义 `content-auto` |
-| R-12 | 过渡写明属性，不写 `transition-all`；v4 的位移/缩放是独立属性，别只写 `transform`；负延时做交错 | `transition-[opacity,translate,scale]` / `transition-transform` |
+| R-12 | 过渡写明属性，不写 `transition-all`；`transition` 工具类自带常用属性，够用即用；v4 的位移/缩放是独立属性，别只写 `transform`；负延时做交错 | `transition-[opacity,translate,scale]` / `transition-transform` |
 | E-01 | CSS 渐变 0deg = 向上、顺时针为正；用 `to 方位` 绕开角度直觉 | `bg-linear-to-br` / `bg-linear-45` |
-| E-02 | 毛玻璃 = 半透明底色 + `backdrop-filter`，缺底色看不出效果 | `bg-white/20 backdrop-blur-md` |
+| E-02 | 毛玻璃 = 半透明底色 + `backdrop-filter`，缺底色看不出效果 | `bg-white/80 supports-[backdrop-filter]:bg-white/20 supports-[backdrop-filter]:backdrop-blur-md` |
 | E-05 | mask 决定「哪里可见」，clip-path 决定「什么形状」；被裁区域不可交互 | `[clip-path:inset(0_round_10px)]` |
 | E-15 | `pointer-events:none` 不拦键盘；真禁用用 `disabled` / `inert` | `pointer-events-none` |
 
@@ -98,7 +98,7 @@ metadata:
 - `transition: all`、对 `display` 指望老式 transition → 写明属性；离散过渡用 `allow-discrete`（R-12/S-11）
 - 用 `100vh` 做移动端整屏高度 → `dvh` / `svh`（L-13）
 - `html{font-size:62.5%}` 或 100px 根字号 → 保持 16px（T-11）
-- 全局 `word-break: break-all` → 按语言选换行策略（T-07）
+- 全局 `word-break: break-all` → 仅对动态内容的特定容器使用（T-07）
 - `margin` / `top` / `left` 做动画 → 只碰 `transform` / `opacity`
 - `-9999em` 缩进藏文字 → `sr-only`（T-05）；手写 `-webkit-` / `-moz-` / `-ms-` 前缀 → 交给构建工具
 - 把重要文本放进 `content` → 放进真实 DOM（可选中、读屏可达）
@@ -114,7 +114,7 @@ metadata:
 6. 交互：focus 样式可见吗？`hover:` 动效在触屏上是否无害？
 7. 动画：只动 transform/opacity？是否尊重 `prefers-reduced-motion`？
 8. 颜色/间距是否走 token（`@theme` 或语义变量），而不是散落的魔法值？
-9. 用到 `[验]` 标记的新特性时，是否加了 `@supports` 或有无降级也可接受？
+9. 用到 `[验]` 标记的条目时，是否按该条给出的替代写法处理，或有无降级也可接受？
 10. 有没有残留旧写法？对照 `references/modernization.md`。
 
 ## 7. 基线与兼容性

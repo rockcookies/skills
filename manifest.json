@@ -234,15 +234,15 @@
       "skills": [
         {
           "name": "codebase-entropy-audit",
-          "digest": "sha256:9e43ea2b59200ff89d08e55e2bbd14c537d7460c7104640e88d4bb8220fe34e6"
+          "digest": "sha256:fa1d44b38667961de05a6748ea3defda571efe4bd856168138905f8ac4b962f4"
         },
         {
           "name": "git-atomic-commit",
-          "digest": "sha256:600e73d20eadb9673cc0651ea151fd4b3142110af7b90357ceebefb0b18bcf47"
+          "digest": "sha256:52858dc1c2415a09fcf0f1b424a838ab228b71c9ad03fb5e30bbdb9f758eb091"
         },
         {
           "name": "git-rebase-surgeon",
-          "digest": "sha256:3c18a29e7ff857374c9560d7b47ca7830587bab513f8ba68b0eb6366e51aee2c"
+          "digest": "sha256:88646f7abdec2d516128caf0a30d771b7b28db892637b35f572d7bc541fdaf59"
         },
         {
           "name": "git-semantic-search",
@@ -254,7 +254,7 @@
         },
         {
           "name": "hierarchical-agents-md",
-          "digest": "sha256:01c9c5958f16f3b4a8c3f587b6f2f537b76a47811f909ffd8e76e7d356494dca"
+          "digest": "sha256:f0b3d7ed2dcbaeefa8e80066a8dc847ea795cb1b9469883247bbf459a2e872b2"
         },
         {
           "name": "skill-evolution",
@@ -262,23 +262,23 @@
         },
         {
           "name": "steelman",
-          "digest": "sha256:9aa49685e04a63ab2b92de8f19c42df0852da4c50b8fa3a3797662ab034bac40"
+          "digest": "sha256:073eee13ac248b8d2a678c7f7de02deeff79a7eb8db17fa659dd9110229b0cb1"
         },
         {
           "name": "technical-writing-zh",
-          "digest": "sha256:e4004c4ee2e432ee21544d4698178204b3f9448db3b1c868048e1f3dc1385783"
+          "digest": "sha256:8c47802a6ffb9cb39d9ad3369714e68c2ea087151f898e20bfaaedf6ae06539e"
         },
         {
           "name": "web-code-style",
-          "digest": "sha256:2b4bb96c296a01ab0b97ebc42f352c96a61c24bf9335ff00c9dc7e1e3da5774e"
+          "digest": "sha256:0596ab4dbd4d2cae8daaef8615ed4d8b84d27a6563025c8be564cfc6857419d6"
         },
         {
           "name": "web-css-guidelines",
-          "digest": "sha256:153481bcd40ff42304175d8b53059c8fa15a7b533574336aaf9119019681d91d"
+          "digest": "sha256:1957e97feb68fbe9a39e4f93215905a10f949f84f10f052d42d2fc323aa1379b"
         },
         {
           "name": "week-retro",
-          "digest": "sha256:78249573449594071ca71a08afd4d9fee6557956105655c6fb326c4078837925"
+          "digest": "sha256:1c22f3175efa4dbec21adbcbe567b9c71f92cf24f0c53bb82763106816baf43c"
         }
       ],
       "agents": [],

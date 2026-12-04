@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -23,27 +24,20 @@ class ChangedFilesHelpersTest(unittest.TestCase):
         )
 
     def test_nearest_agents_and_ancestor_readmes(self) -> None:
-        root = ROOT / "tests" / "fixtures" / "repo"
-        nested = root / "backend" / "billing"
-        nested.mkdir(parents=True, exist_ok=True)
-        (root / "AGENTS.md").write_text("# Root\n", encoding="utf-8")
-        (root / "README.md").write_text("# Root\n", encoding="utf-8")
-        (root / "backend" / "AGENTS.md").write_text("# Backend\n", encoding="utf-8")
-        (root / "backend" / "README.md").write_text("# Backend\n", encoding="utf-8")
-        try:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "repo"
+            (root / "backend" / "billing").mkdir(parents=True, exist_ok=True)
+            (root / "AGENTS.md").write_text("# Root\n", encoding="utf-8")
+            (root / "README.md").write_text("# Root\n", encoding="utf-8")
+            (root / "backend" / "AGENTS.md").write_text("# Backend\n", encoding="utf-8")
+            (root / "backend" / "README.md").write_text("# Backend\n", encoding="utf-8")
+
             changed = Path("backend/billing/invoice.go")
             self.assertEqual(changed_files.nearest_agents(root, changed), "backend/AGENTS.md")
             self.assertEqual(
                 changed_files.ancestor_readmes(root, changed),
                 ["backend/README.md", "README.md"],
             )
-        finally:
-            import shutil
-            shutil.rmtree(root)
-            try:
-                root.parent.rmdir()
-            except OSError:
-                pass
 
 
 if __name__ == "__main__":

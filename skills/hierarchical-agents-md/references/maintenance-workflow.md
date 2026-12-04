@@ -3,7 +3,7 @@
 ## 模式细则
 
 ### init
-1. `inventory.py --format markdown` 盘点；查 manifest、lockfile、构建、CI、源码布局、测试、已有文档，找出真实项目边界。
+1. `<SKILL_DIR>/scripts/inventory.py --format markdown` 盘点；查 manifest、lockfile、构建、CI、源码布局、测试、已有文档，找出真实项目边界。
 2. 优先根 `AGENTS.md`，外加少量有理由的嵌套文件。已有根 `README.md` 则保留改进，新建只写已核实事实，不写成 Agent 指令文件。
 3. 给出拟议层级（每文件用途），确认后落地最小有用的一套。`templates/` 只当提示，占位符换成核实事实或删掉。
 
@@ -11,7 +11,7 @@
 按下面的「感知改动的更新算法」执行；读完整 diff（含测试、配置、生成代码标记、公开 API），不只看文件列表。脚本只报归属候选，不裁定必须改。
 
 ### audit
-1. `audit.py` 跑静态检查；静态检查判不了语义，所以要读每份 `AGENTS.md` / `README.md`，对照源码、配置、测试核命令、引用路径、依赖名、架构说法和示例。
+1. `<SKILL_DIR>/scripts/audit.py` 跑静态检查；静态检查判不了语义，所以要读每份 `AGENTS.md` / `README.md`，对照源码、配置、测试核命令、引用路径、依赖名、架构说法和示例。
 2. 已确认错误、可能漂移、改进建议分开报。未要求修复时只读；要求修复时针对性修改再重跑 audit。
 
 ### reorganize
@@ -28,13 +28,13 @@
 ## 感知改动的更新算法
 
 1. **划定范围。** 记下分支/base ref，或任务关心的是暂存、未暂存还是已提交改动。
-2. **收集改动路径。** 用 `scripts/changed_files.py`；仔细看重命名和删除。
+2. **收集改动路径。** 用 `<SKILL_DIR>/scripts/changed_files.py`；仔细看重命名和删除。
 3. **读相关 diff。** 按领域/包分组，把源码、测试、配置、CI 和公开契约一起看。
 4. **解析文档归属。** 对每个改动路径，找最近适用的 `AGENTS.md`；祖先/根 README 候选另算。
 5. **判断已文档化的事实是否变了。** 文件改了是影响信号，不是必须改文档的证明。
 6. **读当前文档。** 搜被改动影响的旧名、路径、命令、配置键、示例和陈述。
 7. **起草最小修改。** 替换过时材料，合并重复，删掉作废规则，只加已证实的要求。
-8. **校验。** 跑 `scripts/audit.py`，看 diff，在可行时跑相关仓库检查。
+8. **校验。** 跑 `<SKILL_DIR>/scripts/audit.py`，看 diff，在可行时跑相关仓库检查。
 9. **报告。** 说明每份文档为何改，或为何有意不改某候选。
 
 ## 审计严重级别
@@ -69,7 +69,7 @@
 | `README.md` | Unchanged | Public setup and usage are unaffected |
 
 ### Validation
-- `python scripts/audit.py .` — passed
+- `python "<SKILL_DIR>/scripts/audit.py" .` — passed
 - `go test ./...` (from `backend/`) — passed
 
 ### Follow-ups

@@ -3,14 +3,14 @@
 本技能**不复制也不改写**任何 `principle-*` 的内容。叶子才是权威；这里只规定：什么时候能下判定、判定长什么样、没有叶子时怎么降级。
 
 ## 先分类：code 与 process
-24 个原则分两类，分类表只在 `scripts/entropy.mjs` 里（`node scripts/entropy.mjs principles` 会打印每个原则的 class）。
+24 个原则分两类（13 code + 11 process），分类表只在 `scripts/entropy.mjs` 里（`node scripts/entropy.mjs principles` 会打印每个原则的 class）。
 - **code**：描述仓库的状态 → 可判 `violated` / `at-risk`。
-- **process**：约束 Agent 怎么做事（如何拆批、如何证明、何时询问）→ 只用来指导本技能的流程，**不能当作仓库违规**。"这个仓库违反了 never-block-on-the-human"是类别错误。
+- **process**：约束 Agent 怎么做事（如何拆批、如何证明、何时询问、要不要造工具）→ 只用来指导本技能的流程，**不能当作仓库违规**。`build-the-lever` 属于这一类：它约束的是做事方式，仓库里"没有机器检查"这个状态由 `encode-lessons-in-structure` 判。"这个仓库违反了 never-block-on-the-human"是类别错误。
 - 上游新增了未分类的叶子：`principles` / `doctor` 会报 UNCLASSIFIED。先读叶子，再改脚本里的分类表，不要临时猜。
 
 ## 读叶子才能下判定
 1. 取叶子：`node scripts/entropy.mjs show <principle-id>`（打印全文 + sha）；它不依赖任何宿主的 Skill 工具，任意运行时通用。也可以直接 `Read` 叶子的 SKILL.md，但 sha 要从 `principles` 的输出里取。
-2. 只有**本轮读完全文**的原则，才能在 finding 里写 `read: true`。`merge` 会重新计算并写入 sha；`violated`/`at-risk` 缺 `read` 会被自动降级为 `suspected`。
+2. 只有**本轮读完全文**的原则，才能在 finding 里写 `read: true`。`show` 会写**读取回执**（原则 id + 叶子 sha，在系统临时目录的 `reads.jsonl`）；`merge` 查回执：有回执 → `read_source=receipt` 并写入该 sha；有回执存储但没有这条原则的回执 → 视为没读，`violated`/`at-risk` 自动降级为 `suspected`；没有回执存储（只读沙箱）→ 退化为自报，标 `read_source=self-reported`，`validate` 会给出警告。
 3. 叶子没装/找不到：判定一律 `suspected`，报告开头写明"原则叶子不可用，判定未经叶子核对"。不要凭记忆写"违反了 XX 原则的第 N 条"。
 
 ## 判定值

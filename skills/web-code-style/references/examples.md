@@ -7,18 +7,23 @@
 把“业务谓词”抽成名字；把“便宜的短路守卫”留在 `if` 里。不要为每一个原子比较都建变量，只有合成后的意图需要名字时才抽。
 
 ```ts
-function canEditPost(user: User, post: Post, flags: FeatureFlags): boolean {
+type CanEditPostOptions = {
+  user: User
+  post: Post
+  flags: FeatureFlags
+}
+
+function canEditPost({ user, post, flags }: CanEditPostOptions): boolean {
   if (!flags.isEditingEnabled) {
     return false
   }
 
-  const isAuthor = post.authorId === user.id
   const isModerator = user.roles.includes('moderator')
 
   if (post.isLocked) {
     return isModerator
   }
-  return isAuthor || isModerator
+  return post.authorId === user.id || isModerator
 }
 ```
 
@@ -49,8 +54,6 @@ function openDialog(options: OpenDialogOptions) {}
 
 openDialog({ title, body, onConfirm })
 ```
-
-新增可选字段时改 options 类型，不要继续拉长位置参数列表。
 
 ## 互斥状态：union 加查表
 
@@ -115,3 +118,5 @@ const rows = items
 
 return <List rows={rows} />
 ```
+
+`&&` 守卫的条件须为布尔：`count && <Badge />` 这类可能为 `0` 的写法会渲染出 `0`，改三元。

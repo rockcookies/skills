@@ -1,11 +1,11 @@
 # 工具参考
 
-自带脚本刻意保守，只读辅助。它们不生成也不修改项目文档。
+自带脚本刻意保守，只读辅助。它们不生成也不修改项目文档。`<SKILL_DIR>` 是含 `SKILL.md` 的目录。
 
 ## `inventory.py`
 
 ```bash
-python scripts/inventory.py [ROOT] [--format markdown|json] [--max-depth N] [--max-files-per-dir N]
+python "<SKILL_DIR>/scripts/inventory.py" [ROOT] [--format markdown|json] [--max-depth N] [--max-files-per-dir N]
 ```
 
 报告：
@@ -20,7 +20,7 @@ python scripts/inventory.py [ROOT] [--format markdown|json] [--max-depth N] [--m
 ## `changed_files.py`
 
 ```bash
-python scripts/changed_files.py [ROOT] [--base REF] [--staged] [--include-untracked|--no-include-untracked] [--format text|json]
+python "<SKILL_DIR>/scripts/changed_files.py" [ROOT] [--base REF] [--staged] [--include-untracked|--no-include-untracked] [--format text|json]
 ```
 
 - 默认：把工作树（已暂存与未暂存的已跟踪改动）与 `HEAD` 比较，并包含未忽略的未跟踪文件。
@@ -35,12 +35,23 @@ python scripts/changed_files.py [ROOT] [--base REF] [--staged] [--include-untrac
 ## `audit.py`
 
 ```bash
-python scripts/audit.py [ROOT] [--format text|json] [--max-agents-lines N] [--max-readme-lines N]
+python "<SKILL_DIR>/scripts/audit.py" [ROOT] [--format text|json] [--max-agents-lines N] [--max-readme-lines N]
 ```
 
-检查 `.claude/rules`、`.cursor/rules` 里 `paths:`/`globs:` 是否至少匹配一个真实文件（`paths-no-match`，警告），以及常见行内 Markdown 链接与图片链接是否缺本地目标、每份 `AGENTS.md` 内是否有重复标题，以及可配置的行数阈值。嵌套 `AGENTS.md` 存在但没有根 `AGENTS.md` 时也会警告。
+检查项与 finding code：
 
-- 断掉的本地链接是错误，退出码 `1`。
+| code | 级别 | 含义 |
+|---|---|---|
+| `broken-link` | error | 行内 Markdown 链接或图片的本地目标不存在 |
+| `link-outside-root` | error | 链接指向仓库根之外 |
+| `non-utf8-markdown` | warning | Markdown 文件不是 UTF-8 |
+| `agents-too-long` | warning | `AGENTS.md` 超过 `--max-agents-lines` |
+| `readme-too-long` | warning | `README.md` 超过 `--max-readme-lines` |
+| `duplicate-heading` | warning | 同一份 `AGENTS.md` 内有重复标题 |
+| `paths-no-match` | warning | `.claude/rules`、`.cursor/rules` 里的 `paths:` / `globs:` 匹配不到任何真实文件 |
+| `missing-root-agents` | warning | 有嵌套 `AGENTS.md` 但没有根 `AGENTS.md` |
+
+- error 级发现（断链、链接越出仓库根）让退出码为 `1`。
 - 结构与长度发现是警告，默认不让审计失败。
 - 不拉取、不校验外部 URL。
 - 引用式 Markdown 链接、嵌入 HTML 导航和语义真假不在脚本范围内。
@@ -50,8 +61,8 @@ python scripts/audit.py [ROOT] [--format text|json] [--max-agents-lines N] [--ma
 ## `lost_lines.py`
 
 ```bash
-python scripts/lost_lines.py OLD_DIR NEW_DIR
-python scripts/lost_lines.py REPO --base REF
+python "<SKILL_DIR>/scripts/lost_lines.py" OLD_DIR NEW_DIR
+python "<SKILL_DIR>/scripts/lost_lines.py" REPO --base REF
 ```
 
 列出旧文档里有、新文档任何地方都没有的行（空白归一化后整行比较）；只是搬走的行只计数。trim 后用它对账：每一行都要对上用户确认过的删除。改写过的行也会出现，恢复前先按意思判断，不按字面。
@@ -61,5 +72,5 @@ python scripts/lost_lines.py REPO --base REF
 脚本无依赖，用下列命令测：
 
 ```bash
-python -m unittest discover -s tests -v
+python -m unittest discover -s "<SKILL_DIR>/tests" -v
 ```
