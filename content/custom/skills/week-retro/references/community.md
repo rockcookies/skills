@@ -21,4 +21,6 @@ Local evidence → Community practice → Compare → Candidate
 - 与本周摩擦无关的技巧
 - 需要复杂基础设施才能获得微小收益的方案
 
+检索方法：先写下本周摩擦的关键词，再用宿主可用的检索能力查官方规范与有实验证据的实践。每次检索记录 `Source / 证据类型 / 与本周摩擦的关联`；无来源记录的结果不得进入 Candidate。
+
 检索结果只作为 *Community Inspiration*，不直接成为 *Local Rule*。硬规则仍适用：**Community practice can explain a local problem, but cannot create a local problem.**

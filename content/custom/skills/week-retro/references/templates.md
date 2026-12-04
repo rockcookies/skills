@@ -1,6 +1,6 @@
 # Week Retro Templates
 
-Load when filling evidence grades, collection notes, audits, candidates, evals, or anti-patterns.
+Load when filling evidence grades, collection notes, workstreams, success patterns, audits, gotchas, candidates, evals, next steps, or anti-patterns.
 
 ## Evidence Grade
 
@@ -18,9 +18,10 @@ Load when filling evidence grades, collection notes, audits, candidates, evals, 
 
 ## Evidence Collection Notes
 
-- 缺的部分跳过并在报告里标「不可用」。
-- 会话：标题、摘要、更新时间、必要短摘录；不整篇复制私密 transcript。
-- 计划：优先 overview / key decisions / current status / validation / blockers。
+- 会话索引：先列出时间窗内的条目（标题 + 更新时间），再按标题/摘要与当前请求匹配。无法枚举时向用户索取会话清单，或标「不可用」。
+- 计划目录：按更新时间倒序取时间窗内的条目；优先 overview / key decisions / current status / validation / blockers。
+- 缺的部分跳过并在报告里标「不可用」；不整篇复制私密 transcript。
+- 两者都不可得时，在输出开头写明「证据不可用，仅给出方法建议」，并停止后续阶段——不做空回顾。
 - 路径用中性占位（「宿主计划目录」「会话索引」）。
 
 ## Workstream
@@ -28,6 +29,17 @@ Load when filling evidence grades, collection notes, audits, candidates, evals, 
 ```
 Workstream / Representative sessions / Representative plans / Main outcome
 ```
+
+## Success Pattern
+
+```
+Pattern:        什么工作方式被证明有效
+Evidence:       Evidence Grade（E0–E4）+ 具体依据
+Why it worked:  起作用的机制
+Reusable?:      跨项目可复用 / 仅本项目
+```
+
+不把模型默认能力包装成 Skill 价值。
 
 ## Friction
 
@@ -40,6 +52,21 @@ Likely root cause: 为什么发生？
 ```
 
 根因分类：`routing / context / session boundary / planning / verification / tooling / environment / skill design / instruction conflict / missing automation`。
+
+## Context Hygiene
+
+逐项给结论，无问题写「无」：
+
+```
+检查项:        无关调查是否进了主任务 / 历史是否导致重复决策 / Skill instructions 是否互相竞争 /
+               阶段切换是否应新开 execution context / 长期 reference 是否应从 SKILL.md 移到 references/ /
+               本应 route 到 hunt 的环境问题是否留在设计流水线 / 一次性事故是否污染长期 workflow
+Observed cost: 造成什么可观察成本（无则写「无」）
+Evidence:      Evidence Grade（E0–E4）+ 依据
+Action:        建议的最小改动
+```
+
+只有上下文长度、阶段变化或历史信息造成可观察成本（E2+）时，才建议调整 session boundary。
 
 ## Skill Routing Audit
 
@@ -104,6 +131,17 @@ Change:
 Measure:
 Success criteria:
 Review window:
+```
+
+## Next Step
+
+用户批准后才执行：
+
+```
+File:        改哪个文件
+Change:      改什么
+Reason:      为什么
+Validation:  怎么验证
 ```
 
 ## Decision Ledger（可选）

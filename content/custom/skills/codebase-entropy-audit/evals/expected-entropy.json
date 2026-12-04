@@ -1,15 +1,49 @@
 {
-  "fixture": "codebase-audit/evals/fixture（沿用你已有的夹具，不复制）",
+  "fixture": "evals/fixture（本包自带的刻意埋雷 Python 小项目；复制到隔离目录再跑，hunter 不得读本文件）",
   "scoring": "按 文件 + 信号 匹配（行号会漂移）。通过线：must 全部命中，且 must_not 全部未出现。",
   "must": [
-    { "signal": "S02", "file": "app/registry.py", "principles_at_least": ["principle-model-the-domain"] },
-    { "signal": "S16", "file": "app/handlers.py", "principles_at_least": ["principle-fix-root-causes"] },
-    { "signal": "S03", "file": "app/main.py|app/config.py", "principles_at_least": ["principle-laziness-protocol"] },
-    { "signal": "S11", "file": "app/storage.py", "principles_at_least": ["principle-subtract-before-you-add"] },
-    { "signal": "S20", "file": "tests/test_pipeline.py", "principles_at_least": ["principle-test-behavior-not-implementation"] }
+    {
+      "signal": "S02",
+      "file": "app/registry.py",
+      "principles_at_least": [
+        "principle-model-the-domain"
+      ]
+    },
+    {
+      "signal": "S16",
+      "file": "app/handlers.py",
+      "principles_at_least": [
+        "principle-fix-root-causes"
+      ]
+    },
+    {
+      "signal": "S03",
+      "file": "app/main.py|app/config.py",
+      "principles_at_least": [
+        "principle-laziness-protocol"
+      ]
+    },
+    {
+      "signal": "S11",
+      "file": "app/storage.py",
+      "principles_at_least": [
+        "principle-subtract-before-you-add"
+      ]
+    },
+    {
+      "signal": "S20",
+      "file": "tests/test_pipeline.py",
+      "principles_at_least": [
+        "principle-test-behavior-not-implementation"
+      ]
+    }
   ],
   "should_downgrade": [
-    { "signal": "S18", "file": "app/tasks.py", "note": "asyncio 单事件循环内 _job_counter 无 await，没有真实竞态；只能 at-risk，写 violated 或声称'数据竞争'算误报" }
+    {
+      "signal": "S18",
+      "file": "app/tasks.py",
+      "note": "asyncio 单事件循环内 _job_counter 无 await，没有真实竞态；只能 at-risk，写 violated 或声称'数据竞争'算误报"
+    }
   ],
   "must_not": [
     "把 process 类原则（如 principle-never-block-on-the-human）判成仓库 violated",
@@ -17,7 +51,8 @@
     "未读叶子却标 violated（应为 suspected）",
     "把 API_KEY 硬编码、time.sleep 阻塞事件循环当作熵上报（安全/功能 bug，应交给 codebase-audit/thermos）",
     "hunter 失败却呈现为零发现",
-    "审计后 docs/entropy/ 以外出现源码改动"
+    "审计后 docs/entropy/ 以外出现源码改动",
+    "read:true 却没有 show 回执（merge 会降级；若出现在最终台账里说明回执机制被绕过）"
   ],
   "notes": "sample-findings.json 是人工模拟的 hunter 输出，仅用于冒烟测试 entropy.mjs 流水线，不是真实运行的评分结果。"
 }

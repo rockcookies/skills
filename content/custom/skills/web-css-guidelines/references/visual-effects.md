@@ -70,7 +70,9 @@
   - **镂空遮罩**（头像裁剪）：裁剪框 `outline: 256px solid rgb(0 0 0 / .5)` + 父级 `overflow:hidden`
   - **页脚色块填满屏幕**：`outline:9999px solid` + 配合 `clip-path` 裁掉不要的方向（旧写法用 `clip:rect(...)`）
 - Tailwind：`outline-[256px] outline-black/50`（父 `overflow-hidden`）
-- 去除默认焦点环规则见 T-14。## E-10 阴影与环
+- 去除默认焦点环规则见 T-14。
+
+## E-10 阴影与环
 - `box-shadow` 的 spread（扩展半径）可做"外描边/双层边框"：`ring-2 ring-primary`（Tailwind 的 ring 即 box-shadow）。内阴影 `inset-shadow-*`（v4）。
 - 对 `img` 用 inset 阴影做按压反馈**无效**（替换元素内容在阴影之上）；改用 `outline` + 负的 `outline-offset`。
 - 阴影 hover 过渡的性能做法见 R-11。
@@ -85,10 +87,14 @@
 - `stroke-miterlimit` 默认 4。
 ## E-12 沿路径运动
 - `offset-path: path("M…")` + `offset-distance: 0 → 100%`；`offset-rotate:auto` 让元素朝向切线。`offset` 缩写兼容参差，**分开写子属性**。
-- 取代 JS 计算路径坐标的动画。## E-13 三角形与箭头
+- 取代 JS 计算路径坐标的动画。
+
+## E-13 三角形与箭头
 - 微小箭头：`border` 三角仍可用（`width:0; border:10px solid; border-color:#f30 transparent transparent`；`border-color` 缺省跟随 `color`，hover 改 color 即可）。
 - 更灵活：`clip-path: polygon(50% 100%, 0 0, 100% 0)` 或内联 SVG。Tailwind：`size-2 bg-current [clip-path:polygon(50%_100%,0_0,100%_0)]`
-- 梯形：宽度不归零的 border 法。## E-14 文字描边
+- 梯形：宽度不归零的 border 法。
+
+## E-14 文字描边
 - `-webkit-text-stroke` 是**居中**描边，会向内侵蚀字形、粗描边难看。做粗描边/外描边：给同一元素加 `paint-order: stroke fill`（HTML 文本也支持 ✔复核，见 E-11），或 SVG `<text>`，或双层文字（描边层在下）。
 - `text-shadow` 做不出内阴影或扩展，这些是 `box-shadow` 的能力。
 

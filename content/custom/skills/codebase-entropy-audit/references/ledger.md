@@ -9,7 +9,8 @@
 {
   "meta": { "date": "2026-12-02", "mode": "full", "head": "<git sha>", "dirty": false,
             "scope": "全仓", "tier": "M", "lens": [], "hunters": { "H1": "ok", "H2": "ok", "H3": "ok", "H4": "failed:timeout" },
-            "probes": ["jscpd: 4 组重复，见 map.md", "staticcheck: 跳过(未安装)"], "not_inspected": ["vendor/", "legacy/ 未读"] },
+            "probes": ["jscpd: 4 组重复，见 map.md", "staticcheck: 跳过(未安装)"], "not_inspected": ["vendor/", "legacy/ 未读"],
+            "host_degraded": ["no-subagents: sequential self-review"] },
   "findings": [{
     "key": "S02:section-registry:builders-vs-meta",
     "signal": "S02",
@@ -29,7 +30,8 @@
 - `key` = `<信号>:<范围>:<根因 slug>`，**不含行号**，跨轮次要稳定；它是匹配新旧 finding 的唯一依据。
 - 不要写 `id`：ENT 编号由 `merge` 分配。
 - `verified`：`true` 通过独立验证；`false` 被驳回（merge 会记入 dismissed，之后不再重复上报）；缺省 = 未验证。
-- `evidence[].kind`：`observed`（读到/跑到的事实）｜`inferred`（推断）。
+- `evidence[].kind`：`observed`（读到/跑到的事实）｜`inferred`（推断）。`merge` 会在仓库里核对 observed 的 `path`/`line`/`symbol`，对不上就自动降为 inferred（P0/P1 随之封顶 P2）；命令输出类证据不写 `path`，不参与核对。
+- `meta.scope`/`tier`/`not_inspected`/hunter 状态决定 `partial`，原因写入 `partial_reasons`，不再靠 `meta.mode` 自填。
 
 ## 严重度
 - **P0**：安全、数据正确性、严重生产故障、关键契约风险。必须 observed + 已验证。
@@ -57,7 +59,7 @@ node scripts/entropy.mjs plan [dir] [--scope=dir] [--json]     # 量规模、出
 node scripts/entropy.mjs where | save [--dir=.entropy]           # 台账位置 / 落盘到仓库
 node scripts/entropy.mjs doctor
 node scripts/entropy.mjs principles | show <id…>
-node scripts/entropy.mjs merge   findings.json [--same=旧key>新key]
+node scripts/entropy.mjs merge   findings.json [--same=旧key>新key] [--repo=<仓库根>] [--no-verify-evidence]
 node scripts/entropy.mjs validate
 node scripts/entropy.mjs report   [--out=report.md]
 node scripts/entropy.mjs next

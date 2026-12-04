@@ -1,0 +1,4 @@
+# Codex：关闭隐式调用，只在显式 $codebase-entropy-audit 时运行。
+# 注意：字段名按 Codex 当前文档为准；若文档里叫法不同，改这里即可，技能本身不依赖此文件。
+policy:
+  allow_implicit_invocation: false

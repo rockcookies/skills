@@ -3,6 +3,8 @@
 // 用法: node entropy.mjs <plan|where|save|principles|show|doctor|merge|validate|report|next|set|verdict|dismiss> ...
 // 约定: 带值的参数一律写成 --k=v；--root 可重复。
 // 默认不写仓库：台账放在系统临时目录；仅当仓库里已有 .entropy/ 或 docs/entropy/ 的 ledger.json，或显式 save 时才落盘到仓库。
+// 读取回执（reads.jsonl）永远写系统临时目录，不写仓库。
+// 环境变量: ENTROPY_PRINCIPLES_ROOT（叶子目录，按系统路径分隔符可多值）、ENTROPY_PRINCIPLES_LOCK（principles.lock.json）、CODEX_HOME。
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -21,8 +23,8 @@ const CLASSES = {
   code: ['laziness-protocol', 'foundational-thinking', 'subtract-before-you-add', 'minimize-reader-load',
     'model-the-domain', 'boundary-discipline', 'type-system-discipline', 'make-operations-idempotent',
     'migrate-callers-then-delete-legacy-apis', 'separate-before-serializing-shared-state',
-    'test-behavior-not-implementation', 'fix-root-causes', 'encode-lessons-in-structure', 'build-the-lever'],
-  process: ['guard-the-context-window', 'never-block-on-the-human', 'sequence-verifiable-units', 'prove-it-works',
+    'test-behavior-not-implementation', 'fix-root-causes', 'encode-lessons-in-structure'],
+  process: ['build-the-lever', 'guard-the-context-window', 'never-block-on-the-human', 'sequence-verifiable-units', 'prove-it-works',
     'outcome-oriented-execution', 'redesign-from-first-principles', 'exhaust-the-design-space',
     'attack-the-premise', 'explain-the-number', 'experience-first'],
 };
@@ -57,13 +59,17 @@ const pid = (s) => (s.startsWith('principle-') ? s : `principle-${s}`);
 function repoRoot() {
   try { return execSync('git rev-parse --show-toplevel', { stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim(); } catch { return process.cwd(); }
 }
+function tmpDir() {
+  const root = repoRoot();
+  const h = crypto.createHash('sha1').update(root).digest('hex').slice(0, 8);
+  return path.join(os.tmpdir(), 'codebase-entropy', `${h}-${path.basename(root)}`);
+}
 function workDir() {
   const root = repoRoot();
   for (const d of ['.entropy', 'docs/entropy']) {
     if (fs.existsSync(path.join(root, d, 'ledger.json'))) return { dir: path.join(root, d), persistent: true };
   }
-  const h = crypto.createHash('sha1').update(root).digest('hex').slice(0, 8);
-  return { dir: path.join(os.tmpdir(), 'codebase-entropy', `${h}-${path.basename(root)}`), persistent: false };
+  return { dir: tmpDir(), persistent: false };
 }
 const LEDGER = () => flag('ledger') ?? path.join(workDir().dir, 'ledger.json');
 
@@ -73,12 +79,29 @@ const sha = (file) => crypto.createHash('sha256')
 
 function roots() {
   const home = os.homedir(), cwd = process.cwd();
-  const dirs = ['.claude', '.cursor', '.agents'];
-  return [...(flags.root ?? []), path.join(SKILL_DIR, '..'),
-    ...dirs.flatMap((d) => [path.join(cwd, d), path.join(home, d)]),
-    path.join(cwd, '.zcode', 'skills'), path.join(home, '.zcode', 'skills')];
+  const dirs = ['.claude', '.cursor', '.agents', '.codex'];
+  const envRoots = (process.env.ENTROPY_PRINCIPLES_ROOT ?? '').split(path.delimiter).filter(Boolean);
+  // WSL：宿主装在 Windows 侧时，叶子在 /mnt/c/Users/<name>/ 下，WSL 的 homedir 看不到
+  const winHomes = [];
+  try {
+    for (const u of fs.readdirSync('/mnt/c/Users')) if (!['Public', 'Default', 'Default User', 'All Users'].includes(u)) winHomes.push(path.join('/mnt/c/Users', u));
+  } catch { /* 非 WSL */ }
+  const bases = [cwd, home, ...winHomes];
+  return [...(flags.root ?? []), ...envRoots, path.join(SKILL_DIR, '..'),
+    ...bases.flatMap((b) => dirs.map((d) => path.join(b, d))),
+    ...(process.env.CODEX_HOME ? [path.join(process.env.CODEX_HOME, 'skills')] : []),
+    ...bases.map((b) => path.join(b, '.zcode', 'skills'))];
 }
-const SKIP = new Set(['node_modules', '.git', 'projects', 'todos', 'shell-snapshots', 'statsig']);
+function loadLock() {
+  const cands = [flag('lock'), process.env.ENTROPY_PRINCIPLES_LOCK,
+    ...roots().flatMap((r) => [path.join(r, 'principles.lock.json'), path.join(r, 'skills', 'principles.lock.json')])].filter(Boolean);
+  for (const c of cands) {
+    if (!fs.existsSync(c)) continue;
+    try { return { path: c, ...JSON.parse(fs.readFileSync(c, 'utf8')) }; } catch { /* 坏 lock 当作没有 */ }
+  }
+  return null;
+}
+const SKIP = new Set(['node_modules', '.git', 'projects', 'todos', 'shell-snapshots', 'statsig', 'sessions', 'history', 'logs', 'sqlite']);
 function walk(dir, depth, out) {
   if (depth < 0) return;
   let ents; try { ents = fs.readdirSync(dir, { withFileTypes: true }); } catch { return; }
@@ -105,8 +128,27 @@ function discover() {
       found.get(id).push({ path: file, sha: sha(file) });
     }
   }
+  const lock = loadLock(); // 有 lock 时，与 lock 一致的副本排在最前面，作为权威副本
+  if (lock?.leaves) for (const [id, copies] of found) {
+    const want = lock.leaves[id]?.sha;
+    if (want) copies.sort((a, b) => (b.sha === want) - (a.sha === want));
+  }
   return found;
 }
+
+// ---------- 读取回执：show 写、merge/verdict 查。永远写系统临时目录，不写仓库 ----------
+const receiptsPath = () => path.join(tmpDir(), 'reads.jsonl');
+function recordRead(id, sha_) {
+  try {
+    fs.mkdirSync(path.dirname(receiptsPath()), { recursive: true });
+    fs.appendFileSync(receiptsPath(), JSON.stringify({ id, sha: sha_, ts: new Date().toISOString() }) + '\n');
+    return true;
+  } catch { return false; }
+}
+function readReceipts() { // null = 没有回执存储（沙箱只读等），此时 read 只能是自报
+  try { return fs.readFileSync(receiptsPath(), 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l)); } catch { return null; }
+}
+const receiptFor = (rec, disc, id) => rec?.find((r) => r.id === id && (disc.get(id) ?? []).some((c) => c.sha === r.sha));
 
 function cmdPrinciples() {
   const found = discover();
@@ -134,6 +176,7 @@ function cmdShow() {
     if (!c) { console.log(`# ${id}: not installed\n`); continue; }
     console.log(`# ${id}  class=${CLASS_OF[id] ?? 'UNCLASSIFIED'}  sha=${c[0].sha}\n# ${c[0].path}\n`);
     console.log(fs.readFileSync(c[0].path, 'utf8'));
+    if (!recordRead(id, c[0].sha)) console.error(`note: read receipt for ${id} not recorded (temp dir not writable); the read flag will stay self-reported`);
   }
 }
 
@@ -142,7 +185,17 @@ function cmdDoctor() {
   console.log(`node ${process.version}`);
   const found = discover();
   console.log(`principle leaves: ${found.size} installed`);
-  if (!found.size) { console.log('  ✗ none found — every principle verdict degrades to suspected'); bad++; }
+  if (!found.size) { console.log('  ✗ none found — every principle verdict degrades to suspected (set ENTROPY_PRINCIPLES_ROOT or pass --root=<dir>)'); bad++; }
+  console.log(`searched roots that exist: ${roots().filter((r) => fs.existsSync(r)).join(', ') || '(none)'}`);
+  const lock = loadLock();
+  if (lock) {
+    console.log(`lock: ${lock.path} (upstream ${lock.upstream ?? '?'} @ ${String(lock.commit ?? '?').slice(0, 10)})`);
+    for (const [id, v] of Object.entries(lock.leaves ?? {})) {
+      const copies = found.get(id);
+      if (!copies) console.log(`  ! ${id}: in lock but not installed`);
+      else if (!copies.some((c) => c.sha === v.sha)) { console.log(`  ✗ ${id}: installed content differs from lock (drift; run sync-principles --check)`); bad++; }
+    }
+  } else console.log('lock: none found (leaves are not pinned; run sync-principles to pin them)');
   const missing = Object.keys(CLASS_OF).filter((i) => !found.has(i));
   const extra = [...found.keys()].filter((i) => !CLASS_OF[i]);
   if (missing.length && found.size) console.log(`  ! in the classification table but not installed: ${missing.join(', ')}`);
@@ -174,7 +227,7 @@ const ledgerPath = () => LEDGER();
 const emptyLedger = () => ({ version: 1, audits: [], findings: [], dismissed: [] });
 const hasObserved = (f) => (f.evidence ?? []).some((e) => e.kind === 'observed');
 
-function normalizePrinciples(f, disc, warn) {
+function normalizePrinciples(f, disc, warn, rec) {
   const out = [];
   for (const p of f.principles ?? []) {
     const id = pid(String(p.id ?? ''));
@@ -182,14 +235,28 @@ function normalizePrinciples(f, disc, warn) {
     let verdict = VERDICT.includes(p.verdict) ? p.verdict : 'suspected';
     if (BAD.includes(verdict) && CLASS_OF[id] === 'process') { warn.push(`${f.key}: ${id} is a process principle and cannot be reported as a repo violation, dropped`); continue; }
     const installed = disc.get(id)?.[0];
-    if (BAD.includes(verdict) && !(p.read === true && installed)) {
-      warn.push(`${f.key}: ${id} judged ${verdict} without reading the leaf / leaf not installed, downgraded to suspected`);
+    let read = p.read === true && !!installed, source = 'self-reported';
+    const hit = receiptFor(rec, disc, id);
+    if (read && rec) { // 有回执存储：必须真的 show 过
+      if (hit) source = 'receipt'; else { read = false; warn.push(`${f.key}: ${id} claims read=true but no read receipt exists (run \`show ${id}\` first)`); }
+    }
+    if (BAD.includes(verdict) && !read) {
+      warn.push(`${f.key}: ${id} judged ${verdict} without a verified read of the leaf / leaf not installed, downgraded to suspected`);
       verdict = 'suspected';
     }
-    const read = p.read === true && !!installed;
-    out.push({ id, verdict, why: p.why ?? '', read, ...(read ? { sha: installed.sha } : {}) });
+    out.push({ id, verdict, why: p.why ?? '', read, ...(read ? { sha: (hit ?? installed).sha, read_source: source } : {}) });
   }
   return out;
+}
+
+// 证据核对：observed 必须能在仓库里对上（文件存在、行号不越界、符号在文件里），否则自动降为 inferred
+function checkEvidence(repo, e) {
+  if (!e.path) return null; // 命令输出类证据没有 path，跳过
+  const abs = path.isAbsolute(e.path) ? e.path : path.join(repo, e.path);
+  let txt; try { txt = fs.readFileSync(abs, 'utf8'); } catch { return 'file not found'; }
+  if (Number.isInteger(e.line) && e.line > txt.split('\n').length) return `line ${e.line} is beyond end of file`;
+  if (e.symbol) { const tail = String(e.symbol).split('.').pop(); if (tail && !txt.includes(tail)) return `symbol ${e.symbol} not found in file`; }
+  return null;
 }
 
 function cmdMerge() {
@@ -199,6 +266,10 @@ function cmdMerge() {
   const inc = readJSON(ip), meta = inc.meta ?? {};
   const date = flag('date', meta.date ?? today());
   const disc = discover(), warn = [];
+  const rec = readReceipts();
+  if (!rec) warn.push('no read-receipt store available: principle `read` flags are self-reported (shown as read_source=self-reported)');
+  const repo = path.resolve(flag('repo') ?? repoRoot()), verifyEv = !flag('no-verify-evidence');
+  let evDowngraded = 0;
   const delta = { new: [], still_open: [], regressed: [], skipped_dismissed: [], refuted: [], rejected: [], unmatched: [] };
   const alias = Object.fromEntries((flags.same ?? []).map((s) => s.split('>').reverse())); // --same=OLD>NEW → NEW:OLD
   const byKey = new Map(L.findings.map((f) => [f.key, f]));
@@ -217,8 +288,13 @@ function cmdMerge() {
       delta.refuted.push(f.key); continue;
     }
     if (dismissed.has(f.key)) { delta.skipped_dismissed.push(f.key); continue; }
+    if (verifyEv) for (const e of f.evidence) {
+      if (e.kind !== 'observed') continue;
+      const why = checkEvidence(repo, e);
+      if (why) { e.kind = 'inferred'; e.note = `${e.note ? e.note + ' ' : ''}[auto-downgraded to inferred: ${why}]`; evDowngraded++; warn.push(`${f.key}: evidence ${e.path}${e.line ? ':' + e.line : ''} ${why}, downgraded to inferred`); }
+    }
     if (!hasObserved(f) && ['P0', 'P1'].includes(f.severity)) { warn.push(`${f.key}: inferred evidence only, ${f.severity} capped at P2`); f.severity = 'P2'; }
-    const principles = normalizePrinciples(f, disc, warn);
+    const principles = normalizePrinciples(f, disc, warn, rec);
     const key = alias[f.key] ?? f.key;
     const old = byKey.get(key);
     const common = {
@@ -227,6 +303,9 @@ function cmdMerge() {
       brief: f.brief ?? {}, last_seen: date,
     };
     if (old) {
+      if (old.key !== f.key) { // --same 命中：把台账里的键迁移到新键，下一轮不用再带 --same
+        byKey.delete(old.key); (old.history ??= []).push({ date, event: `rekey ${old.key} -> ${f.key}` }); old.key = f.key; byKey.set(f.key, old);
+      }
       seen.add(old.key);
       const regress = old.status === 'resolved';
       Object.assign(old, common, { verified: f.verified ?? old.verified ?? null });
@@ -240,17 +319,25 @@ function cmdMerge() {
   }
   L.dismissed = [...dismissed.values()];
   const failed = Object.entries(meta.hunters ?? {}).filter(([, v]) => v !== 'ok').map(([k]) => k);
-  const partial = failed.length > 0 || ['quick', 'scoped'].includes(meta.mode);
+  const wholeScope = !meta.scope || /^(全仓|whole|\.)/i.test(String(meta.scope));
+  const partial_reasons = [
+    ...(failed.length ? [`hunters not completed: ${failed.join(', ')}`] : []),
+    ...(['quick', 'scoped'].includes(meta.mode) ? [`mode=${meta.mode}`] : []),
+    ...(meta.tier === 'S' ? ['tier S: inline, subset of signals only'] : []),
+    ...(!wholeScope ? [`scope: ${meta.scope}`] : []),
+    ...((meta.not_inspected ?? []).length ? ['not_inspected is non-empty'] : []),
+  ];
+  const partial = partial_reasons.length > 0;
   for (const f of L.findings) if (LIVE.includes(f.status) && !seen.has(f.key)) delta.unmatched.push(f.id);
   const refs = new Set(L.findings.flatMap((f) => f.principles.map((p) => p.id)));
   L.audits.push({
     date, mode: meta.mode ?? 'full', head: meta.head ?? null, dirty: meta.dirty ?? null, scope: meta.scope ?? null,
-    tier: meta.tier ?? null, lens: meta.lens ?? [], hunters: meta.hunters ?? {}, probes: meta.probes ?? [], not_inspected: meta.not_inspected ?? [], partial,
+    tier: meta.tier ?? null, lens: meta.lens ?? [], hunters: meta.hunters ?? {}, probes: meta.probes ?? [], not_inspected: meta.not_inspected ?? [], partial, partial_reasons, host_degraded: meta.host_degraded ?? [], evidence_downgraded: evDowngraded,
     principles_sha: Object.fromEntries([...refs].filter((i) => disc.get(i)).map((i) => [i, disc.get(i)[0].sha])),
     delta,
   });
   writeJSON(lp, L);
-  console.log(JSON.stringify({ ledger: lp, ...delta, partial, failed_hunters: failed }, null, 2));
+  console.log(JSON.stringify({ ledger: lp, ...delta, partial, partial_reasons, failed_hunters: failed, evidence_downgraded: evDowngraded }, null, 2));
   if (delta.unmatched.length) console.log(`\n! ${delta.unmatched.length} earlier finding(s) not matched this round: they are never auto-resolved. Open each file, spot-check, then run set ENT-xxx status=resolved; if only the key changed, re-run merge with --same=oldkey>newkey.`);
   for (const w of warn) console.log(`warn: ${w}`);
 }
@@ -281,6 +368,7 @@ function cmdValidate() {
       if (!VERDICT.includes(p.verdict)) errs.push(`${t}: ${p.id} invalid verdict`);
       if (BAD.includes(p.verdict)) {
         if (CLASS_OF[p.id] === 'process') errs.push(`${t}: ${p.id} is a process principle and cannot be judged ${p.verdict}`);
+        if (p.read_source === 'self-reported') warns.push(`${t}: ${p.id} read flag is self-reported (no read receipt at merge time)`);
         if (!p.read || !p.sha) errs.push(`${t}: ${p.id} judged ${p.verdict} without read/sha (a violation needs the leaf read)`);
         if (f.status === 'resolved') errs.push(`${t}: resolved but ${p.id} is still ${p.verdict} — flip it with the verdict command and give new evidence`);
       }
@@ -336,6 +424,9 @@ function cmdReport() {
   if (d.regressed?.length) out.push('', `**Regressed**: ${d.regressed.join(', ')}`);
   if (d.unmatched?.length) out.push('', `**Earlier findings not matched (spot-check them; never auto-resolved)**: ${d.unmatched.join(', ')}`);
   out.push('', '## Coverage and degradation', '');
+  if (A.partial_reasons?.length) out.push(`- Partial coverage because: ${A.partial_reasons.join('; ')}`);
+  if (A.host_degraded?.length) out.push(`- Host capability degradation: ${A.host_degraded.join('; ')}`);
+  if (A.evidence_downgraded) out.push(`- ${A.evidence_downgraded} evidence item(s) could not be matched in the repo and were downgraded to inferred`);
   const hs = Object.entries(A.hunters ?? {});
   out.push(hs.length ? hs.map(([k, v]) => `- ${k}: ${v === 'ok' ? 'ok' : `**not completed (${v}) — not the same as zero findings**`}`).join('\n') : '- inline, no parallel hunters');
   if (A.probes?.length) out.push('', `Deterministic probes: ${A.probes.join('; ')}`);
@@ -386,9 +477,11 @@ function cmdVerdict() {
   if (!flag('why')) die('--why=<new evidence / reason> is required');
   const inst = discover().get(id)?.[0];
   if (BAD.includes(v) && (!flag('read') || !inst || CLASS_OF[id] === 'process')) die('violated/at-risk requires --read, an installed leaf, and a code-class principle');
+  const rec = readReceipts(), hit = receiptFor(rec, discover(), id);
+  if (BAD.includes(v) && rec && !hit) die(`no read receipt for ${id}: run \`show ${id}\` first`);
   let p = f.principles.find((x) => x.id === id);
   if (!p) f.principles.push((p = { id }));
-  Object.assign(p, { verdict: v, why: flag('why'), read: !!inst, ...(inst ? { sha: inst.sha } : {}) });
+  Object.assign(p, { verdict: v, why: flag('why'), read: !!inst, ...(inst ? { sha: (hit ?? inst).sha, read_source: hit ? 'receipt' : 'self-reported' } : {}) });
   (f.history ??= []).push({ date: flag('date', today()), event: `${id}→${v}` });
   writeJSON(lp, L); console.log(`${f.id} ${id} → ${v}`);
 }
@@ -430,7 +523,7 @@ const TOKEI_EXCLUDES = ['node_modules', 'vendor', 'dist', 'build', 'target', '.n
 const EXT_LANG = { go: 'Go', ts: 'TypeScript', tsx: 'TSX', js: 'JavaScript', jsx: 'JSX', mjs: 'JavaScript', cjs: 'JavaScript', py: 'Python',
   java: 'Java', kt: 'Kotlin', rs: 'Rust', c: 'C', h: 'C Header', cpp: 'C++', cs: 'C#', rb: 'Ruby', php: 'PHP', swift: 'Swift', vue: 'Vue',
   svelte: 'Svelte', sh: 'Shell', sql: 'SQL', css: 'CSS', scss: 'Sass', html: 'HTML', dart: 'Dart', lua: 'Lua' };
-const have = (cmd) => { const r = spawnSync(cmd, ['--version'], { stdio: 'ignore' }); return !r.error && r.status === 0; };
+const have = (cmd) => { const r = spawnSync(cmd === 'tokei' ? (flag('tokei') ?? process.env.TOKEI ?? 'tokei') : cmd, ['--version'], { stdio: 'ignore' }); return !r.error && r.status === 0; };
 
 function listFiles(dir) {
   try {
@@ -522,7 +615,8 @@ function detectStacks(scopeAbs) {
 
 function planData() {
   const root = repoRoot();
-  const scopeAbs = path.resolve(pos[0] ?? flag('scope') ?? root);
+  const sc = pos[0] ?? flag('scope'); // 位置参数按 cwd 解析，--scope 按仓库根解析
+  const scopeAbs = !sc ? root : path.isAbsolute(sc) ? sc : pos[0] ? path.resolve(sc) : path.resolve(root, sc);
   const rel = path.relative(root, scopeAbs).replace(/\\/g, '/');
   const m = measure(scopeAbs);
   const files = m.files.map((f) => ({ ...f, path: rel ? `${rel}/${f.path}` : f.path })).filter((f) => !DATA_LANGS.has(f.lang));
@@ -534,7 +628,7 @@ function planData() {
   const slices = Array.from({ length: Math.min(6, Math.max(1, mods.length)) }, () => ({ code: 0, modules: [] }));
   for (const mo of mods) { const s = slices.reduce((a, b) => (a.code <= b.code ? a : b)); s.code += mo.code; s.modules.push(mo.module); }
   const stacks = detectStacks(scopeAbs);
-  const want = ['rg', 'git', 'node', 'npx'];
+  const want = ['tokei', 'rg', 'git', 'node', 'npx'];
   if (stacks.some((s) => s.startsWith('go'))) want.push('go', 'staticcheck', 'deadcode', 'golangci-lint');
   if (stacks.some((s) => s.startsWith('typescript'))) want.push('pnpm');
   if (stacks.some((s) => s.startsWith('python'))) want.push('python3', 'vulture', 'ruff');

@@ -4,7 +4,7 @@
     "mode": "full",
     "head": "fixture",
     "dirty": false,
-    "scope": "codebase-audit/evals/fixture",
+    "scope": "evals/fixture",
     "hunters": {
       "H1": "ok",
       "H2": "ok",

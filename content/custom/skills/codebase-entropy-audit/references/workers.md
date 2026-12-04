@@ -2,11 +2,11 @@
 
 ## 共同前言（每个 worker 的 brief 第一段，原样放入）
 ```
-只读审计：不得创建/修改/删除任何文件，不得运行会写入工作区的命令。你的唯一产出是 JSON。
+只读审计：不得创建/修改/删除工作区里的任何文件，不得运行会写入工作区的命令（`node <skill>/scripts/entropy.mjs show` 只会往系统临时目录写读取回执，允许）。你的唯一产出是 JSON。
 排除：node_modules/ vendor/ target/ dist/ build/ .git/ 锁文件 生成代码。
 凭据值一律写 [REDACTED]，保留 file:line 与不含秘密的上下文。
 区分事实(observed)与推断(inferred)；搜不到调用方不等于不存在（反射/动态注册/codegen/插件/外部消费者）。
-只引用你读过全文的 principle：先 `node <skill>/scripts/entropy.mjs show <id>`，再写 "read": true；没读就写 suspected。
+只引用你读过全文的 principle：先 `node <skill>/scripts/entropy.mjs show <id>`（会留下回执），再写 "read": true；没读就写 suspected。没有回执的 read:true 会被 merge 降级。
 过 signals.md 里该信号的「不算熵」检查后再上报；宁少而硬。没有发现也要写出你检查了什么、没检查什么。
 ```
 运行方式：用宿主提供的只读子代理能力派发，brief 里写明不要编辑文件，结束后检查 `git status`；宿主不支持子代理时顺序自审，并在报告里写明未做真实并行。Worker 读的是**本地工作区**，不要用 cloud worker。

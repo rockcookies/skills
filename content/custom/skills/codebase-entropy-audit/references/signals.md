@@ -1,7 +1,7 @@
 # 熵信号目录（S01–S20）
 
 信号 = 仓库里可观察的症状，不是结论。每条 finding 必须挂一个信号 ID，并先过「不算熵」检查再上报。
-`原则` 只列 **code 类**原则（可被判 violated / at-risk）；先读叶子（`node scripts/entropy.mjs show <id>`）再下判定，规则见 `verdicts.md`。
+`原则` 只列 **code 类**原则（`build-the-lever` 等 process 类不在此列）（可被判 violated / at-risk）；先读叶子（`node scripts/entropy.mjs show <id>`）再下判定，规则见 `verdicts.md`。
 `锁定` 是修复后最强的防回归层，顺序见 `playbooks.md` 的 lock-in：架构 → 类型 → lint/CI → 测试 → 文档（最后）。
 
 ## A. 权威（谁说了算）— hunter H1
@@ -10,7 +10,7 @@
 - 看到：同一规则/常量/枚举/类型/schema 在 ≥2 处手写（前后端类型镜像、SQL 与 struct、token 在 TS/CSS/JSON 各一份、OpenAPI 与手写 client）。
 - 证明：列出各处定义 + 一个已经不一致或极易漂移的字段/值 + 各自的消费方。
 - 不算熵：由权威 schema 生成且可重新生成（找到生成器和 CI 漂移检查）。
-- 原则：`principle-laziness-protocol` `principle-type-system-discipline` `principle-foundational-thinking` `principle-build-the-lever`
+- 原则：`principle-laziness-protocol` `principle-type-system-discipline` `principle-foundational-thinking`
 - 锁定：从权威 schema 生成并在 CI 校验无漂移；删掉手写副本。
 
 ### S02 键集漂移
@@ -142,7 +142,7 @@
 - 看到：同一约定反复出现在 README/review 评论/Agent prompt；`git log` 里同类纠错/回滚 ≥2 次；本地命令与 CI 命令不同；手工同步仍无脚本。
 - 证明：规则原文 + 至少两次真实违反（commit/PR/评论）+ 当前没有任何机器检查。
 - 不算熵：需要判断力、无法机器表达的规则（保留为文档并附失败示例）。
-- 原则：`principle-encode-lessons-in-structure` `principle-build-the-lever`
+- 原则：`principle-encode-lessons-in-structure`
 - 锁定：按 `playbooks.md` 的 lock-in：架构 → 类型 → 报错点名修法的 lint → 测试 → 文档；并证明新检查在真实历史反例上会失败。
 
 ### S20 测试无力
