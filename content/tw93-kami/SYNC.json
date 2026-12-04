@@ -1,13 +1,13 @@
 {
-  "upstream_committed_sha": "8016681d0e4c6274a06f5ee6bb67b9b516b2934f",
-  "upstream_committed_at": "2026-10-30T07:35:39+08:00",
-  "items_digest": "sha256:0761f3b16e8b09711911f57531ae46797d2fc49a5933b61a3e31acaa1e43fcc6",
-  "items_changed_at": "2026-11-27T02:52:15.351Z",
+  "upstream_committed_sha": "c75d3c7a832c0452ac59a545667f76e488f04ea8",
+  "upstream_committed_at": "2026-12-03T23:18:49+08:00",
+  "items_digest": "sha256:411268408ec49ec80f1357fb6d44a99570fbc739f3e4931d8744452740fa9cb7",
+  "items_changed_at": "2026-12-04T02:14:20.802Z",
   "items": [
     {
       "kind": "skill",
       "name": "kami",
-      "digest": "sha256:eec74feed6875b40ff88c0645c924850f169fe861fda4ff2bd9a63eb787ba34c"
+      "digest": "sha256:55f24d2951ff3330d1cf55b0ab7003e2e8f6f25c0545e32903a60b70a0669826"
     }
   ]
 }

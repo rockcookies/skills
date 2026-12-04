@@ -238,7 +238,7 @@ export const repositories: Record<string, RepositoryConfig> = {
   },
   'tw93-waza': {
     url: 'https://github.com/tw93/Waza',
-    tag: 'v3.42.0',
+    tag: 'v3.43.0',
     skills: [
       { name: 'check', source: './skills/check/SKILL.md' },
       { name: 'ui', source: './skills/ui/SKILL.md' },
@@ -260,7 +260,7 @@ export const repositories: Record<string, RepositoryConfig> = {
   },
   'tw93-kami': {
     url: 'https://github.com/tw93/Kami',
-    tag: 'V1.20.0',
+    tag: 'V1.21.0',
     skills: [
       { name: 'kami', source: './skills/kami/SKILL.md' }
     ],

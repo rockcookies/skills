@@ -1,8 +1,8 @@
 {
-  "upstream_committed_sha": "355b9dc7e16a6cec2df519d26702a9400de988da",
-  "upstream_committed_at": "2026-11-11T15:02:01+08:00",
-  "items_digest": "sha256:a01d4cff7c28b99c119162f4925d8378294f90a6d5ef2feb13f0c8f6a6595722",
-  "items_changed_at": "2026-11-27T02:52:15.351Z",
+  "upstream_committed_sha": "6b3f0eeb78eb739953aad31009169458bb4a1509",
+  "upstream_committed_at": "2026-12-03T23:45:29+08:00",
+  "items_digest": "sha256:a36da55797199dbed459a38623846dc09eda0c2e6b4f43e4b1e29fb219c3947b",
+  "items_changed_at": "2026-12-04T02:07:02.068Z",
   "items": [
     {
       "kind": "rule",
@@ -12,7 +12,7 @@
     {
       "kind": "skill",
       "name": "check",
-      "digest": "sha256:84eb86c73b921eced17f62f655cff5c9bb37d9c57546ae829f3623db1123746e"
+      "digest": "sha256:ac0d09ddfb0e6a5cddddb6225291eab6cd9b0f2b11879c80d84a5aedbec69b2c"
     },
     {
       "kind": "rule",
@@ -32,37 +32,37 @@
     {
       "kind": "rule",
       "name": "english",
-      "digest": "sha256:bd007a71d5f78ee00ca37031907cb577792915f1208f49e3861214ff17060429"
+      "digest": "sha256:4e39e25537df559a6dc8396cedc2bbdefe9065dc96eddba7f9d33b65c5190b1a"
     },
     {
       "kind": "skill",
       "name": "health",
-      "digest": "sha256:5249e647ce17ff6e60b3b86e9dbcee9adb3fcd190346bfe1d909b5faeb682fa3"
+      "digest": "sha256:2c7ad7e86c17b39228f09cdfd0437bb18edb42ba6093a0767ae7cd8f306b1a57"
     },
     {
       "kind": "skill",
       "name": "hunt",
-      "digest": "sha256:36a62fdb5f72dca91563a2a998ad0958b88341bf3a8888b71ccf36782ec9f9b6"
+      "digest": "sha256:ed4608120c9994417fa26d4a8444715ac88ab025c8e94c51f4d3ed6aeda5c787"
     },
     {
       "kind": "skill",
       "name": "learn",
-      "digest": "sha256:c51fbb8bd650df215b92f231f5fcd291649729a8771cf37dea6c0d37fe750c35"
+      "digest": "sha256:561278ddb4ae8e993284b4fa4c820dbf57880aee8f63aa81f86b619e21675380"
     },
     {
       "kind": "skill",
       "name": "read",
-      "digest": "sha256:d4b3fd8a00b3eb0104d1138550b634b35b6d47a57041db4decb10971d240d719"
+      "digest": "sha256:101605b172cc0dbf7492b5f07f42b84a9901705c05c0e3df07c4dc486c5d5132"
     },
     {
       "kind": "skill",
       "name": "think",
-      "digest": "sha256:fc57fec6269e49bc6c660783c2c589336354380a3fba028476e96f68b9a1357d"
+      "digest": "sha256:a7ac35376fce2d79c437384069064c46e8174715a283d329d3b281bbf6e0557b"
     },
     {
       "kind": "skill",
       "name": "ui",
-      "digest": "sha256:15b34d63aee0f1cf661b58401e5d3d9849cf762e660489739eb5a66c6965d44c"
+      "digest": "sha256:5ff76e2d0c2b1f829d497bc650bca7837d77dc8bb90b5c6264b6bbd43cbd04e0"
     },
     {
       "kind": "rule",
@@ -72,7 +72,7 @@
     {
       "kind": "skill",
       "name": "write",
-      "digest": "sha256:40debf1dd663cde60579113c0be413e6b275569835db54ff14e99a797e4dabf5"
+      "digest": "sha256:126b9226e5f7bb24fe1dd2beb418a5d2fa700ded6fdb01db06ea8f4fdaa9ae30"
     }
   ]
 }

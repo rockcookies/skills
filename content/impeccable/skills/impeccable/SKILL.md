@@ -4,7 +4,7 @@ description: >-
   Use to design, redesign, critique, audit, polish or animate a frontend:
   websites, landing pages, dashboards, app UI, components, native iOS/Android
   screens, or a design system (DESIGN.md).
-version: 4.12.1
+version: 4.13.1
 user-invocable: true
 argument-hint: >-
   [shape · audit|critique ·
