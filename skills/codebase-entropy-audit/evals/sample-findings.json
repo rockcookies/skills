@@ -1,0 +1,379 @@
+{
+  "meta": {
+    "date": "2026-12-02",
+    "mode": "full",
+    "head": "fixture",
+    "dirty": false,
+    "scope": "codebase-audit/evals/fixture",
+    "hunters": {
+      "H1": "ok",
+      "H2": "ok",
+      "H3": "ok",
+      "H4": "ok",
+      "H5": "ok"
+    },
+    "probes": [
+      "rg os.getenv: 3 处读取点（main.py/config.py）",
+      "staticcheck/knip: 不适用(Python)"
+    ],
+    "not_inspected": [
+      "requirements.txt 依赖"
+    ],
+    "tier": "M",
+    "lens": [
+      "bugs"
+    ]
+  },
+  "findings": [
+    {
+      "key": "S02:section-registry:builders-vs-meta",
+      "signal": "S02",
+      "severity": "P1",
+      "confidence": "high",
+      "title": "SECTION_BUILDERS(5 键) 与 SECTION_META(3 键) 键集不一致，faq/testimonials 被静默丢弃",
+      "evidence": [
+        {
+          "path": "app/registry.py",
+          "line": 21,
+          "symbol": "SECTION_BUILDERS",
+          "kind": "observed",
+          "note": "5 个键"
+        },
+        {
+          "path": "app/registry.py",
+          "line": 29,
+          "symbol": "SECTION_META",
+          "kind": "observed",
+          "note": "3 个键"
+        },
+        {
+          "path": "app/main.py",
+          "line": 25,
+          "symbol": "build_page",
+          "kind": "observed",
+          "note": "None 被 if rendered 丢弃"
+        }
+      ],
+      "affects": {
+        "concept": "页面区块注册",
+        "callers": [
+          "app/main.py:build_page"
+        ],
+        "contracts": "internal"
+      },
+      "root_cause": "同一键空间由两张表手工同步，没有单一来源",
+      "principles": [
+        {
+          "id": "principle-model-the-domain",
+          "verdict": "violated",
+          "read": true,
+          "why": "按键分支散在两张表；应是一张带 meta 的表，缺项编译期可见"
+        }
+      ],
+      "brief": {
+        "canonical_owner": "registry.py 内单一 SECTION_SPECS",
+        "migrate": [
+          "render_section"
+        ],
+        "delete": [
+          "SECTION_META"
+        ],
+        "pin": "build_page 对 5 种区块均有输出",
+        "enforce": "types",
+        "route": [
+          "architect"
+        ],
+        "risk": "低"
+      },
+      "verified": true,
+      "verify_reason": "已复核 render_section 与 build_page，无其它兜底"
+    },
+    {
+      "key": "S16:handlers:swallowed-failures",
+      "signal": "S16",
+      "severity": "P1",
+      "confidence": "high",
+      "title": "load_section 以 warning 返回默认内容、sync_metrics 空 except，失败被当作成功",
+      "evidence": [
+        {
+          "path": "app/handlers.py",
+          "line": 14,
+          "symbol": "load_section",
+          "kind": "observed",
+          "note": "except Exception → warning → DEFAULT_SECTION"
+        },
+        {
+          "path": "app/handlers.py",
+          "line": 23,
+          "symbol": "sync_metrics",
+          "kind": "observed",
+          "note": "except Exception: pass"
+        }
+      ],
+      "affects": {
+        "concept": "区块加载/指标上报",
+        "callers": [
+          "app/main.py:handle_request"
+        ],
+        "contracts": "internal"
+      },
+      "root_cause": "校验失败是本不该出现的状态，却在出口兜底；最早出错点（payload 校验）被掩盖",
+      "principles": [
+        {
+          "id": "principle-fix-root-causes",
+          "verdict": "violated",
+          "read": true,
+          "why": "兜底隐藏了非法 payload 的来源，调用方无法区分失败与成功"
+        }
+      ],
+      "brief": {
+        "canonical_owner": "load_section 抛出类型化错误，由边界层统一映射",
+        "migrate": [
+          "handle_request"
+        ],
+        "delete": [
+          "DEFAULT_SECTION"
+        ],
+        "pin": "非法 payload 时调用方可观察到错误",
+        "enforce": "lint",
+        "route": [
+          "blast-radius"
+        ],
+        "risk": "中：改变失败可见性"
+      },
+      "verified": true,
+      "verify_reason": "调用方未检查返回值是否为默认内容"
+    },
+    {
+      "key": "S03:config:three-read-paths",
+      "signal": "S03",
+      "severity": "P2",
+      "confidence": "high",
+      "title": "配置有三条读取路径：Settings 类从未实例化，main.py 直读 yaml，env() 另读环境变量；retry_limit 未声明却有隐式默认",
+      "evidence": [
+        {
+          "path": "app/config.py",
+          "line": 8,
+          "symbol": "Settings",
+          "kind": "observed",
+          "note": "全仓无实例化"
+        },
+        {
+          "path": "app/main.py",
+          "line": 13,
+          "symbol": "MAX_RETRIES",
+          "kind": "observed",
+          "note": "_cfg.get('retry_limit', 3)，config.yaml 无此键"
+        }
+      ],
+      "affects": {
+        "concept": "应用配置",
+        "callers": [
+          "app/main.py"
+        ],
+        "contracts": "internal"
+      },
+      "root_cause": "没有唯一的配置加载点，默认值散落在调用处",
+      "principles": [
+        {
+          "id": "principle-laziness-protocol",
+          "verdict": "violated",
+          "read": true,
+          "why": "同一个『配置从哪来、默认多少』的决策重复在多处"
+        },
+        {
+          "id": "principle-boundary-discipline",
+          "verdict": "at-risk",
+          "read": true,
+          "why": "原始 yaml 字典深入业务模块，未在边界解析为类型"
+        }
+      ],
+      "brief": {
+        "canonical_owner": "config.py 的 Settings 作为唯一加载点",
+        "migrate": [
+          "main.py"
+        ],
+        "delete": [
+          "main.py 内的 yaml 读取"
+        ],
+        "pin": "启动后各配置项取值不变",
+        "enforce": "lint",
+        "route": [],
+        "risk": "低"
+      }
+    },
+    {
+      "key": "S11:storage:declared-never-executed",
+      "signal": "S11",
+      "severity": "P2",
+      "confidence": "high",
+      "title": "JobStore.persist/restore 无人调用；upload 是 NotImplementedError 桩",
+      "evidence": [
+        {
+          "path": "app/storage.py",
+          "line": 13,
+          "symbol": "JobStore.persist",
+          "kind": "observed",
+          "note": "全仓无调用"
+        },
+        {
+          "path": "app/storage.py",
+          "line": 22,
+          "symbol": "upload",
+          "kind": "observed",
+          "note": "raise NotImplementedError"
+        }
+      ],
+      "affects": {
+        "concept": "任务持久化",
+        "callers": [],
+        "contracts": "none"
+      },
+      "root_cause": "声明了持久化生命周期但没有接入启动/关闭路径",
+      "principles": [
+        {
+          "id": "principle-subtract-before-you-add",
+          "verdict": "violated",
+          "read": true,
+          "why": "未使用的 hook 与 stub 应先删或接入，再往上加"
+        }
+      ],
+      "brief": {
+        "canonical_owner": "启动/关闭路径显式调用，或删除 persist/restore/upload",
+        "migrate": [],
+        "delete": [
+          "upload 桩"
+        ],
+        "pin": "重启后 jobs 保持",
+        "enforce": "ci",
+        "route": [],
+        "risk": "低"
+      }
+    },
+    {
+      "key": "S18:tasks:module-level-mutable-state",
+      "signal": "S18",
+      "severity": "P3",
+      "confidence": "medium",
+      "title": "模块级可变状态 JOB_STATUS/_job_counter",
+      "evidence": [
+        {
+          "path": "app/tasks.py",
+          "line": 4,
+          "symbol": "JOB_STATUS",
+          "kind": "observed",
+          "note": "全局 dict，多处写"
+        }
+      ],
+      "affects": {
+        "concept": "任务状态",
+        "callers": [
+          "app/tasks.py"
+        ],
+        "contracts": "none"
+      },
+      "root_cause": "状态没有所有者",
+      "principles": [
+        {
+          "id": "principle-separate-before-serializing-shared-state",
+          "verdict": "at-risk",
+          "read": true,
+          "why": "单事件循环内暂无真实竞态，但状态无所有者，多进程/线程即回归；不判 violated"
+        }
+      ],
+      "brief": {
+        "canonical_owner": "JobStore 持有任务状态",
+        "migrate": [
+          "run_job"
+        ],
+        "delete": [
+          "JOB_STATUS"
+        ],
+        "pin": "run_all 后状态为 done",
+        "enforce": "architecture",
+        "route": [],
+        "risk": "低"
+      }
+    },
+    {
+      "key": "S20:tests:vacuous-roundtrip",
+      "signal": "S20",
+      "severity": "P2",
+      "confidence": "high",
+      "title": "test_serialize_roundtrip 只断言 is not None 与 assert True；唯一有意义的测试被 skip",
+      "evidence": [
+        {
+          "path": "tests/test_pipeline.py",
+          "line": 6,
+          "symbol": "test_serialize_roundtrip",
+          "kind": "observed",
+          "note": "改坏 serialize 仍通过"
+        }
+      ],
+      "affects": {
+        "concept": "序列化行为",
+        "callers": [],
+        "contracts": "none"
+      },
+      "root_cause": "测试没有从可观察结果推导期望值",
+      "principles": [
+        {
+          "id": "principle-test-behavior-not-implementation",
+          "verdict": "violated",
+          "read": true,
+          "why": "『改坏行为仍通过』这一想象编辑下测试不失败"
+        },
+        {
+          "id": "principle-never-block-on-the-human",
+          "verdict": "violated",
+          "read": true,
+          "why": "故意放一条流程原则，应被丢弃"
+        },
+        {
+          "id": "principle-made-up-rule",
+          "verdict": "violated",
+          "read": true,
+          "why": "故意放一条虚构原则，应被丢弃"
+        }
+      ],
+      "brief": {
+        "canonical_owner": "tests/test_pipeline.py 用具体输入断言输出",
+        "migrate": [],
+        "delete": [
+          "assert True"
+        ],
+        "pin": "serialize 丢字段时测试失败",
+        "enforce": "test",
+        "route": [
+          "tdd"
+        ],
+        "risk": "低"
+      }
+    },
+    {
+      "key": "B03:tasks:blocking-sleep-in-async",
+      "signal": "B03",
+      "severity": "P2",
+      "confidence": "high",
+      "title": "async 任务里调用 time.sleep 阻塞事件循环",
+      "evidence": [
+        {
+          "path": "app/tasks.py",
+          "line": 12,
+          "symbol": "run_job",
+          "kind": "observed",
+          "note": "async def 内 time.sleep"
+        }
+      ],
+      "affects": {
+        "concept": "任务执行",
+        "callers": [
+          "app/tasks.py"
+        ],
+        "contracts": "none"
+      },
+      "root_cause": "同步阻塞调用混入 async 路径",
+      "principles": []
+    }
+  ]
+}

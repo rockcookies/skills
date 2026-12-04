@@ -58,8 +58,7 @@ The following Go skills MUST always load for Go-related work on this project:
 <!-- skills:custom:start -->
 | Skill | Description |
 | --- | --- |
-| [entropy-governance](skills/entropy-governance) | 整个代码库的架构降熵：摸底热点与重复实现 → 选标准实现 → 迁完所有调用方 → 删旧实现 → 加机器防回归 → 独立复审，分批提交。支持 survey（只摸底）/ governance（默认）/ incremental。 用户说 entropy-governance、架构降熵、熵减治理、canonical implementation、规范归一、 codebase governance 时触发。Not for 快速试方向的原型或两个月内会整体替换的代码。 Not for live incident 排障 (→ hunt). |
-| [entropy-review](skills/entropy-review) | 对当前分支 / PR / 指定 commit 做只读的严格审查：正确性、安全性、兼容性、DevEx， 以及架构熵（平行实现、边界泄漏、复杂度增长）。由主线程并行拉起两个独立 reviewer， 再统一核验、去重、定级。也用于审查 entropy-governance 的单批改动（focus=governance-batch）。 用户说 entropy-review、熵审查、架构熵、governance-batch、平行实现、branch audit 时触发。 Not for thermo-nuclear / thermos 插件审查 (→ thermos)。 Not for live incident 排障 (→ hunt). Not for 通用代码风格或规范审查 (→ code-review). Not for git 考古 (→ git-semantic-search). |
+| [codebase-entropy-audit](skills/codebase-entropy-audit) | 代码库熵审查与熵减：量规模出 S/M/L 分档计划，按 20 类熵信号盘点并对照 principle-* 判定，默认只读不写仓库，reduce 模式在 worktree 里闭环消除单条熵。 |
 | [git-atomic-commit](skills/git-atomic-commit) | 生成原子化的 Git 提交——每个提交只包含一个逻辑变更（One logical change → One revertable commit），格式遵循与项目风格一致的 Conventional Commits。 Use when the user has multiple files or concerns to commit, needs to split a mixed index into atomic commits, or asks for Conventional Commits / 原子提交. Not for history rewriting or rebase (→ git-rebase-surgeon). Not for pickaxe / blame / bisect archaeology (→ git-semantic-search). |
 | [git-rebase-surgeon](skills/git-rebase-surgeon) | 带前置校验的安全 Git 历史重写。用于用户要求 rebase、squash 提交、与上游同步分支， 或重写历史时。Use when the user asks to rebase, squash commits, sync a branch with upstream, or rewrite history with a safety net and force-with-lease. Not for creating new atomic commits (→ git-atomic-commit). Not for pickaxe / blame / bisect archaeology (→ git-semantic-search). |
 | [git-semantic-search](skills/git-semantic-search) | Git 考古 —— 用 Pickaxe、Bisect、Blame 追溯代码何时被引入、删除或修改。 Use when the user asks who wrote a line, when a bug started, where a symbol came from, or needs archaeology of any code change. Not for generic git log browsing. Not for creating atomic commits (→ git-atomic-commit). Not for rebase or history rewriting (→ git-rebase-surgeon). |
@@ -156,7 +155,7 @@ The following Go skills MUST always load for Go-related work on this project:
 | [improve](skills/improve) | shadcn-improve | Survey any codebase as a senior advisor and produce prioritized, self-contained implementation plans for OTHER models/agents to execute. Strictly read-only on source code — never implements, fixes, or refactors anything itself. Use when asked to audit a codebase, find improvement opportunities (bugs, security, performance, test coverage, tech debt, migrations, DX), suggest features or where to take the project next (roadmap, product direction), or generate handoff plans for another agent to implement. |
 | [improve-codebase-architecture](skills/improve-codebase-architecture) | mattpocock | Scan a codebase for deepening opportunities, present them as a visual HTML report, then grill through whichever one you pick. |
 | [ip-check](skills/ip-check) | majiayu-spellbook | 检测一个 IP 或住宅/机房代理节点的质量——注册库、地理库一致性、ASN/org、风控信誉、黑名单、住宅真实性、BGP 宣告、目标服务(Grok/Claude/ChatGPT)解锁与延迟三角测量。判定该 IP 能否安全用于 AI 服务(避免被地理库误判到别国导致区域锁)。当用户说"查这个 IP"、"这个节点在哪"、"这个代理能用吗"、"IP 质量检测"、"验收住宅 IP"、"为什么被判定在 X 国"、"check ip"、给出 socks5 代理凭证问归属或解锁时使用。 |
-| [kami](skills/kami) | tw93-kami | Typeset professional documents with Kami templates: resumes, one-pagers, white papers, letters, portfolios, and slide decks. Use when asked to 做 PDF / 排版 / 简历 / 一页纸 / PPT / slides, or to create a Kami landing page. Not for auditing or restyling an existing product site. |
+| [kami](skills/kami) | tw93-kami | Typeset professional documents with Kami templates: resumes, one-pagers, white papers, letters, portfolios, slide decks, and social media cards. Use when asked to 做 PDF / 排版 / 简历 / 一页纸 / PPT / slides / 小红书配图, or to create a Kami landing page. Not for auditing or restyling an existing product site. |
 | [learn](skills/learn) | tw93-waza | Runs a six-phase research workflow from source bundle to publish-ready output. Use when researching an unfamiliar domain or compiling materials into one reference. Not for quick lookups or single-file reads. |
 | [lieflat-less-ai-tone](skills/lieflat-less-ai-tone) | lieflat-less-ai-tone | 三层去 AI 味：脚本检测出分级报告（A 机械改/B 建议改/C 只报告/X 已否决/F 指纹）+ 语义层判读（同义重命名/衔接连环/结论冒号/同构三连），先向用户交付专业、可读的改前报告，列出本篇指标、研究显著性、原文例句和具体改法；收到用户回复后按白名单规则改写，复测并生成前后对比报告（默认 Markdown，与文稿同格式）。规则基于两轮实测（629 篇对照 + 270 对同题同事实配对复测）整理。适用于写作完成后的成稿清理。 |
 | [playwright-cli](skills/playwright-cli) | playwright-cli | Automate browser interactions, test web pages and work with Playwright tests. |
@@ -240,11 +239,7 @@ These are not installed by `npx skills add`. Copy the `.md` files into `~/.curso
 ### Custom
 
 <!-- agents:custom:start -->
-| Agent | Description |
-| --- | --- |
-| [entropy-architecture-reviewer](agents/entropy-architecture-reviewer.md) | 独立只读 reviewer：审查 diff 引入的架构熵——平行实现、权威来源偏离、模块边界泄漏、 复杂度增长、无价值抽象。由父 skill entropy-review 以 Task 拉起。 |
-| [entropy-correctness-reviewer](agents/entropy-correctness-reviewer.md) | 独立只读 reviewer：审查 diff 引入的业务 Bug、安全漏洞、兼容性回归、DevEx 破坏、 Feature Gate 泄漏。由父 skill entropy-review 以 Task 拉起。 |
-| [entropy-surveyor](agents/entropy-surveyor.md) | 只读摸底 Agent：为 entropy-governance 做热点、重复实现、并存技术方案、规范偏离的扫描， 返回带证据的候选清单。重扫描放在独立上下文里，避免撑爆主线程。由父 skill entropy-governance 以 Task 拉起。 |
+*(none)*
 <!-- agents:custom:end -->
 
 ### Synced from upstream

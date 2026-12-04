@@ -9,15 +9,15 @@ This is not a UI framework. It is a constraint system for print, designed to kee
 **The ten invariants** (each has a real cost, think before overriding):
 
 1. Default page background parchment `#f5f4ed`; the white-paper print variant in production.md is the explicit exception
-2. Single accent, no second chromatic color: ink-blue `#1B365D` for documents; a product website takes the product's own color (Section 11 «Accent on a product site»)
+2. Single accent, no second chromatic color: ink-blue `#1B365D` for documents; a product website takes the product's own color (Section 11 «Accent on a product site»); a social card set takes one paper, each with its own single accent (Section 13)
 3. All grays warm-toned (yellow-brown undertone), no cool blue-grays
 4. One serif family per page for headlines and body. Add a distinct sans only for genuine UI chrome
-5. Serif weight locked at 500, no bold
-6. Line-heights: tight headlines 1.1-1.3, dense body 1.4-1.45, reading body 1.5-1.55
+5. Serif weight locked at 500, no bold; the one exception is the social-card list numerals in Charter Bold (Section 13)
+6. Line-heights: tight headlines 1.1-1.3, dense body 1.4-1.45, reading body 1.5-1.55; social cards read at arm's length on a phone and go up to 1.75 (Section 13)
 7. Letter-spacing: Chinese body 0.3pt for comfortable reading; English body 0; tracking only for short labels and overlines
 8. Tag backgrounds must be solid hex, never rgba (WeasyPrint renders a double rectangle)
 9. Surfaces are flat by default; whisper shadows are reserved for real floating screenshots, popovers, or overlays
-10. **No italic in print templates**. No `font-style: italic` in any PDF template or demo. Exception: landing page (screen-only) allows italic for captions, feature subtitles, and a closing tagline; these need not be poetic
+10. **No italic in print templates**. No `font-style: italic` in any PDF template or demo. Landing pages do not italicize captions, feature subtitles or taglines either; italic marks only a font face, syntax tokens or the author's own emphasis
 
 This system is a fusion of Anthropic's visual language and real Chinese / English resume iteration. Details below.
 
@@ -29,12 +29,12 @@ Anthropic's `frontend-design` skill lists "a warm cream background with a high-c
 - **Ink-blue, never clay.** The single accent is `#1B365D`, kept under 5% of the surface and spent on numbers and distinctive phrases. Terracotta and warm clay are not in the palette, and no second accent is added for warmth.
 - **Serif for reading length.** Documents are read top to bottom at length, which is what the serif and the 500 weight are for. Display contrast stays modest; hierarchy comes from size and space, not a fashion display face.
 - **Rules separate data.** A hairline appears only where it divides rows, regions, or states («Subtractive rule»); a broadsheet frame for its own sake is out.
-- **No chrome without information.** One eyebrow on a cover or hero at most, never one over every heading. Numbering only for real sequences (chapters, slides, steps). A middle dot only between data fields of one line (author and date, phone and email), never as a decorative joiner. To test an eyebrow, cover it: if the title alone still says what the section is, cut it; keep one that adds what the title lacks (a version, a date, an error code, the slide's place in a sequence). To test a middle dot, swap its two sides: if both keep their meaning in either order they are parallel facts and take ` · `; otherwise it is a sentence and takes the language's comma.
+- **No chrome without information.** One eyebrow on a cover or hero at most, never one over every heading. Numbering only for real sequences (chapters, slides, steps). A middle dot only between data fields of one line (author and date, phone and email), never as a decorative joiner. To test an eyebrow, cover it: if the title alone still says what the section is, cut it; keep one that adds what the title lacks (a version, a date, an error code, the slide's place in a sequence). To test a middle dot, swap its two sides: if both keep their meaning in either order they are parallel facts and take ` · `; otherwise it is a sentence and takes the language's comma, or better, becomes one phrase with no punctuation at all (`Only 12 GB of disk space left`, not `Disk space low · 12 GB free`). A list row's own name is one phrase, a name with its owner or qualifier (`MiaoYan Xcode Build Products`, `Other Account tw`), never `name · qualifier`. Sibling strings in one slot share one joiner. Never use ` - ` (it reads as a minus or a range), and never turn every dot into a comma. A heading may join a name and its qualifier with a dot (`Tags · two levels`); drop the dot only when one side repeats the other, such as a name beside its own translation, and never trade it for parentheses.
 - **Few sizes, few rungs.** A screen page targets four type sizes (display, title, body, secondary) with 12px as the floor for secondary text; print keeps the pt scale in Section 2. Text takes two colour rungs to read (primary, secondary), one for meta and one for disabled or decoration. Hierarchy comes from weight, rung and space before a new size.
 - **Concentric corners.** A rounded shape inside another shares its centre: inner radius = outer radius - the inset between them. Radius follows role (page card, floating layer, row, tag), so a new radius means a new role.
 - **Outline-only buttons.** A button needs a readable fill; do not replace it with a warning-like outline. The filled screen buttons below and Section 11's quiet secondary buttons keep their specified neutral hairlines. Borders otherwise mark region edges, not every row or control.
 
-When a brief or brand profile asks for a different direction, follow it (`references/brand-profile.md`); when it asks for a look Kami does not do (dark, futurist, saturated multi-color), say so instead of bending the system.
+When a brief or brand profile asks for a different direction, follow it (`references/brand-profile.md`); when it asks for a look Kami does not do (dark documents, futurist, saturated multi-color), say so instead of bending the system. The dark papers in Section 13 belong to social cards only.
 
 ---
 
@@ -147,6 +147,8 @@ font-family: "JetBrains Mono", "SF Mono", "Fira Code",
 
 Any font-family that may render Chinese or Japanese must include a CJK fallback, including `@page` footer text, `pre`, `code`, and SVG labels. A pure mono stack can render missing glyph boxes in WeasyPrint.
 
+TsangerJinKai02 is a Kai face, not a Song serif, and its punctuation is narrower than one character and set in the mainland position. Traditional Chinese documents keep the Chinese stacks above with `<html lang="zh-Hant">`, and the render leads them with Source Han Serif TC and other Ming faces whose punctuation is centered (`production.md` Part 1).
+
 ### Size scale (pt for print A4, px for screen)
 
 **Print:**
@@ -202,6 +204,8 @@ Print documents are **tighter** than English web body. English web typically run
 - 1.00-1.05 - lines collide except at extreme display sizes
 
 ### Letter-spacing
+
+Source Han Serif SC (`<html data-serif="source-han">`, see SKILL.md «Simplified Chinese serif») fills the em box, so `scripts/hans.py` rewrites the render-time tracking: every `0.3pt` (body, plus the few headings and tags that share the value) becomes `0.1pt` and Chinese lede `0.03-0.06em` becomes `0`; other label, overline and Latin tracking stays. Leading is unchanged (page 2 of the resume measures the same in both faces). The values below describe the TsangerJinKai02 baseline.
 
 - Body text: **0**
 - Chinese and Japanese body text with TsangerJinKai02: **0.3pt**, the baseline every shipped CN/JA template uses (`long-doc.html`, `one-pager.html`, `slides-weasy.html`); section titles and Mincho samples: **0**
@@ -1249,9 +1253,14 @@ Below the phone breakpoint, the information diet reverses: images first, words s
 - Wrap-safe chip separator. Put the middot on `span:not(:last-child)::after`, never on `::before` of the following item, so a chip that wraps to the next line never carries a leading dot. Use `color-mix(... 58%, transparent)` so the dot stays quieter than the text.
 - Line-widow discipline (title + tagline). Use natural wrapping by default. Inspect container width and forced breaks before trimming redundant copy; preserve facts and approved meaning. Do not add a `max-width` cap merely to move a widow, or enable `balance` / `pretty` on body or tagline text by default. Deliberate headline balancing requires rendered verification. Leave inherently-two-line notes alone.
 
+### Supported-tools row
+
+A product that works with a set of named tools (agents, editors, browsers, services) lists them as a row of name pills under the section lede. On desktop the pills sit on one line; on a phone, where they would wrap into a ragged block, the line runs by slowly with both ends faded and stands still under `prefers-reduced-motion`. A wrapped grid and a two-column list both read as a spec sheet rather than a promise.
+
 ### Gallery
 
 - Grid: `minmax(0, 1fr) auto`, frame spans full width, caption and tabs on row 2
+- On desktop that row holds the caption on the left and the tabs on the right in every locale; when a translation would wrap the tabs onto a second line, shorten that locale's tab labels and caption rather than stacking them
 - Frame: dark background `--shot-bg: #141318`, rounded 8px, 1px border
 - Screenshots are final product surfaces first. Use real app/site captures over mockups; if the asset is missing, record a material gap or omit that panel rather than substituting unrelated imagery.
 - Transition: direction-aware slide + scale(0.985), 620-880ms cubic-bezier(0.22, 1, 0.36, 1)
@@ -1259,7 +1268,7 @@ Below the phone breakpoint, the information diet reverses: images first, words s
 - Empty gallery: script exits cleanly; single-image gallery initializes caption/tab state without starting auto-rotate
 - Tabs: pill buttons 12px `--latin-ui`, active state uses brand-tint background
 - Click navigation: left half = previous, right half = next
-- Caption `.line`: italic serif, 14px olive. Short captions explaining each screenshot or adding useful context
+- Caption `.line`: upright serif, 14px olive. Short captions explaining each screenshot or adding useful context
 - Rapid switching keeps caption and tab state synchronized with the visible frame; test by clicking faster than the transition duration, not just once per panel
 
 ### Links
@@ -1280,7 +1289,7 @@ Both: pill shape (999px radius), 15px `--latin-ui`, weight 500, line-height 1.55
 
 Labels are verb plus object: `Buy {{PRODUCT}}` (no price), `Download for Mac`; a compact nav pill keeps the verb alone. Avoid urgency forms such as "Buy now".
 
-Mobile resting state: the two hero buttons sit in one row starting at the hero text edge, each as wide as its label with 24px sides (`flex: 0 0 auto`, `padding: 10px 24px`, 8px gap), 44px tall, the touch minimum, and the second wraps to its own row when a long label does not fit. Stretching them to share the row (`flex: 1 1 auto`) left a wide empty band around a short label such as `下载 Mac 版`, and the desktop 51px read tall in a phone hero (maintainer 2026-10-23, after comparing stretched, natural width and a 132px minimum at 375px). Never force equal halves (`flex: 1 1 0`): a German "Für Windows herunterladen" overflowed its half at 375px. Do not center the pair (reads as floating). Verify at 320px and 375px in the longest language with no overflow.
+Mobile resting state: the two hero buttons sit in one row starting at the hero text edge, each as wide as its label (`flex: 0 0 auto`), 42px tall with 22px sides, at least 128px wide and 12px apart, sides dropping to 14px under 375px, and the second wraps to its own row only when a long label does not fit; the quiet button's hairline mixes 60% `--line` into ivory, since 1px of `--line` is three device pixels on a phone and read heavy (mole.fit, 2026-10-30, from rendered candidates: 44 read tall, label-width pills read narrow, 128 pairs Chinese labels evenly). Stretching them to share the row (`flex: 1 1 auto`) left a wide empty band around a short label such as `下载 Mac 版`, and the desktop 51px read tall in a phone hero (maintainer 2026-10-23, after comparing stretched, natural width and a 132px minimum at 375px). Never force equal halves (`flex: 1 1 0`): a German "Für Windows herunterladen" overflowed its half at 375px. Do not center the pair (reads as floating). Verify at 320px and 375px in the longest language with no overflow.
 
 ### Pricing
 
@@ -1349,7 +1358,7 @@ For card grids whose content is written text (article listings, changelog indexe
 
 - Two-column grid: 200px name + 1fr description, 36px gap, separated by border-soft hairlines
 - Feature name: 22px brand, weight 500
-- Optional subtitle: `<small>` below name, 13px olive, italic. One short line adding useful context to the feature name
+- Optional subtitle: `<small>` below name, 13px olive, upright. One short line adding useful context to the feature name
 - Description: 15px dark-warm, line-height 1.55
 - Tables stay editorial: no framed box, no tinted header bar, no vertical rules, no empty right gap. Content-sized columns, hairline row rules, a muted `--latin-ui` uppercase header. On phone, `display: block; overflow-x: auto` rather than cramming columns. A framed, tinted table adds weight without adding information.
 
@@ -1387,7 +1396,7 @@ No template ships this section; build it only from real, attributed quotes (name
 - Two-column flex: brand mark (icon + name + tagline) left, colophon (links + ethos) right
 - Mark icon: 56px rounded 8px
 - Links: middot separators live on `a:not(:last-child)::after`; anchors stay inline-block so wrapping never leaves a leading separator. Do not join the row with `&nbsp;`
-- Ethos: closing italic serif line, olive color, max-width 360px. The italic voice signals a personal sign-off
+- Ethos: closing upright serif line, olive color, max-width 360px. Its place at the end of the footer marks it as a personal sign-off
 - Tech credit, once. If the product builds on an upstream project or framework, credit it exactly once as a quiet footer line, never as a repeated selling point and never in the hero tagline. Grep the whole site for the upstream name and collapse it to this single instance; rewrite the hero around the product's own positioning. Hard facts that are not the credit (license, version) belong here too.
 - Collapses to single column below 880px
 
@@ -1478,6 +1487,56 @@ derivations to static hex, so derived shades (e.g. `#dad9d3`) stay warm and neve
 introduce cool grays. PDF supports flowchart / state / sequence / class / ER;
 `xychart-beta` is browser-only (it uses `<style>` class selectors WeasyPrint will
 not apply). Full pipeline and rationale in `references/mermaid.md`.
+
+## 13. Social Cards
+
+Template: `social-cards.html` (`-en`, `-ko`). Images for Xiaohongshu and X: each `<section class="card">` is one 1242x1660 (3:4) page, and `--deliver` exports every page at exactly that pixel size, ready to upload.
+
+### Papers
+
+A social card is the one surface where the page color changes, because the set has to sit next to its cover photo in a feed. A set uses one paper, written as one class on `<body>`; no class means parchment. Each paper is a background, a text color, one accent, a muted color and a footer rule, recorded in `references/social-palettes.json`, mirrored as `--social-<paper>-<role>` in the template, and checked for drift by `--check`. The off-palette lint allows these values only in social-card files, so they never leak into a document.
+
+| Paper | Background | Accent | Comes from |
+|---|---|---|---|
+| parchment (default) | `#f5f4ed` | `#1B365D` | Kami |
+| ink | `#1B365D` | `#b9c6d8` | Kami ink blue, Mole navy |
+| olive | `#2b3326` | `#bdb38c` | the 21 AI Coding rules set |
+| espresso | `#3a2a20` | `#d9b48a` | the life practices set, Hina brown |
+| pine | `#1c3a29` | `#b5cfa4` | Kaku and MiaoYan green |
+| teal | `#134857` | `#a8d0cf` | Yado teal |
+| crimson | `#5a1f17` | `#e6bca6` | Pake red |
+| char | `#1e1d1b` | `#d4c4a0` | MiaoYan night |
+
+- Pick the paper the cover photo sits with: espresso for a warm drink or wood, ink or teal for sky and water, pine or olive for plants, char for screenshots with dark UI. A product's own set takes the paper made from its color.
+- Text on every paper reaches 8.8:1, the accent 6:1, the muted color 4.3:1 at 28px and up.
+- On a dark paper all text is set in W05 (500). Light text on a dark ground rasterizes thinner than a browser previews it, and W04 there reads a weight lighter than the approved sets.
+
+### Card kinds
+
+All four share 96px side margins, a 30px meta line at the top and, except the cover, a 28px footer: a one-pixel rule with the title under it, the footer box ending 84px above the bottom.
+
+| Card | Content | Geometry |
+|---|---|---|
+| Cover | meta, title, an optional line of verse in the accent, a real photo | title 104px, max-width 7.3em so it wraps by itself; photo from 640px to 96px above the bottom, radius 20px, `object-position` moves the crop |
+| Text | heading, two or three paragraphs | heading 80px, body 44px at 1.75 (EN 1.5, KO 1.7) |
+| List | heading, two to five numbered items | numbers in Charter Bold 64px in the accent (the one bold in Kami: regular digits at this size read thinner than the text beside them), items 42px at 1.68 (EN 1.48, KO 1.65) |
+| Shot | heading, one or two sentences, one real screenshot | screenshot full width, radius 20px |
+
+### Copy
+
+- The cover headline is the post title, word for word. Never break it with `<br>`; to move a short last line, narrow the headline's `max-width`.
+- The author's text is used as written. A paragraph that ends on one to three characters gets `padding-right` on that paragraph until the line breaks elsewhere; the words never change.
+- One point per text card, two to five items per list card, grouped so the cards in a set carry similar weight. A card should read mostly full: one that ends above about two thirds of its height takes more of the author's own text (another item, another paragraph from the same post) or merges with its neighbour. Split a card rather than shrink its type.
+- The cover needs a real photo or screenshot, never a stock image or a drawn interface. The photo box is close to square (1050x924), so a landscape app screenshot loses its window edges to the crop: crop it yourself to that ratio around one complete piece of UI (a panel, a popover, a menu), or put the whole window on a screenshot card instead.
+
+### Platforms
+
+- Xiaohongshu: up to 18 images. The title limit is 20 字, and digits, Latin letters and spaces count for less than one each, so measure in the publishing field rather than by string length.
+- X: at most four images. Keep the headline and the key evidence inside the centre 1242x1242 crop the timeline shows, and keep the post under 280 weighted characters (a URL counts as 23) so it does not fold.
+
+### Checks
+
+`--deliver` recognizes a card set from its stylesheet, its `--social-*` tokens (a set that kept only its own paper's rules), or `"type": "social-cards"` in the content IR, and replaces the print-page gates: one page per card (a card that outgrows 1660px spills onto a second page), card fit (40px between the last text and the footer rule, no text over the photo) and card orphans (a paragraph ending on one to three characters, or on a single word in Latin text, as a warning). It skips density and the generic orphan gate, which read a two-line cover title as an orphan.
 
 ## KO locale tuning
 
