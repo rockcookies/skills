@@ -45,9 +45,53 @@ export const dependencies: Dependencies = {
     learn: { skills: ['read', 'write'] },
     kami: { skills: ['write'] },
 
-    'show-me-your-work': { skills: ['unslop'] },
+    // pstack 家族（backnotprop/pstack）：正文指名的运行时读取/委托。poteto-mode（及其
+    // playbook、session-pickup）不进集合，系仓库外条目，一律不声明；reflect / swarm 仅
+    // 引用仓库外 poteto-mode，无条目；recall → automate-me 是路由语句，不收。
+    'principle-type-system-discipline': { skills: ['typescript-best-practices'] },
+    'arena': {
+      skills: [
+        'principle-separate-before-serializing-shared-state',
+        'principle-redesign-from-first-principles',
+        'principle-prove-it-works',
+      ],
+    },
+    'architect': { skills: ['arena'] },
+    'setup-pstack': { skills: ['arena'] },
+    'blast-radius': { skills: ['arena', 'unslop'] },
+    'interrogate': { skills: ['arena', 'in-your-own-words'] },
+    'figure-it-out': {
+      skills: [
+        'architect',
+        'arena',
+        'show-me-your-work',
+        'principle-prove-it-works',
+        'principle-never-block-on-the-human',
+        'principle-foundational-thinking',
+        'principle-laziness-protocol',
+        'principle-separate-before-serializing-shared-state',
+        'principle-sequence-verifiable-units',
+        'principle-encode-lessons-in-structure',
+      ],
+    },
+    'no-comments': {
+      skills: ['why', 'architect', 'principle-fix-root-causes', 'principle-redesign-from-first-principles'],
+      agents: ['comment-sicko'],
+    },
+    'no-prose': { skills: ['principle-encode-lessons-in-structure'] },
+    'recall': { skills: ['unslop'] },
+    'automate-me': { skills: ['unslop', 'skill-creator'] },
+    'ketchup': { skills: ['bro'] },
+    'ketchup-video': { skills: ['ketchup'] },
+    'create-verification-skill': { skills: ['maintain-verification-skill'] },
+    'create-formal-verification-skill': { skills: ['statechart'] },
+    'pstack-teach': { skills: ['how', 'why', 'unslop'] },
+
+    'show-me-your-work': { skills: ['unslop', 'principle-encode-lessons-in-structure'] },
     'technical-writing': { skills: ['unslop'] },
-    'typescript-best-practices': { skills: ['principle-type-system-discipline'] },
+    'typescript-best-practices': {
+      skills: ['principle-type-system-discipline', 'principle-boundary-discipline'],
+    },
     'principle-explain-the-number': { skills: ['benchmark-checklist'] },
 
     'technical-writing-zh': { skills: ['unslop', 'technical-writing'] },
@@ -495,6 +539,7 @@ export const dependencies: Dependencies = {
     'impeccable-motion-reviewer': { skills: ['impeccable'] },
     'thermo-nuclear-review-subagent': { skills: ['thermo-nuclear-review'] },
     'thermo-nuclear-code-quality-review-subagent': { skills: ['thermo-nuclear-code-quality-review'] },
+    'comment-sicko': { skills: ['why'] },
   },
   rules: {},
   commands: {},

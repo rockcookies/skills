@@ -1,0 +1,303 @@
+{
+  "upstream_committed_sha": "0ee0b4e6e8f38209605c4c01c94259304b45fd5d",
+  "upstream_committed_at": "2026-12-06T00:24:11-05:00",
+  "items_digest": "sha256:0921d2d903163ebf4075f289d59090002d77b74b29c1447f95d42cec669aecbc",
+  "items_changed_at": "2026-12-06T14:10:58.486Z",
+  "items": [
+    {
+      "kind": "skill",
+      "name": "architect",
+      "digest": "sha256:3fcea946397babbf191b18f9c0aaa4efa0af8ec5d46c75738689b0039e71f42c"
+    },
+    {
+      "kind": "skill",
+      "name": "arena",
+      "digest": "sha256:17c25853aa3c6d7cb17f6e8a668f60a0f58adca393d7f32d540dec90a4c023a9"
+    },
+    {
+      "kind": "skill",
+      "name": "automate-me",
+      "digest": "sha256:a71d258f06427ee7a0ade12023f9120cf948c4692c4817dd4c1c4df4496d9531"
+    },
+    {
+      "kind": "skill",
+      "name": "benchmark-checklist",
+      "digest": "sha256:0923aa1fb1edc4357507e6620bb2f97e96495c0c1beb9acd5285d770fc98a29e"
+    },
+    {
+      "kind": "skill",
+      "name": "blast-radius",
+      "digest": "sha256:9e253c13fe97ebeb1d3b0de3abad6fbf743d9b24af17976afeba13046b140d0c"
+    },
+    {
+      "kind": "skill",
+      "name": "bro",
+      "digest": "sha256:ddb57319c6b522e76dace2b7b5ece0caf4c8606c29cc5db7a752674e9e584242"
+    },
+    {
+      "kind": "agent",
+      "name": "comment-sicko",
+      "digest": "sha256:1d133f00d12e286a96aff5115587264e8bb384fe71e125f3a95d111e4d8af563"
+    },
+    {
+      "kind": "skill",
+      "name": "correct",
+      "digest": "sha256:b3609881d43d164888047acc8ce75322fcd5a4c01fa9bfb215b3d686653d1b53"
+    },
+    {
+      "kind": "skill",
+      "name": "create-formal-verification-skill",
+      "digest": "sha256:6163685b1fbc5ee0227b84677935a0f98a7d9d829aab7481c9cb2c955b6cdf2f"
+    },
+    {
+      "kind": "skill",
+      "name": "create-verification-skill",
+      "digest": "sha256:cb8a99059aecdf39ac592a53949543aa81ce3afbd3d3955ab3999b1c92fc9e79"
+    },
+    {
+      "kind": "skill",
+      "name": "figure-it-out",
+      "digest": "sha256:0861ab479daf0c6905d61e982ca31a974f319fb394917c3e7c0440bbdbe30af5"
+    },
+    {
+      "kind": "skill",
+      "name": "how",
+      "digest": "sha256:b4252a8887a4dd3e5ec2bb727102c1d3dbd03f10aded2edbd18a1a6b7ced9389"
+    },
+    {
+      "kind": "skill",
+      "name": "in-your-own-words",
+      "digest": "sha256:8eef72ad69d793ef5e59a9b06eea7c07fb68a9b343b3156242622acdce971d3c"
+    },
+    {
+      "kind": "skill",
+      "name": "interrogate",
+      "digest": "sha256:002e91266aeae408cc968729fe625fae6850f13f5e7baecdadf6f3dd22a0308a"
+    },
+    {
+      "kind": "skill",
+      "name": "ketchup",
+      "digest": "sha256:1c0017a15c06cdf98a72158a72f5bf403f9042b12244cf538557309ed846d2b0"
+    },
+    {
+      "kind": "skill",
+      "name": "ketchup-video",
+      "digest": "sha256:bf29d2fa658f122737922af8e51c1db9449efa9df8b490e8bd00ccc92acebd82"
+    },
+    {
+      "kind": "skill",
+      "name": "maintain-formal-verification-skill",
+      "digest": "sha256:e5312ee349c5d7ab0056f435efff19cbfd95759a5241586b86b9990c6c2c03e1"
+    },
+    {
+      "kind": "skill",
+      "name": "maintain-verification-skill",
+      "digest": "sha256:a8887ce4a603ec9f5f899943615720fb138dc4f717921413f46d45d5b97e0795"
+    },
+    {
+      "kind": "skill",
+      "name": "make-bot-ui",
+      "digest": "sha256:50e4ad919427ad972cb5cfb725672a490fbd8d077dbb3a53d464d9cdc8e0cd97"
+    },
+    {
+      "kind": "skill",
+      "name": "no-comments",
+      "digest": "sha256:50c902c1ec89e41b562d9642529f935c380643a014f98b0d752af72498ace8fa"
+    },
+    {
+      "kind": "skill",
+      "name": "no-prose",
+      "digest": "sha256:f706698c6e69c73f9acae23df3ceba1b69420d93e68ec029a1bdd5301a53f068"
+    },
+    {
+      "kind": "skill",
+      "name": "principle-attack-the-premise",
+      "digest": "sha256:c9f607684126dab05fa65232621187c9b2f4c8c8d5b872cf001485e696544c9c"
+    },
+    {
+      "kind": "skill",
+      "name": "principle-boundary-discipline",
+      "digest": "sha256:0323c86cead1dca32b81f7687ff1f88b961b78261f5015084da114270a6184c9"
+    },
+    {
+      "kind": "skill",
+      "name": "principle-build-the-lever",
+      "digest": "sha256:7d74a15704306ecd3a4081fb0d234599f052051e52c7c83f8a8483eabce059a6"
+    },
+    {
+      "kind": "skill",
+      "name": "principle-encode-lessons-in-structure",
+      "digest": "sha256:7e5023027854366ede7290be592f8f24fde661be38984aabbfc27372cd2a2cc2"
+    },
+    {
+      "kind": "skill",
+      "name": "principle-exhaust-the-design-space",
+      "digest": "sha256:b55cd916f3d614055a003d96c8800076f0a458a00bb7144bfa166e410d07c355"
+    },
+    {
+      "kind": "skill",
+      "name": "principle-experience-first",
+      "digest": "sha256:ae890c08ed63c78c135ef3a97ef24d5ceb7eb932decd8744767fbf7c067f86f1"
+    },
+    {
+      "kind": "skill",
+      "name": "principle-explain-the-number",
+      "digest": "sha256:0bd791308a51e04ea0a0c70d5dafe434138e8d33f4664e3670b147b939f2c916"
+    },
+    {
+      "kind": "skill",
+      "name": "principle-fix-root-causes",
+      "digest": "sha256:a5685a37fccc1733e396d9202452b0720b0d918485911050932353abc9a745db"
+    },
+    {
+      "kind": "skill",
+      "name": "principle-foundational-thinking",
+      "digest": "sha256:4ebe7229769df3cb83a006370f844f3efb29e006d8f2100a87ca8b145459e292"
+    },
+    {
+      "kind": "skill",
+      "name": "principle-guard-the-context-window",
+      "digest": "sha256:781048b139544230782198946082ffeae79c79b2f990cd34075ddf97495e44dc"
+    },
+    {
+      "kind": "skill",
+      "name": "principle-laziness-protocol",
+      "digest": "sha256:5f3dc8c67f36e611b39c3f45eb0bfce8af61f0aea379a52b5a4594c53ff77525"
+    },
+    {
+      "kind": "skill",
+      "name": "principle-make-operations-idempotent",
+      "digest": "sha256:76512bca24f99db2021a9f03ba238be235f965417ca7962cafa6e71c2f968024"
+    },
+    {
+      "kind": "skill",
+      "name": "principle-migrate-callers-then-delete-legacy-apis",
+      "digest": "sha256:9e50d7c81f72b52bef6d8219a28ef5d3a5494c17cea63b8199913f316e14c685"
+    },
+    {
+      "kind": "skill",
+      "name": "principle-minimize-reader-load",
+      "digest": "sha256:a90b7a6503d344c6dc09f5fdecf4a614c8d6bac4b5455aab31941f71168f0ae4"
+    },
+    {
+      "kind": "skill",
+      "name": "principle-model-the-domain",
+      "digest": "sha256:da18bd20bec6ae066acad7156206460e45c83ef8285e9adf7bfaa7407d951f74"
+    },
+    {
+      "kind": "skill",
+      "name": "principle-never-block-on-the-human",
+      "digest": "sha256:2ab07f722321cb45b56a3eecf413a73416b0d42633cc06c00eb552173d60938e"
+    },
+    {
+      "kind": "skill",
+      "name": "principle-outcome-oriented-execution",
+      "digest": "sha256:5a8cd79c78cb4cb082d1d75bdbc026f54347af847a50c2b6f41199ab3ea2668c"
+    },
+    {
+      "kind": "skill",
+      "name": "principle-prove-it-works",
+      "digest": "sha256:e2807f4149e7863d4af9a62c4f2151cdbcbbb1fb1a92e68fd302c7300fe84d87"
+    },
+    {
+      "kind": "skill",
+      "name": "principle-redesign-from-first-principles",
+      "digest": "sha256:00aab081a4697f401dc087e54162db36ba27c5e7e701118fce28ac084383cccd"
+    },
+    {
+      "kind": "skill",
+      "name": "principle-separate-before-serializing-shared-state",
+      "digest": "sha256:83abbd1b78241433729b80563dc9b554c8c49b6917de7bd6a380c4bdcec2e4fa"
+    },
+    {
+      "kind": "skill",
+      "name": "principle-sequence-verifiable-units",
+      "digest": "sha256:aa4e46fac7c2197216de6ed93be649217afbd0b8b026ed7b14a82a156775927a"
+    },
+    {
+      "kind": "skill",
+      "name": "principle-subtract-before-you-add",
+      "digest": "sha256:5acd98a7d943c01038ccf3c7f98bf2321a0c8c9b3871e654f089c68ad7bc9c2e"
+    },
+    {
+      "kind": "skill",
+      "name": "principle-test-behavior-not-implementation",
+      "digest": "sha256:298d36b811f7140a7b5c8e55033574c3367e299c4c946d05eec59411386f3de7"
+    },
+    {
+      "kind": "skill",
+      "name": "principle-type-system-discipline",
+      "digest": "sha256:942fd96cbe935622fdf316ec92698e4a064a615f06a0d903b1cd98dfc63bc75b"
+    },
+    {
+      "kind": "skill",
+      "name": "pstack-tdd",
+      "digest": "sha256:a3fd77a758673d1caa8d72df8d3f7a2ce38a404f49c7bd165f17a36380be1d63"
+    },
+    {
+      "kind": "skill",
+      "name": "pstack-teach",
+      "digest": "sha256:45adfd5965de780bfebbc402bf167c55a99f1b25b8aadc1890910c0779dcb110"
+    },
+    {
+      "kind": "skill",
+      "name": "recall",
+      "digest": "sha256:4baad300c21acbf196400249c3440f3187f2598220cf5c6895371bbf753a33e2"
+    },
+    {
+      "kind": "skill",
+      "name": "reflect",
+      "digest": "sha256:5a32b62b78845711b35d8ce443df5e647dadee9d74f9aca6dc29e23c76151137"
+    },
+    {
+      "kind": "skill",
+      "name": "reframe",
+      "digest": "sha256:aaee1aa903f7a0c59c5949c5ebda76455b11a9ab2132796d97db16df3ff7db81"
+    },
+    {
+      "kind": "skill",
+      "name": "setup-pstack",
+      "digest": "sha256:e75e1f9260d340d39896f23aec4ec92eca2caf12819cb631c57b7c90ddf464a1"
+    },
+    {
+      "kind": "skill",
+      "name": "sharpen",
+      "digest": "sha256:74c708db4966d9d7965b13c05a1f5f63bac0b8f9ff14208ece8c8947cfd8b3ce"
+    },
+    {
+      "kind": "skill",
+      "name": "show-me-your-work",
+      "digest": "sha256:f953c91a39a8a4fe55fe0422d1100ecbbae84055a38bcf749f69951ddaa8429d"
+    },
+    {
+      "kind": "skill",
+      "name": "statechart",
+      "digest": "sha256:5049e1f818f4accffbf1e8153a6eb12d53bc462c43cf326305d8ead6a3d7b73e"
+    },
+    {
+      "kind": "skill",
+      "name": "swarm",
+      "digest": "sha256:42e449cc4fc42b39f6e28b50ebed2232ec62f912fee87e1679ad94041a319aef"
+    },
+    {
+      "kind": "skill",
+      "name": "technical-writing",
+      "digest": "sha256:029af76473a2f6cc0a8eb8284f07c319b076243f61f0b4ed65f9151e34c0153a"
+    },
+    {
+      "kind": "skill",
+      "name": "typescript-best-practices",
+      "digest": "sha256:8ea8547fd68224cfdc068ea26880cdd8851cf90f39446ab877e180c546cefeed"
+    },
+    {
+      "kind": "skill",
+      "name": "unslop",
+      "digest": "sha256:72a59046ee0158bb5b7ca1819be70fc523cd752d09823a60c351d48b49065d04"
+    },
+    {
+      "kind": "skill",
+      "name": "why",
+      "digest": "sha256:9ce2ea9a09715b3ef609237a03171fd920385d70386befb0520be517ee3bbc0f"
+    }
+  ]
+}

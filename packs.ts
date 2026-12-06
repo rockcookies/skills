@@ -65,6 +65,23 @@ export const packs: Packs = {
   },
 
   // ── JS / TypeScript skills ────────────────────────────────────────────
+  'pstack-core': {
+    description:
+      'pstack core: orchestration (figure-it-out), shaping and parallel review (architect, arena, interrogate, swarm, blast-radius), output discipline and evidence (unslop, technical-writing, no-comments, show-me-your-work, benchmark-checklist)',
+    skills: [
+      'figure-it-out',
+      'architect',
+      'arena',
+      'interrogate',
+      'swarm',
+      'blast-radius',
+      'show-me-your-work',
+      'unslop',
+      'technical-writing',
+      'no-comments',
+      'benchmark-checklist',
+    ],
+  },
   'web-standards': {
     description: 'Type discipline, React best practices, code and CSS style conventions',
     skills: [
