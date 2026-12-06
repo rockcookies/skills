@@ -24,8 +24,8 @@
       "rules": [],
       "commands": [],
       "repo": "https://github.com/antfu/skills",
-      "upstream_committed_sha": "0ecc25a6dcc805074133f7315fb6965450c70990",
-      "upstream_committed_at": "2026-11-27T09:36:06+09:00",
+      "upstream_committed_sha": "891e3274dce6202665d6ad8bf5c5e629c102f31f",
+      "upstream_committed_at": "2026-12-04T19:28:23+09:00",
       "items_digest": "sha256:fc52cccd7ede773817c9874a1c31b8d5a50390b0eb8c1f2387acff32780a96c9",
       "items_changed_at": "2026-11-27T02:52:15.351Z"
     },
@@ -44,8 +44,8 @@
       "rules": [],
       "commands": [],
       "repo": "https://github.com/anthropics/skills",
-      "upstream_committed_sha": "6e83444ffacecd38b93d1be8381967de84a427f6",
-      "upstream_committed_at": "2026-12-01T18:11:23-05:00",
+      "upstream_committed_sha": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "upstream_committed_at": "2026-12-04T09:28:56-08:00",
       "items_digest": "sha256:2b26594e869cbdc1b30618cf0b1b50c0a2471620300a751de8adcb75ccfe03bb",
       "items_changed_at": "2026-11-27T02:52:15.351Z"
     },
@@ -72,122 +72,6 @@
     "cursor-plugins": {
       "skills": [
         {
-          "name": "benchmark-checklist",
-          "digest": "sha256:347617961381b2369a45dc906ef963071e7e7d6de9ea9f2adcb44424eb66e5b7"
-        },
-        {
-          "name": "how",
-          "digest": "sha256:6148219e997207300c02920e66b810a53673aab47cfa99bd34e1dd15bb0ad8d4"
-        },
-        {
-          "name": "principle-attack-the-premise",
-          "digest": "sha256:8163d761f9465ea72458f8c0aa0b811380163d7f45f490f7bae09bf508062246"
-        },
-        {
-          "name": "principle-boundary-discipline",
-          "digest": "sha256:2370df2f02761afd39c57a36678014c4b78de6149cd5847fddd088035c17b8e7"
-        },
-        {
-          "name": "principle-build-the-lever",
-          "digest": "sha256:c821a8764053393d4c6f891fd1bc2a1571304407487b1d4d5ef7962e116da5f5"
-        },
-        {
-          "name": "principle-encode-lessons-in-structure",
-          "digest": "sha256:b1db2eda2bf321b376cb3d64c3341f27ef28b6ae671aa590dcb7f412368baf40"
-        },
-        {
-          "name": "principle-exhaust-the-design-space",
-          "digest": "sha256:cc77efe319c10d7f3ee5753c381024abde292785879a8d9826cf77e6afe150da"
-        },
-        {
-          "name": "principle-experience-first",
-          "digest": "sha256:657c14673679c2b13527f479084d4a992105854a0e6ae5e054b98ec977923d78"
-        },
-        {
-          "name": "principle-explain-the-number",
-          "digest": "sha256:fb345163e3f729ea12dd85064aaea80c981946c4fc922eec7afcf45def7a6f18"
-        },
-        {
-          "name": "principle-fix-root-causes",
-          "digest": "sha256:d118ad0ebd1c2ecce4a31bb4957ca16286c4966c5a938f409445f33804624c17"
-        },
-        {
-          "name": "principle-foundational-thinking",
-          "digest": "sha256:154bab1637a0fbdf686eca1c2c0cecde27c73141b72ea858ad5f0e7cd8d3a7cd"
-        },
-        {
-          "name": "principle-guard-the-context-window",
-          "digest": "sha256:b642f3b49db61946b606ef8760063dce81731ec4dfd487270f89c317a0d1fe09"
-        },
-        {
-          "name": "principle-laziness-protocol",
-          "digest": "sha256:483f9ecd4b76cc8290c0d02172f9ade527afd8121f70c875f5e8e3b45c899a2c"
-        },
-        {
-          "name": "principle-make-operations-idempotent",
-          "digest": "sha256:ec655fb2c5a68cf834654f366b5ea705d69f5db9e0928f6b211f09e86f6602b2"
-        },
-        {
-          "name": "principle-migrate-callers-then-delete-legacy-apis",
-          "digest": "sha256:08020316f4ad2f61d49dc07e05117ca95d47ce50865f72dd3f7da64be8c72e45"
-        },
-        {
-          "name": "principle-minimize-reader-load",
-          "digest": "sha256:e01ceb579969662ac8ea0b7e2b2e47534f813e14de68145a70336412ed19f862"
-        },
-        {
-          "name": "principle-model-the-domain",
-          "digest": "sha256:d1e4229431912a5de44d5bc7d63d1709c22e85ebe266fb909295531fb5e17387"
-        },
-        {
-          "name": "principle-never-block-on-the-human",
-          "digest": "sha256:78d0b0b94d837b664a68dad9f0990f264a239a4d8d8db94c0f972ad4a164c9a1"
-        },
-        {
-          "name": "principle-outcome-oriented-execution",
-          "digest": "sha256:5182c7dc8778795f37753803eac8364c53a7f9a87aca3dc427aaf21e8af411aa"
-        },
-        {
-          "name": "principle-prove-it-works",
-          "digest": "sha256:c6905f6db39bf5892d326f9f9c7ba4c942e4f4bee64ce5b32271cd476bfb480b"
-        },
-        {
-          "name": "principle-redesign-from-first-principles",
-          "digest": "sha256:a528a69c910d38d386769a97cd877d93d8522f3ca1ec8cd8c9c814d4256082f4"
-        },
-        {
-          "name": "principle-separate-before-serializing-shared-state",
-          "digest": "sha256:65f705e803c5ad9c6c0f494ee8bddb2a7c2592e7ce3044fd1087814f91d26eba"
-        },
-        {
-          "name": "principle-sequence-verifiable-units",
-          "digest": "sha256:1ee5809d167066b07462c8a8b41c23360cdf55dc5c551ae3b50f4ee2148da918"
-        },
-        {
-          "name": "principle-subtract-before-you-add",
-          "digest": "sha256:641ecc913c0d5591c07cbd1e8f2caafc49afc0badb8660ed7d017d9b286ada2d"
-        },
-        {
-          "name": "principle-test-behavior-not-implementation",
-          "digest": "sha256:5886183f861a6f1513c0f25ed679edfcc7af60d58aa2290e42a8e327deb0ce46"
-        },
-        {
-          "name": "principle-type-system-discipline",
-          "digest": "sha256:dc149e4c59cde9507509ea13fadd9d0fba6759d16b1c7f760cc5a13607dad4e4"
-        },
-        {
-          "name": "pstack-tdd",
-          "digest": "sha256:281d3a089da31bbf9272c0fe72ffee0c264ef5d494bdefd0abb5949f4c4440db"
-        },
-        {
-          "name": "show-me-your-work",
-          "digest": "sha256:e114a11b291c16aab58371752a00e107831ccb42b4f2606b1409cb308890b34e"
-        },
-        {
-          "name": "technical-writing",
-          "digest": "sha256:4e3faff5d4db1186b7caa91e7a48d4f0bef579a5352394ce34c34150bd2a9644"
-        },
-        {
           "name": "thermo-nuclear-code-quality-review",
           "digest": "sha256:f81fa45ac662b4606125f4f01cd6aa8464bd992e6c6fbfac0e7ab82b122f24c6"
         },
@@ -198,18 +82,6 @@
         {
           "name": "thermos",
           "digest": "sha256:337d37a6f103e7a1ef43b8bb29b95c33dc52e0ab39682ac51e917193089e08cf"
-        },
-        {
-          "name": "typescript-best-practices",
-          "digest": "sha256:1e276db1a2e58a704d91931c50f8b7dfca9a4f993718a2915c758189d11eb90a"
-        },
-        {
-          "name": "unslop",
-          "digest": "sha256:15b9caf96be3c8aabfc9e3737a8263a746f44e2c0d69b40b77a1e0e050239ecb"
-        },
-        {
-          "name": "why",
-          "digest": "sha256:bd4ebddf96e013bcc8d025e9e38727bff8da9263552f43d2ed8e5d378464a98a"
         }
       ],
       "agents": [
@@ -225,10 +97,10 @@
       "rules": [],
       "commands": [],
       "repo": "https://github.com/cursor/plugins",
-      "upstream_committed_sha": "aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb",
-      "upstream_committed_at": "2026-12-03T20:00:21-06:00",
-      "items_digest": "sha256:ff86bd278627134417fa068a3a39467c11c78d9e4f4f4b10d332788e50bcac70",
-      "items_changed_at": "2026-11-27T02:52:15.351Z"
+      "upstream_committed_sha": "ab87fbc2134ca71833bfb23e44ac4cb398960053",
+      "upstream_committed_at": "2026-12-05T14:25:54-08:00",
+      "items_digest": "sha256:4dc2095e5f4f0590abcb7d0da140da2a771125872943cd6306435a781138707d",
+      "items_changed_at": "2026-12-06T13:42:37.683Z"
     },
     "custom": {
       "skills": [
@@ -353,8 +225,8 @@
       "rules": [],
       "commands": [],
       "repo": "https://github.com/pbakaus/impeccable",
-      "upstream_committed_sha": "683700b54d32e424aaa9f4474efac11e499d20c7",
-      "upstream_committed_at": "2026-12-03T17:58:15-08:00",
+      "upstream_committed_sha": "2c8eadfe116fd49e53ac8bc7e0b90495758335e5",
+      "upstream_committed_at": "2026-12-05T16:46:20-08:00",
       "items_digest": "sha256:76366085dd073109e88b9c2bd78eeabc688290e1c060b67fe535d4e41cb4145e",
       "items_changed_at": "2026-12-04T02:07:00.769Z"
     },
@@ -542,6 +414,255 @@
       "upstream_committed_at": "2026-11-30T15:36:14-07:00",
       "items_digest": "sha256:3cd20885bdbb8166769537d13a8f08ce6c8c62edcd69d7b2cf1c7c9c2ab6fcc9",
       "items_changed_at": "2026-11-27T02:52:15.351Z"
+    },
+    "pstack": {
+      "skills": [
+        {
+          "name": "architect",
+          "digest": "sha256:3fcea946397babbf191b18f9c0aaa4efa0af8ec5d46c75738689b0039e71f42c"
+        },
+        {
+          "name": "arena",
+          "digest": "sha256:17c25853aa3c6d7cb17f6e8a668f60a0f58adca393d7f32d540dec90a4c023a9"
+        },
+        {
+          "name": "automate-me",
+          "digest": "sha256:a71d258f06427ee7a0ade12023f9120cf948c4692c4817dd4c1c4df4496d9531"
+        },
+        {
+          "name": "benchmark-checklist",
+          "digest": "sha256:0923aa1fb1edc4357507e6620bb2f97e96495c0c1beb9acd5285d770fc98a29e"
+        },
+        {
+          "name": "blast-radius",
+          "digest": "sha256:9e253c13fe97ebeb1d3b0de3abad6fbf743d9b24af17976afeba13046b140d0c"
+        },
+        {
+          "name": "bro",
+          "digest": "sha256:ddb57319c6b522e76dace2b7b5ece0caf4c8606c29cc5db7a752674e9e584242"
+        },
+        {
+          "name": "correct",
+          "digest": "sha256:b3609881d43d164888047acc8ce75322fcd5a4c01fa9bfb215b3d686653d1b53"
+        },
+        {
+          "name": "create-formal-verification-skill",
+          "digest": "sha256:6163685b1fbc5ee0227b84677935a0f98a7d9d829aab7481c9cb2c955b6cdf2f"
+        },
+        {
+          "name": "create-verification-skill",
+          "digest": "sha256:cb8a99059aecdf39ac592a53949543aa81ce3afbd3d3955ab3999b1c92fc9e79"
+        },
+        {
+          "name": "figure-it-out",
+          "digest": "sha256:0861ab479daf0c6905d61e982ca31a974f319fb394917c3e7c0440bbdbe30af5"
+        },
+        {
+          "name": "how",
+          "digest": "sha256:b4252a8887a4dd3e5ec2bb727102c1d3dbd03f10aded2edbd18a1a6b7ced9389"
+        },
+        {
+          "name": "in-your-own-words",
+          "digest": "sha256:8eef72ad69d793ef5e59a9b06eea7c07fb68a9b343b3156242622acdce971d3c"
+        },
+        {
+          "name": "interrogate",
+          "digest": "sha256:002e91266aeae408cc968729fe625fae6850f13f5e7baecdadf6f3dd22a0308a"
+        },
+        {
+          "name": "ketchup",
+          "digest": "sha256:1c0017a15c06cdf98a72158a72f5bf403f9042b12244cf538557309ed846d2b0"
+        },
+        {
+          "name": "ketchup-video",
+          "digest": "sha256:bf29d2fa658f122737922af8e51c1db9449efa9df8b490e8bd00ccc92acebd82"
+        },
+        {
+          "name": "maintain-formal-verification-skill",
+          "digest": "sha256:e5312ee349c5d7ab0056f435efff19cbfd95759a5241586b86b9990c6c2c03e1"
+        },
+        {
+          "name": "maintain-verification-skill",
+          "digest": "sha256:a8887ce4a603ec9f5f899943615720fb138dc4f717921413f46d45d5b97e0795"
+        },
+        {
+          "name": "make-bot-ui",
+          "digest": "sha256:50e4ad919427ad972cb5cfb725672a490fbd8d077dbb3a53d464d9cdc8e0cd97"
+        },
+        {
+          "name": "no-comments",
+          "digest": "sha256:50c902c1ec89e41b562d9642529f935c380643a014f98b0d752af72498ace8fa"
+        },
+        {
+          "name": "no-prose",
+          "digest": "sha256:f706698c6e69c73f9acae23df3ceba1b69420d93e68ec029a1bdd5301a53f068"
+        },
+        {
+          "name": "principle-attack-the-premise",
+          "digest": "sha256:c9f607684126dab05fa65232621187c9b2f4c8c8d5b872cf001485e696544c9c"
+        },
+        {
+          "name": "principle-boundary-discipline",
+          "digest": "sha256:0323c86cead1dca32b81f7687ff1f88b961b78261f5015084da114270a6184c9"
+        },
+        {
+          "name": "principle-build-the-lever",
+          "digest": "sha256:7d74a15704306ecd3a4081fb0d234599f052051e52c7c83f8a8483eabce059a6"
+        },
+        {
+          "name": "principle-encode-lessons-in-structure",
+          "digest": "sha256:7e5023027854366ede7290be592f8f24fde661be38984aabbfc27372cd2a2cc2"
+        },
+        {
+          "name": "principle-exhaust-the-design-space",
+          "digest": "sha256:b55cd916f3d614055a003d96c8800076f0a458a00bb7144bfa166e410d07c355"
+        },
+        {
+          "name": "principle-experience-first",
+          "digest": "sha256:ae890c08ed63c78c135ef3a97ef24d5ceb7eb932decd8744767fbf7c067f86f1"
+        },
+        {
+          "name": "principle-explain-the-number",
+          "digest": "sha256:0bd791308a51e04ea0a0c70d5dafe434138e8d33f4664e3670b147b939f2c916"
+        },
+        {
+          "name": "principle-fix-root-causes",
+          "digest": "sha256:a5685a37fccc1733e396d9202452b0720b0d918485911050932353abc9a745db"
+        },
+        {
+          "name": "principle-foundational-thinking",
+          "digest": "sha256:4ebe7229769df3cb83a006370f844f3efb29e006d8f2100a87ca8b145459e292"
+        },
+        {
+          "name": "principle-guard-the-context-window",
+          "digest": "sha256:781048b139544230782198946082ffeae79c79b2f990cd34075ddf97495e44dc"
+        },
+        {
+          "name": "principle-laziness-protocol",
+          "digest": "sha256:5f3dc8c67f36e611b39c3f45eb0bfce8af61f0aea379a52b5a4594c53ff77525"
+        },
+        {
+          "name": "principle-make-operations-idempotent",
+          "digest": "sha256:76512bca24f99db2021a9f03ba238be235f965417ca7962cafa6e71c2f968024"
+        },
+        {
+          "name": "principle-migrate-callers-then-delete-legacy-apis",
+          "digest": "sha256:9e50d7c81f72b52bef6d8219a28ef5d3a5494c17cea63b8199913f316e14c685"
+        },
+        {
+          "name": "principle-minimize-reader-load",
+          "digest": "sha256:a90b7a6503d344c6dc09f5fdecf4a614c8d6bac4b5455aab31941f71168f0ae4"
+        },
+        {
+          "name": "principle-model-the-domain",
+          "digest": "sha256:da18bd20bec6ae066acad7156206460e45c83ef8285e9adf7bfaa7407d951f74"
+        },
+        {
+          "name": "principle-never-block-on-the-human",
+          "digest": "sha256:2ab07f722321cb45b56a3eecf413a73416b0d42633cc06c00eb552173d60938e"
+        },
+        {
+          "name": "principle-outcome-oriented-execution",
+          "digest": "sha256:5a8cd79c78cb4cb082d1d75bdbc026f54347af847a50c2b6f41199ab3ea2668c"
+        },
+        {
+          "name": "principle-prove-it-works",
+          "digest": "sha256:e2807f4149e7863d4af9a62c4f2151cdbcbbb1fb1a92e68fd302c7300fe84d87"
+        },
+        {
+          "name": "principle-redesign-from-first-principles",
+          "digest": "sha256:00aab081a4697f401dc087e54162db36ba27c5e7e701118fce28ac084383cccd"
+        },
+        {
+          "name": "principle-separate-before-serializing-shared-state",
+          "digest": "sha256:83abbd1b78241433729b80563dc9b554c8c49b6917de7bd6a380c4bdcec2e4fa"
+        },
+        {
+          "name": "principle-sequence-verifiable-units",
+          "digest": "sha256:aa4e46fac7c2197216de6ed93be649217afbd0b8b026ed7b14a82a156775927a"
+        },
+        {
+          "name": "principle-subtract-before-you-add",
+          "digest": "sha256:5acd98a7d943c01038ccf3c7f98bf2321a0c8c9b3871e654f089c68ad7bc9c2e"
+        },
+        {
+          "name": "principle-test-behavior-not-implementation",
+          "digest": "sha256:298d36b811f7140a7b5c8e55033574c3367e299c4c946d05eec59411386f3de7"
+        },
+        {
+          "name": "principle-type-system-discipline",
+          "digest": "sha256:942fd96cbe935622fdf316ec92698e4a064a615f06a0d903b1cd98dfc63bc75b"
+        },
+        {
+          "name": "pstack-tdd",
+          "digest": "sha256:a3fd77a758673d1caa8d72df8d3f7a2ce38a404f49c7bd165f17a36380be1d63"
+        },
+        {
+          "name": "pstack-teach",
+          "digest": "sha256:45adfd5965de780bfebbc402bf167c55a99f1b25b8aadc1890910c0779dcb110"
+        },
+        {
+          "name": "recall",
+          "digest": "sha256:4baad300c21acbf196400249c3440f3187f2598220cf5c6895371bbf753a33e2"
+        },
+        {
+          "name": "reflect",
+          "digest": "sha256:5a32b62b78845711b35d8ce443df5e647dadee9d74f9aca6dc29e23c76151137"
+        },
+        {
+          "name": "reframe",
+          "digest": "sha256:aaee1aa903f7a0c59c5949c5ebda76455b11a9ab2132796d97db16df3ff7db81"
+        },
+        {
+          "name": "setup-pstack",
+          "digest": "sha256:e75e1f9260d340d39896f23aec4ec92eca2caf12819cb631c57b7c90ddf464a1"
+        },
+        {
+          "name": "sharpen",
+          "digest": "sha256:74c708db4966d9d7965b13c05a1f5f63bac0b8f9ff14208ece8c8947cfd8b3ce"
+        },
+        {
+          "name": "show-me-your-work",
+          "digest": "sha256:f953c91a39a8a4fe55fe0422d1100ecbbae84055a38bcf749f69951ddaa8429d"
+        },
+        {
+          "name": "statechart",
+          "digest": "sha256:e62feab65928a521b838378fe896148a3718e8cd45f094a29166916c764f5c3c"
+        },
+        {
+          "name": "swarm",
+          "digest": "sha256:42e449cc4fc42b39f6e28b50ebed2232ec62f912fee87e1679ad94041a319aef"
+        },
+        {
+          "name": "technical-writing",
+          "digest": "sha256:029af76473a2f6cc0a8eb8284f07c319b076243f61f0b4ed65f9151e34c0153a"
+        },
+        {
+          "name": "typescript-best-practices",
+          "digest": "sha256:8ea8547fd68224cfdc068ea26880cdd8851cf90f39446ab877e180c546cefeed"
+        },
+        {
+          "name": "unslop",
+          "digest": "sha256:72a59046ee0158bb5b7ca1819be70fc523cd752d09823a60c351d48b49065d04"
+        },
+        {
+          "name": "why",
+          "digest": "sha256:9ce2ea9a09715b3ef609237a03171fd920385d70386befb0520be517ee3bbc0f"
+        }
+      ],
+      "agents": [
+        {
+          "name": "comment-sicko",
+          "digest": "sha256:1d133f00d12e286a96aff5115587264e8bb384fe71e125f3a95d111e4d8af563"
+        }
+      ],
+      "rules": [],
+      "commands": [],
+      "repo": "https://github.com/backnotprop/pstack",
+      "upstream_committed_sha": "0ee0b4e6e8f38209605c4c01c94259304b45fd5d",
+      "upstream_committed_at": "2026-12-06T00:24:11-05:00",
+      "items_digest": "sha256:0921d2d903163ebf4075f289d59090002d77b74b29c1447f95d42cec669aecbc",
+      "items_changed_at": "2026-12-06T14:10:58.486Z"
     },
     "samber-golang": {
       "skills": [
@@ -882,8 +1003,8 @@
       "rules": [],
       "commands": [],
       "repo": "https://github.com/vercel-labs/skills",
-      "upstream_committed_sha": "2d5b28f4af977656e8a52042d6ad0e7e864b05e0",
-      "upstream_committed_at": "2026-12-04T11:08:24+09:00",
+      "upstream_committed_sha": "71e158fd4abf3aa2f1c9d51d06e83d74a1cfa862",
+      "upstream_committed_at": "2026-12-04T03:27:36Z",
       "items_digest": "sha256:3c33b1d6dbe7c65349efaedd4f880597d528ccbc8fda96ea520adceadbd13091",
       "items_changed_at": "2026-11-27T02:52:15.351Z"
     },
@@ -918,8 +1039,8 @@
       "rules": [],
       "commands": [],
       "repo": "https://github.com/vercel-labs/agent-browser",
-      "upstream_committed_sha": "90266338233d36efad9d037c989d7e70e67cb321",
-      "upstream_committed_at": "2026-12-03T20:28:25-03:00",
+      "upstream_committed_sha": "f5457eab66a1f086deb6a0052bad0df7003a9b96",
+      "upstream_committed_at": "2026-12-05T18:35:25-05:00",
       "items_digest": "sha256:b2af49a7216d56ed2726ced343b0ca59a133237210fc77685f26d614487f8f97",
       "items_changed_at": "2026-11-27T02:52:15.351Z"
     },
