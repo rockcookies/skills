@@ -1,10 +1,10 @@
-# 长示例
+# 示例
 
-规则本身在 `style-core.md`、`style-ui.md`。这里只放需要完整代码才讲得清的例子。
+规则在 `style-core.md`、`style-ui.md`、`naming-react.md`。这里只放需要完整代码才讲得清的例子。
 
 ## 复杂条件：命名布尔 vs 内联
 
-把“业务谓词”抽成名字；把“便宜的短路守卫”留在 `if` 里。不要为每一个原子比较都建变量，只有合成后的意图需要名字时才抽。
+业务谓词抽成名字，便宜的短路守卫留在 `if` 里。只有合成后的意图需要名字时才抽。
 
 ```ts
 type CanEditPostOptions = {
@@ -73,7 +73,7 @@ const toneByStatus = {
 const tone = toneByStatus[status]
 ```
 
-## 组件只管展示：外提校验
+## 外提校验
 
 ```ts
 // order.validator.ts
@@ -87,8 +87,8 @@ export function validateOrder(order: Order): string[] {
 ```
 
 ```tsx
-// OrderForm.tsx：只绑定数据与反馈
-function OrderForm({ order, onSave }: OrderFormProps) {
+// order-form.tsx：只绑定数据与反馈
+function OrderForm({ order, onSave }: { order: Order, onSave: (order: Order) => void }) {
   function submitOrder() {
     const errors = validateOrder(order)
     if (errors.length > 0) {
@@ -102,7 +102,38 @@ function OrderForm({ order, onSave }: OrderFormProps) {
 }
 ```
 
-只有 `validateOrder` 满足“抽函数的门槛”（可独立测试的纯逻辑）才这样拆。一次性的两行校验直接留在组件里。
+只有 `validateOrder` 是可独立测试的纯逻辑才这样拆。一次性的两行校验直接留在组件里。
+
+## shadcn 风格组件：cva 变体加 cn
+
+```tsx
+// badge.tsx
+const badgeVariants = cva('inline-flex items-center rounded-md px-2 py-0.5 text-xs', {
+  variants: {
+    variant: {
+      default: 'bg-primary text-primary-foreground',
+      outline: 'border text-foreground',
+    },
+  },
+  defaultVariants: { variant: 'default' },
+})
+
+function Badge({
+  className,
+  variant,
+  ...props
+}: React.ComponentProps<'span'> & VariantProps<typeof badgeVariants>) {
+  return (
+    <span
+      data-slot="badge"
+      className={cn(badgeVariants({ variant }), className)}
+      {...props}
+    />
+  )
+}
+
+export { Badge, badgeVariants }
+```
 
 ## JSX 上提的边界
 
@@ -119,4 +150,4 @@ const rows = items
 return <List rows={rows} />
 ```
 
-`&&` 守卫的条件须为布尔：`count && <Badge />` 这类可能为 `0` 的写法会渲染出 `0`，改三元。
+`count && <Badge />` 在 `count` 为 `0` 时会渲染出 `0`，改三元。

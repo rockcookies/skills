@@ -1,66 +1,63 @@
-# React 命名
+# React 命名（shadcn 风格）
 
-React 没有官方 style guide。以下与前端非组件模块形成**双轨文件命名**。通用规则见 `naming-core.md`、`naming-files.md`。
+前端按 shadcn/ui 现行写法：函数组件、具名导出、`cn` 加 `cva`、`data-slot`、复合组件。通用命名见 `naming-core.md` 与 `naming-files.md`。
 
-## 双轨文件命名
+`components/ui/` 下由 shadcn CLI 生成或更新的文件按上游原样保留，不套本文件。仓已有自己的组件文件命名时，跟仓。
 
-| 文件角色 | 文件名 | 导出名 |
-|----------|--------|--------|
-| React 组件 | `PascalCase.tsx` | 同名 `PascalCase` |
-| React Hook | `use` + `camelCase.ts` | 同名 |
-| 非组件逻辑（api/store/formatter） | `<concept>[.<role>].ts` | `camelCase` / `PascalCase` |
+## 文件与导出
 
-JSX 靠**标识符**首字母区分组件与 HTML 标签（`<UserProfile />` vs `<div />`），文件名不是运行时要求。
+组件、Hook 和其余模块都用 kebab-case 文件名：
 
-**仓级覆盖：** 若仓已统一用 kebab-case 组件文件（`user-profile.tsx` 导出 `UserProfile`），保持仓约定，不要在审查里逐个“纠正”。导入时组件标识符始终是 PascalCase。
+| 内容 | 文件 | 导出 |
+|------|------|------|
+| 组件 | `user-card.tsx` | `UserCard` |
+| 复合组件 | `card.tsx` | `Card`、`CardHeader`、`CardTitle`… |
+| Hook | `use-auth.ts` | `useAuth` |
+| 非组件逻辑 | `user.api.ts` | `camelCase` / `PascalCase` |
+
+- 具名导出，不用 `default`。框架要求 default 的入口（路由页、layout）除外。
+- 一个文件导出多个部件时，在文件末尾集中 `export { Card, CardHeader }`。
+- 含缩写的组件：`url-parser.tsx` 导出 `UrlParser`。
+- 用组件引用名命名，不用 `displayName`。
 
 ## 组件
 
-- 文件名与组件函数名一致，都是 `PascalCase`。用组件引用名命名，不用 `displayName` 替代。含约定缩写的组件按 `naming-core.md` 保留规范大小写：`URLParser.tsx` → `function URLParser()`。
-- 一个文件一个主组件；小组件共文件的条件见 `style-ui.md`「文件内组织」。
+- 用 `function` 声明，不用 `React.FC`。不用 `forwardRef`（React 19；仓还在 18 则跟仓）。
+- 包装原生元素时，props 类型取 `React.ComponentProps<'button'>` 并交叉自有字段。解构 `className`，其余 `...props` 放在最后展开到根元素。
+- 根元素加 `data-slot`，值为组件名的 kebab-case：`card-header`。
+- className 一律走 `cn(...)`，外部传入的 `className` 排在最后。不用模板字符串拼类名。
+- 变体用 `cva`：常量叫 `buttonVariants`，类型取 `VariantProps<typeof buttonVariants>`；变体维度叫 `variant`、`size`。
+- 多态用 `asChild` 加 Radix `Slot`。
+- 复合组件的子部件以父组件名作前缀：`Card`、`CardHeader`、`CardContent`。一个文件一个复合组件。
+
+```tsx
+function CardHeader({ className, ...props }: React.ComponentProps<'div'>) {
+  return (
+    <div
+      data-slot="card-header"
+      className={cn('flex flex-col gap-1.5 px-6', className)}
+      {...props}
+    />
+  )
+}
+```
 
 ## Props
 
-- 普通 prop：`camelCase`（`userName`、`phoneNumber`）。
-- 值为 React 组件的 prop：`PascalCase`（`HeaderComponent={DialogHeader}`）。
-- 布尔 prop：`is`/`has`/`can`/`should` 前缀（`isDisabled`、`hasError`、`canSubmit`、`shouldRender`）。
-- 平台契约 prop（转发的 HTML/DOM 属性，如 `disabled`、`className`）保留原名；布尔前缀只约束自有 API。
-- Props 类型：`ComponentNameProps`（`PaymentFormProps`）。
-
-```tsx
-<Dialog
-  userName="alice"
-  isOpen
-  onClose={closeDialog}
-  HeaderComponent={DialogHeader}
-/>
-```
-
-## 事件 prop 与处理器
-
-- 自定义回调 prop：`on` + 动作（`onSave`、`onUserSelect`、`onClose`）。传给 DOM 元素的原生事件属性（`onClick` 等）保持 React 契约名。
-- 组件内处理器优先用动作名（`saveUserData`）；复杂键盘场景的写法见 `naming-core.md`「事件处理器按动作命名」。
+- 镜像 DOM 或 Radix 契约的 prop 保留原名：`disabled`、`open`、`defaultOpen`、`checked`、`asChild`、`className`。
+- 自有布尔 prop 用 `is` / `has` / `can` / `should` 前缀。
+- 自有回调用 `on` + 动作（`onSave`、`onUserSelect`）。受控状态成对命名：`open` 与 `onOpenChange`、`value` 与 `onValueChange`。
+- 值为组件的 prop 用 `PascalCase`（`HeaderComponent={DialogHeader}`）。
+- Props 类型只在需要导出复用时命名为 `XxxProps`；否则内联。
 
 ## Hook
 
-文件名与函数名都以 `use` 开头：`useAuth.ts` → `function useAuth()`。禁止 `UseAuth.ts` 与 `use-auth.ts`。
+文件 `use-` 开头，函数 `use` 加 PascalCase：`use-auth.ts` 导出 `useAuth`。不用 `UseAuth.ts`、`useAuth.ts`。返回两项以内且顺序有意义用元组，否则返回具名对象。
 
-## 非组件模块
+## 目录
 
-Service、API、repository、validator、formatter 等不含 JSX 的文件用 `<concept>[.<role>].ts`：`user.api.ts`、`auth.repository.ts`、`format-date.ts`。`-` 与 `.` 的分工见 `naming-files.md`。
-
-## 目录布局
-
-默认按 feature 分组，组件文件直接放在 feature 目录里：
-
-```
-features/user-profile/UserProfile.tsx
-features/user-profile/useUserProfile.ts
-features/user-profile/user.api.ts
-```
-
-仓已采用“每个组件一个目录”（`components/UserProfile/UserProfile.tsx` 加 `index.ts` barrel）的，跟仓，但主实现文件仍要有具名文件名。
+跟 shadcn 的约定：`components/ui`（原语）、`hooks`（`use-*.ts`）、`lib`（`utils.ts` 只放 `cn`，其他按职责命名）。业务组件按 feature 分组，与 `naming-files.md` 的目录规则一致，全仓一种布局。
 
 ## 测试
 
-`UserProfile.test.tsx`、`useAuth.test.ts`，规则见 `naming-files.md`。
+`user-card.test.tsx`、`use-auth.test.ts`，规则见 `naming-files.md`。

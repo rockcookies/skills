@@ -1,87 +1,65 @@
 ---
 name: web-code-style
 description: >-
-  Web 全栈（React 前端与 Node 服务端）的命名约定与代码风格：标识符、文件、组件/Hook/props
-  命名，控制流、函数设计、间接层、JSX 复杂度与注释。写或审 Web 代码时使用，
-  即使用户没有明说「命名」或「风格」。
-  Not for 渲染性能与 hooks 规则（→ react-best-practices）、类型建模（→ typescript-best-practices）、
-  Vue SFC（→ vue-* skills）、formatter/linter 已覆盖的机械规则。
+  Web 全栈（React 前端按 shadcn 风格，Node 服务端，TypeScript）的命名约定与代码风格：标识符、文件名、组件/Hook/props 命名，
+  控制流、函数签名、JSX 复杂度、注释。写、改、审 Web 代码，或给变量、文件、组件起名、批量重命名时使用，
+  即使用户没有说「命名」或「风格」。
+  Not for 渲染性能与 hooks 规则（→ react-best-practices）、Vue SFC（→ vue-* skills）、formatter/linter 已覆盖的机械规则。
 when_to_use: >-
-  web-code-style, 起名, 命名审查, 变量名, 文件名, 语义后缀, 组件命名, Hook, props 命名, userID, HTTPClient, URLParser,
-  parseURL, TTL, 数字枚举, utils 抽屉, 双轨, 可读性, 风格审查, 控制流, 嵌套太深, 墙式条件, 参数过多, 函数太长,
-  JSX 堆逻辑
+  web-code-style, 起名, 命名审查, 批量重命名, 变量名, 文件名, 语义后缀, 组件命名, Hook, props 命名, 服务端命名,
+  userID, HTTPClient, URLParser, parseURL, TTL, 数字枚举, utils 抽屉, shadcn 风格, 可读性, 风格审查, 控制流,
+  嵌套太深, 墙式条件, 参数过多, 函数太长, JSX 堆逻辑
 user-invocable: true
 metadata:
   author: rockcookies
-  version: 3.2.0
+  version: 4.0.0
 ---
 
-**范围：** Web 全栈的 TypeScript：React（TSX）前端与 Node 服务端。命名与代码风格的通用规则适用任何层；React 专属规则（组件/Hook 文件名、props、JSX）只用于前端。类型建模与渲染性能归仓内对应技能（见「依赖」），本 skill 只规定它们怎么命名、怎么写得易读。
+# Web code style
 
-## 按任务读对应 references
+Web 全栈的 TypeScript：React 前端与 Node 服务端。命名与风格的通用规则适用任何层；组件、Hook、props、JSX 规则只用于前端，按 shadcn/ui 写法。
 
-| 任务 | 读哪些 references |
-|------|-------------------|
+## 按任务读 references
+
+| 任务 | 读哪些 |
+|------|--------|
 | 命名（任何层） | `references/naming-core.md`、`references/naming-files.md` |
-| React 前端的组件/Hook/props/文件名 | `references/naming-react.md` |
-| 写/审控制流、函数、注释（任何层） | `references/style-core.md` |
-| 写/审组件、JSX、文件内组织 | `references/style-ui.md` |
-| 需要长示例 | `references/examples.md` |
+| 前端组件、Hook、props、前端文件名 | `references/naming-react.md` |
+| 服务端：模块布局、角色后缀、路由、Drizzle 与数据库、HTTP、配置、队列 | `references/naming-server.md` |
+| 控制流、函数、状态、注释（任何层） | `references/style-core.md` |
+| 组件与 JSX 写法、文件内组织 | `references/style-ui.md` |
+| 需要完整代码示例 | `references/examples.md` |
 
-只读与当前任务相关的文件，不要一次全读。monorepo 里按**目标文件所在包**选路由：前端包用 React 双轨文件命名，服务端包一律走 `references/naming-files.md` 的默认轨。Vue SFC 见仓内 `vue-*` skills。
+只读与当前任务相关的文件。monorepo 里按目标文件所在包选规则：前端包用 `naming-react.md`，服务端包用 `naming-server.md`。
 
-## 优先级与工具边界
+## 优先级
 
-仓内 `AGENTS.md`、本地约定、相邻文件的现状，优先于本 skill。拿不准时保持文件内、仓内一致，不要为了套规则而重命名整个模块。
+仓内 `AGENTS.md`、本地约定、相邻文件的现状，优先于本技能。拿不准时保持文件内、仓内一致，不为套规则重命名整个模块。
 
-仓内 formatter / linter（Biome、`@antfu/eslint-config`、oxlint 等，以仓内实际配置为准）已强制的规则，以工具为准，审查时不重复提，本 skill 也不写死规则名。行宽、引号、分号、缩进、`else` after `return` 这类机械规则归工具。某类问题反复出现而工具没管，先在仓内工具里补规则，不要往本 skill 里加文字。本 skill 默认保留缩写规范大小写（`HTTPClient`、`parseURL`）；仓的工具或现有约定强制词形拼写（`HttpClient`）时，跟仓。示例代码的格式不代表规定。
+仓内 formatter / linter 已强制的规则以工具为准，审查不重复提。某类问题反复出现而工具没管，在仓内补 lint 规则或脚本，不往本技能加文字。
 
-框架、平台与第三方库的固定 API 名称（React 的 `onClick`、`disabled`，`URLSearchParams` 等）与框架保留的文件名不受本 skill 的重命名约束；第三方对象的字段在边界处转换成内部命名。
+缩写按普通单词拼写（`userId`、`parseUrl`、`HttpClient`）；仓的现有约定不同时，跟仓。框架、平台、第三方库的固定名称（`onClick`、`URLSearchParams`）和框架保留的文件名，不受本技能约束。`components/ui/` 里由 shadcn CLI 生成的文件按上游原样保留，不重命名、不按本技能审查。示例代码的格式不代表规定。
 
 ## 模式
 
-- **Coding**：写新代码时按速查表与对应 references 组织。完成判据：代码通过仓内 typecheck / lint / test，且速查表与对应 reference 的规则逐条满足。
-- **Review**：只找工具抓不到的问题：布尔裸名、`handleClick`、`utils`、数字枚举当真实零值、概念名不一致、文件命名与仓约定不符，以及过深嵌套、墙式条件、单调用者包装、JSX 里的复杂表达式、复述型注释。按「审查输出」汇报。完成判据：每条发现含 `文件:行`、对应规则、最小修改，按「审查输出」的顺序排。
-- **Audit**：全库审查按关注点分组（命名、控制流与函数、UI 与 JSX、文件组织、注释），可并行扫描后合并去重。完成判据：五个关注点各出结论（含「无」），合并去重后按「审查输出」汇报。
-
-## 速查表（命名摘要）
-
-速查表是摘要，不是独立的规则源。通用命名由 `references/naming-core.md` 定义，文件命名由 `references/naming-files.md` 定义，React 专属命名由 `references/naming-react.md` 定义。速查表与各 reference 保持一致，不得产生额外或相反的规则；修改规则先改 reference，再同步本表。本表只列最常命中的项；禁令与例外的全集以对应 reference 为准。
-
-| 元素 | 约定 | ✓ | ✗ |
-|------|------|---|---|
-| 变量、函数、方法 | `camelCase` | `fetchUser` | `FetchUser` |
-| 类、接口、类型 | `PascalCase`；接口无 `I` 前缀 | `Repository` | `IRepository` |
-| 顶层常量 | `SCREAMING_SNAKE_CASE`，按**角色**命名；局部 `const` 用 `camelCase` | `MAX_RETRY_COUNT` | `THREE` |
-| 类内私有字段 | `#camelCase`；仓已用 `private` 关键字则跟仓 | `#token` | `_token` |
-| 布尔变量/参数/字段/prop | `is`/`has`/`can`/`should` 前缀 | `isReady` | `active` |
-| 类型守卫（`x is T`） | `isX` / `hasX` | `isUser` | `checkUser` |
-| 缩写 | 保留规范大小写，词典见 `naming-core.md` | `URLParser`、`parseURL`、`userID` | `UrlParser`、`parseUrl`、`userId` |
-| 工厂函数 | `create*` | `createLogger` | `newLogger` |
-| 泛型参数 | 简单用 `T`，复杂用 `TPascalCase` | `T`、`TKey` | |
-| 判别联合的判别字段 | `kind`，值为小写短词 | `{ kind: 'saving' }` | `{ type: 'SAVING' }` |
-| 离散状态 | string union 或 `as const` 对象 | `'pending' \| 'paid'` | 数字 `enum` |
-| 事件处理器 | 按**动作**命名 | `saveUserData` | `handleClick` |
-| 文件名结构 | `concept[.role].ext`；`-` 分隔概念单词，`.` 分隔语义角色 | `create-user.command.ts` | `create-user-command.ts` |
-| 非组件模块文件 | `kebab-case` + 可选角色点后缀 | `user.api.ts`、`format-date.ts` | `user-api.ts`、`utils.ts`、`order.helpers.ts` |
-| 业务概念 | 同一领域边界内一个词 | `user` 全库统一 | 同一上下文 `user`/`account`/`person` 混用 |
-
-React 专属的文件名、props 见 `naming-react.md`；测试文件名与目录见 `naming-files.md`，这里不重复。
+- **Coding**：按任务读对应 references。完成判据：仓内 typecheck / lint / test 通过，且对应规则逐条满足。
+- **Review**：只找工具抓不到的问题：布尔裸名、`handleClick`、`utils`、数字枚举、概念名不一致、文件命名与仓约定不符，过深嵌套、墙式条件、单调用者包装、JSX 里的复杂表达式、复述型注释。完成判据：每条发现含 `文件:行`、依据、最小修改，按下面的顺序排。
+- **Audit**：全库审查按命名、控制流与函数、UI 与 JSX、文件组织、注释五个关注点分组，可并行扫描后合并去重；大文件的读取交给子任务，主线只收结论。完成判据：五个关注点各出结论（含「无」）。
+- **Rename**：批量重命名或改公共 API 名，用 codemod（ts-morph、ast-grep、IDE rename），不手改。同一批改完所有调用方并删除旧名，不留别名；按包分批，每批过 typecheck 再继续。
 
 ## 审查输出
 
-每条发现给：`文件:行`、问题（对应哪条规则）、最小修改。按这个顺序排：
+每条发现给：`文件:行`、依据（reference 与小节）、最小修改。按顺序：
 
-1. 可以删除的东西（死代码、单调用者包装、冗余守卫、复述型注释）。
-2. 读者负荷问题（过深嵌套、墙式条件、JSX 里求值）。
+1. 可以删除的东西：死代码、单调用者包装、冗余守卫、复述型注释。
+2. 读者负荷问题：过深嵌套、墙式条件、JSX 里求值、状态范围过大。
 3. 命名问题。
 
-不顺手做无关重构。改完运行仓内的 typecheck / lint / test 再汇报。
+不顺手做无关重构。改完运行仓内 typecheck / lint / test 再汇报。
 
-## 依赖
+## 参考
 
-本 skill 依赖以下技能的规则文件。涉及对应问题时先读再判断，不在此复制其内容，规则冲突时以它们为准：
+规则冲突时以它们为准：
 
-- `typescript-best-practices/references/patterns.md` — 判别联合/branded type 是否该用、`as` 与类型守卫的正确性。涉及类型建模判断时先读。
-- `principle-type-system-discipline/SKILL.md` — 类型建模原则，上一条的依据。涉及「怎么建模」而非「怎么命名」时先读。
-- `react-best-practices/SKILL.md` — 渲染性能、hooks 依赖与订阅。涉及 React 渲染行为时先读。
+- `typescript-best-practices/references/patterns.md`：判别联合、branded type 是否该用，`as` 与类型守卫的正确性。
+- `react-best-practices/SKILL.md`：渲染性能、hooks 依赖与订阅。涉及 React 渲染行为时先读。

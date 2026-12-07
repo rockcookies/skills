@@ -97,7 +97,7 @@ export const dependencies: Dependencies = {
     'technical-writing-zh': { skills: ['unslop', 'technical-writing'] },
     'skill-evolution': { skills: ['writing-for-agents'] },
     'web-code-style': {
-      skills: ['typescript-best-practices', 'principle-type-system-discipline', 'react-best-practices'],
+      skills: ['typescript-best-practices', 'react-best-practices'],
     },
 
     // 熵审查：entropy.mjs 的 discover() 运行时读 24 个 principle-* 叶子（判定要有叶子 + sha），缺叶子全部降级 suspected
