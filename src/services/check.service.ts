@@ -1,5 +1,7 @@
+import { execFile } from 'node:child_process'
 import { readdir, readFile } from 'node:fs/promises'
 import { join, relative } from 'node:path'
+import { promisify } from 'node:util'
 
 import type { Dependencies, Packs, RepositoryConfig, SyncManifest } from '../types'
 import type { DuplicateNames, ItemIndex } from './dependencies.service'
@@ -8,8 +10,10 @@ import { splitFrontmatter } from '../transforms/frontmatter'
 import { normalizeEolForDigest, sha256, treeDigest } from '../utils/digest'
 import { listFilesRecursive } from '../utils/fs'
 import { buildItemIndex, resolveDependencyGraph } from './dependencies.service'
-import { SKILL_NAME_RE, resolveRequirements } from './install-commands.service'
-import { validatePackMembers } from './packs.service'
+import { SKILL_NAME_RE } from './install-commands.service'
+import { resolvePackGaps, validatePackMembers } from './packs.service'
+
+const execFileAsync = promisify(execFile)
 
 interface TreeFile {
   path: string
@@ -191,32 +195,52 @@ async function listMarkdown(root: string, kind: 'agents' | 'rules' | 'commands')
 }
 
 /**
- * D2：skill→skill 依赖环只提示不拦截——闭包解析（resolveRequirements）的 visited set
- * 对环安全终止，互引（A requires B 且 B requires A）是 dependencies.ts 里的真实运行时
- * 引用形态；按环成员集去重，避免同一环从不同起点重复报告
+ * D2：skill→skill 依赖环只提示不拦截——闭包解析的 visited set 对环安全终止，
+ * 互引是 dependencies.ts 里的真实运行时引用形态。按强连通分量（SCC，size>1）各报一条，
+ * 稠密互引图不会对每个子集环刷屏
  */
 function detectSkillCycles(dependencies: Dependencies, findings: Finding[]): void {
-  const visiting = new Set<string>()
-  const done = new Set<string>()
-  const seenCycles = new Set<string>()
-  const visit = (n: string, trail: string[]): void => {
-    if (done.has(n)) return
-    if (visiting.has(n)) {
-      const start = trail.indexOf(n)
-      const cycle = [...trail.slice(start), n]
-      const canonical = [...new Set(cycle)].toSorted().join(' | ')
-      if (!seenCycles.has(canonical)) {
-        seenCycles.add(canonical)
-        findings.push({ rule: 'D2', severity: 'warn', message: `skill dependency cycle: ${cycle.join(' -> ')}` })
+  const nodes = Object.keys(dependencies.skills)
+  const adj = new Map<string, string[]>(nodes.map((n) => [n, [...(dependencies.skills[n]?.skills ?? [])]]))
+  // Tarjan：index/lowlink/stack 找 size>1 的 SCC
+  let index = 0
+  const indices = new Map<string, number>()
+  const lowlink = new Map<string, number>()
+  const onStack = new Set<string>()
+  const stack: string[] = []
+  const strongConnect = (v: string): void => {
+    indices.set(v, index)
+    lowlink.set(v, index)
+    index += 1
+    stack.push(v)
+    onStack.add(v)
+    for (const w of adj.get(v) ?? []) {
+      if (!adj.has(w)) continue // 悬空引用留给 D1；成环只看声明表内节点
+      if (!indices.has(w)) {
+        strongConnect(w)
+        lowlink.set(v, Math.min(lowlink.get(v)!, lowlink.get(w)!))
+      } else if (onStack.has(w)) {
+        lowlink.set(v, Math.min(lowlink.get(v)!, indices.get(w)!))
       }
-      return
     }
-    visiting.add(n)
-    for (const next of dependencies.skills[n]?.skills ?? []) visit(next, [...trail, n])
-    visiting.delete(n)
-    done.add(n)
+    if (lowlink.get(v) === indices.get(v)) {
+      const scc: string[] = []
+      for (;;) {
+        const w = stack.pop()!
+        onStack.delete(w)
+        scc.push(w)
+        if (w === v) break
+      }
+      if (scc.length > 1) {
+        findings.push({
+          rule: 'D2',
+          severity: 'warn',
+          message: `skill dependency cycle: ${scc.toSorted().join(', ')}`,
+        })
+      }
+    }
   }
-  for (const n of Object.keys(dependencies.skills)) visit(n, [])
+  for (const n of nodes) if (!indices.has(n)) strongConnect(n)
 }
 
 async function readSyncManifest(path: string): Promise<SyncManifest | null> {
@@ -320,6 +344,128 @@ async function checkSyncManifests(
         }
       }
     }
+  }
+}
+
+/**
+ * I2：content/{repoKey}/{skills,agents,rules,commands}/ 下的 dest 文件若会被
+ * gitignore（含全局 excludesFile）挡掉，clone 与本机磁盘树不一致，I1 会在 CI 幻影失配。
+ * 非 git 工作区（测试 fixture）跳过。已跟踪文件 check-ignore 默认不报，只拦未入库的洞
+ */
+async function checkGitignoredDests(root: string, findings: Finding[]): Promise<void> {
+  let inside: string
+  try {
+    ;({ stdout: inside } = await execFileAsync('git', ['-C', root, 'rev-parse', '--is-inside-work-tree'], {
+      encoding: 'utf8',
+    }))
+  } catch {
+    return
+  }
+  if (inside.trim() !== 'true') return
+
+  let repoKeys: string[]
+  try {
+    repoKeys = (await readdir(join(root, 'content'), { withFileTypes: true }))
+      .filter((e) => e.isDirectory())
+      .map((e) => e.name)
+  } catch {
+    return
+  }
+
+  const kindDirs = ['skills', 'agents', 'rules', 'commands'] as const
+  const candidates: string[] = []
+  const destOf = new Map<string, string>() // rel path → dest path for finding.path
+  for (const repoKey of repoKeys) {
+    for (const kind of kindDirs) {
+      const kindRoot = join(root, 'content', repoKey, kind)
+      let entries
+      try {
+        entries = await readdir(kindRoot, { withFileTypes: true })
+      } catch {
+        continue
+      }
+      for (const entry of entries) {
+        if (kind === 'skills') {
+          if (!entry.isDirectory()) continue
+          const destRel = `content/${repoKey}/skills/${entry.name}`
+          const abs = join(kindRoot, entry.name)
+          for (const file of await listFilesRecursive(abs)) {
+            const rel = `${destRel}/${file}`
+            candidates.push(rel)
+            destOf.set(rel, destRel)
+          }
+        } else {
+          if (!entry.isFile() || !entry.name.endsWith('.md')) continue
+          const rel = `content/${repoKey}/${kind}/${entry.name}`
+          candidates.push(rel)
+          destOf.set(rel, rel)
+        }
+      }
+    }
+  }
+  if (candidates.length === 0) return
+
+  // 参数批传（不用 --stdin）：Windows 上 stdin 管道曾不收尾挂起；批大小避开命令行长度上限
+  const byDest = new Map<string, { path: string; source: string; pattern: string }[]>()
+  const chunkSize = 100
+  for (let i = 0; i < candidates.length; i += chunkSize) {
+    const chunk = candidates.slice(i, i + chunkSize)
+    let stdout = ''
+    try {
+      ;({ stdout } = await execFileAsync('git', ['-C', root, 'check-ignore', '-v', '--', ...chunk], {
+        encoding: 'utf8',
+        maxBuffer: 1 << 20,
+        timeout: 15_000,
+      }))
+    } catch (error) {
+      // 有命中 exit 0（进 try）；全未忽略 exit 1（进 catch，stdout 可能仍有内容）
+      const err = error as { code?: number; stdout?: string; killed?: boolean }
+      if (err.killed) return
+      if (err.code !== 1) continue
+      stdout = err.stdout ?? ''
+    }
+    if (!stdout.trim()) continue
+    // -v：三列 TAB（source, pattern, pathname）或 source:line:pattern<TAB>pathname
+    for (const line of stdout.split(/\r?\n/)) {
+      if (!line) continue
+      const cols = line.split('\t')
+      let source: string
+      let pattern: string
+      let pathname: string
+      if (cols.length >= 3) {
+        source = cols[0]!
+        pattern = cols[1]!
+        pathname = cols.slice(2).join('\t')
+      } else if (cols.length === 2) {
+        const left = cols[0]!
+        const colon = left.lastIndexOf(':')
+        if (colon === -1) continue
+        source = left.slice(0, colon)
+        pattern = left.slice(colon + 1)
+        pathname = cols[1]!
+      } else {
+        continue
+      }
+      pathname = pathname.split('\\').join('/')
+      const dest = destOf.get(pathname)
+      if (!dest) continue
+      const list = byDest.get(dest) ?? []
+      list.push({ path: pathname, source, pattern })
+      byDest.set(dest, list)
+    }
+  }
+  for (const [dest, hits] of [...byDest.entries()].toSorted((a, b) => (a[0] < b[0] ? -1 : 1))) {
+    const sample = hits
+      .slice(0, 3)
+      .map((h) => `${h.path} (${h.source}:${h.pattern})`)
+      .join('; ')
+    const more = hits.length > 3 ? `; …+${hits.length - 3}` : ''
+    findings.push({
+      rule: 'I2',
+      severity: 'error',
+      path: dest,
+      message: `dest file(s) ignored by git; will not enter clone: ${sample}${more}`,
+    })
   }
 }
 
@@ -509,12 +655,12 @@ export async function check(input: CheckInput): Promise<CheckResult> {
 
   detectSkillCycles(input.dependencies, findings)
 
-  // P1 pack 成员可解析；P2 pack 缺成员硬依赖只警告（保持显式清单、不自动展开的语义）
+  // P1 pack 成员可解析；P2 只看成员直接 skill 引用缺口（与 pnpm packs / resolvePackGaps 一致，不展开闭包）
   for (const message of validatePackMembers(input.packs, index, duplicates)) {
     findings.push({ rule: 'P1', severity: 'error', message })
   }
   for (const [id, pack] of Object.entries(input.packs)) {
-    for (const missing of resolveRequirements(pack.skills, input.dependencies.skills).missingSkills) {
+    for (const missing of resolvePackGaps(pack.skills, input.dependencies)) {
       findings.push({
         rule: 'P2',
         severity: 'warn',
@@ -524,6 +670,7 @@ export async function check(input: CheckInput): Promise<CheckResult> {
   }
 
   await checkSyncManifests(input.root, input.repositories, findings)
+  await checkGitignoredDests(input.root, findings)
   checkOrphans(input.repositories, skills, agents, rules, commands, findings)
 
   return { skills, agents, rules, commands, findings }

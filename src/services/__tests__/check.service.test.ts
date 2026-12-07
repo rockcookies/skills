@@ -1,3 +1,4 @@
+import { execFileSync } from 'node:child_process'
 import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -139,7 +140,7 @@ describe('check', () => {
     expect(result.findings.some((f) => f.rule === 'D1' && f.message.includes('"not-a-skill"'))).toBe(true)
   })
 
-  it('detects skill->skill dependency cycles once per cycle (D2, warn)', async () => {
+  it('detects skill->skill dependency cycles once per SCC (D2, warn)', async () => {
     const root = await createRoot()
     await writeCleanFixture(root)
     const dependencies: Dependencies = {
@@ -154,7 +155,42 @@ describe('check', () => {
     const d2 = result.findings.filter((f) => f.rule === 'D2')
     expect(d2).toHaveLength(1)
     expect(d2[0]!.severity).toBe('warn')
-    expect(d2[0]!.message).toContain('one -> two -> one')
+    expect(d2[0]!.message).toBe('skill dependency cycle: one, two')
+  })
+
+  it('collapses a triangular mutual cycle into one D2 warning', async () => {
+    const root = await createRoot()
+    await writeCleanFixture(root)
+    await writeSkill(root, join('alpha', 'skills', 'cycle-a'), 'cycle-a', 'A')
+    await writeSkill(root, join('alpha', 'skills', 'cycle-b'), 'cycle-b', 'B')
+    await writeSkill(root, join('alpha', 'skills', 'cycle-c'), 'cycle-c', 'C')
+    const dependencies: Dependencies = {
+      skills: {
+        'cycle-a': { skills: ['cycle-b'] },
+        'cycle-b': { skills: ['cycle-c'] },
+        'cycle-c': { skills: ['cycle-a'] },
+      },
+      agents: {},
+      rules: {},
+      commands: {},
+    }
+    const repositories: Record<string, RepositoryConfig> = {
+      alpha: {
+        ...fixtureRepositories.alpha!,
+        skills: [
+          ...(fixtureRepositories.alpha!.skills ?? []),
+          { source: './upstream/alpha/cycle-a/SKILL.md', name: 'cycle-a' },
+          { source: './upstream/alpha/cycle-b/SKILL.md', name: 'cycle-b' },
+          { source: './upstream/alpha/cycle-c/SKILL.md', name: 'cycle-c' },
+        ],
+      },
+    }
+
+    const result = await check(inputFor(root, { dependencies, repositories }))
+
+    const d2 = result.findings.filter((f) => f.rule === 'D2')
+    expect(d2).toHaveLength(1)
+    expect(d2[0]!.message).toBe('skill dependency cycle: cycle-a, cycle-b, cycle-c')
   })
 
   it('flags unknown pack members (P1) and warns on missing pack deps (P2)', async () => {
@@ -179,6 +215,79 @@ describe('check', () => {
     expect(p2).toHaveLength(1)
     expect(p2[0]!.message).toContain('pack "incomplete"')
     expect(p2[0]!.severity).toBe('warn')
+  })
+
+  it('P2 only reports direct pack gaps, not transitive ones', async () => {
+    const root = await createRoot()
+    await writeCleanFixture(root)
+    await writeSkill(root, join('alpha', 'skills', 'mid'), 'mid', 'Mid')
+    await writeSkill(root, join('alpha', 'skills', 'tail'), 'tail', 'Tail')
+    const dependencies: Dependencies = {
+      skills: {
+        one: { skills: ['mid'] },
+        mid: { skills: ['tail'] },
+        tail: { skills: [] },
+      },
+      agents: {},
+      rules: {},
+      commands: {},
+    }
+    const repositories: Record<string, RepositoryConfig> = {
+      alpha: {
+        ...fixtureRepositories.alpha!,
+        skills: [
+          ...(fixtureRepositories.alpha!.skills ?? []),
+          { source: './upstream/alpha/mid/SKILL.md', name: 'mid' },
+          { source: './upstream/alpha/tail/SKILL.md', name: 'tail' },
+        ],
+      },
+    }
+
+    // pack 只含 one：直接缺口只有 mid；传递闭包还会把 tail 算进去
+    const result = await check({
+      root,
+      repositories,
+      dependencies,
+      packs: { chain: { description: '', skills: ['one'] } },
+    })
+
+    const p2 = result.findings.filter((f) => f.rule === 'P2')
+    expect(p2).toHaveLength(1)
+    expect(p2[0]!.message).toContain('"mid"')
+    expect(p2[0]!.message).not.toContain('"tail"')
+  })
+
+  it(
+    'flags dest files ignored by git (I2)',
+    async () => {
+      const root = await createRoot()
+      await writeCleanFixture(root)
+      execFileSync('git', ['-c', 'init.defaultBranch=main', 'init'], { cwd: root, stdio: 'ignore' })
+      // 隔离全局 excludesFile，只测仓库 .gitignore
+      execFileSync('git', ['config', 'core.excludesFile', ''], { cwd: root, stdio: 'ignore' })
+      await writeFile(join(root, '.gitignore'), '*.out\n')
+      await writeFile(join(root, 'content', 'alpha', 'skills', 'one', 'fixture.out'), 'gold\n')
+
+      const result = await check(inputFor(root))
+
+      const i2 = result.findings.filter((f) => f.rule === 'I2')
+      expect(i2).toHaveLength(1)
+      expect(i2[0]!.severity).toBe('error')
+      expect(i2[0]!.path).toBe('content/alpha/skills/one')
+      expect(i2[0]!.message).toContain('fixture.out')
+      expect(i2[0]!.message).toContain('*.out')
+    },
+    15_000,
+  )
+
+  it('skips I2 outside a git worktree', async () => {
+    const root = await createRoot()
+    await writeCleanFixture(root)
+    await writeFile(join(root, 'content', 'alpha', 'skills', 'one', 'fixture.out'), 'gold\n')
+
+    const result = await check(inputFor(root))
+
+    expect(result.findings.filter((f) => f.rule === 'I2')).toEqual([])
   })
 
   it('tolerates the git line-ending phantom in SYNC.json digests (I1)', async () => {
