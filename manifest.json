@@ -142,7 +142,7 @@
         },
         {
           "name": "web-code-style",
-          "digest": "sha256:0596ab4dbd4d2cae8daaef8615ed4d8b84d27a6563025c8be564cfc6857419d6"
+          "digest": "sha256:d912ad29f632d935061ef6b60a2dd3ba02f23d68ace4478f7ffed0fc3e90c8c4"
         },
         {
           "name": "web-css-guidelines",
@@ -659,8 +659,8 @@
       "rules": [],
       "commands": [],
       "repo": "https://github.com/backnotprop/pstack",
-      "upstream_committed_sha": "0ee0b4e6e8f38209605c4c01c94259304b45fd5d",
-      "upstream_committed_at": "2026-12-06T00:24:11-05:00",
+      "upstream_committed_sha": "bbbb41f4b3545c444bbe0ffb6d67b2129af06c76",
+      "upstream_committed_at": "2026-12-06T12:07:15-05:00",
       "items_digest": "sha256:0921d2d903163ebf4075f289d59090002d77b74b29c1447f95d42cec669aecbc",
       "items_changed_at": "2026-12-06T14:10:58.486Z"
     },
