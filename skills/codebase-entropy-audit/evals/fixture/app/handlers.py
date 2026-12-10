@@ -26,3 +26,8 @@ def sync_metrics(client):
     except Exception as e:
         logging.debug(e)
         return {}  # caller treats as success
+
+
+def first_section(names):
+    from app.util import first_or_none
+    return first_or_none(names)

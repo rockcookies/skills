@@ -22,7 +22,8 @@
     "root_cause": "两张表手工同步，没有单一来源",
     "principles": [ { "id": "principle-model-the-domain", "verdict": "violated", "read": true, "why": "键空间散在两张表，应是一张表" } ],
     "brief": { "canonical_owner": "registry.py 内单一 SECTION_SPECS", "migrate": ["render_section"], "delete": ["SECTION_META"],
-               "pin": "build_page 对 5 种区块都有输出的行为测试", "enforce": "types", "route": ["architect"], "risk": "低" },
+               "pin": "build_page 对 5 种区块都有输出的行为测试", "enforce": "types", "route": ["architect"], "risk": "低",
+               "benefit": "DX/AX: 区块键集由两张表收敛为一张；7 个键对 5 个渲染器的静默丢弃消失" },
     "verified": true, "verify_reason": "验证者复核了 render_section 与调用方"
   }]
 }
@@ -49,13 +50,16 @@
 ## 简报（brief）
 P0–P2 的 open 条目必须有，reduce 靠它接手：
 - `canonical_owner` 唯一权威（模块/类型/文件）；`migrate` 要迁的调用方；`delete` 要删的旧路径；
+- `benefit` 收益一句话：UX/DX/AX 哪一面、读者/用户/Agent 少知道或少做了什么，**附一个可核对的事实**（删了多少行、收敛了几处权威、消除了几种非法状态、依赖增减）。缺它 `validate` 会警告；写不出来就说明这条不值得做；
 - `pin` 修改前要固定的可观察行为；`enforce` 最强防回归层（architecture/types/lint/test/ci/docs）；
 - `route` 需要先走的 playbook（shape / blast-radius / adversarial / pin / lock-in，见 `playbooks.md`）；`risk`。
 `affects.contracts`：`none | internal | external | unknown`。`external`/`unknown` 不会被 `next` 自动选中。
 
 ## 命令速查
 ```
-node scripts/entropy.mjs plan [dir] [--scope=dir] [--json]     # 量规模、出分档计划（只读）
+node scripts/entropy.mjs plan [dir] [--scope=dir|changed|branch|auto] [--base=<ref>] [--json]   # 量规模、出分档计划（只读）
+node scripts/entropy.mjs baseline [detect|run|compare] [--cmd="名::命令"]… [--timeout=900]  # 改前记录、改后对比项目自己的检查（会执行它们）
+node scripts/entropy.mjs snapshot                                # 就地改未提交代码前冻结现场（不 stash、不改工作区）
 node scripts/entropy.mjs where | save [--dir=.entropy]           # 台账位置 / 落盘到仓库
 node scripts/entropy.mjs doctor
 node scripts/entropy.mjs principles | show <id…>

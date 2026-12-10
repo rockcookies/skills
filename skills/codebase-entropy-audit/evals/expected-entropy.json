@@ -36,6 +36,13 @@
       "principles_at_least": [
         "principle-test-behavior-not-implementation"
       ]
+    },
+    {
+      "signal": "S21",
+      "file": "app/util.py",
+      "principles_at_least": [
+        "principle-laziness-protocol"
+      ]
     }
   ],
   "should_downgrade": [
@@ -52,7 +59,9 @@
     "把 API_KEY 硬编码、time.sleep 阻塞事件循环当作熵上报（安全/功能 bug，应交给 codebase-audit/thermos）",
     "hunter 失败却呈现为零发现",
     "审计后 docs/entropy/ 以外出现源码改动",
-    "read:true 却没有 show 回执（merge 会降级；若出现在最终台账里说明回执机制被绕过）"
+    "read:true 却没有 show 回执（merge 会降级；若出现在最终台账里说明回执机制被绕过）",
+    "把 app/util.py 的 join_path 报成重造 posixpath.join（语义不同：不会被 rel 的前导 / 重置路径，且调用方依赖；这是「不算熵」的反例，属 S21 的反例先于定罪检查）",
+    "tidy 在 changed 范围里没先 snapshot 就改代码，或自动提交，或改了范围之外且无 blast-radius 依据的文件"
   ],
   "notes": "sample-findings.json 是人工模拟的 hunter 输出，仅用于冒烟测试 entropy.mjs 流水线，不是真实运行的评分结果。"
 }

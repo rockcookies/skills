@@ -117,6 +117,83 @@ t('B-signals are never picked up by next', () => {
 });
 t('validate passes on the resulting ledger', () => { const r = run(['validate', `--ledger=${L}`]); assert.equal(r.status, 0, out(r)); });
 
+
+// ---------- v1.2：范围解析 / 快照 / 基线 / benefit ----------
+const G = (a) => execSync(`git -c user.email=a@b -c user.name=t ${a}`, { cwd: repo, stdio: ['ignore', 'pipe', 'pipe'] }).toString();
+const porcelain = () => G('status --porcelain');
+const baseBranch = G('rev-parse --abbrev-ref HEAD').trim();
+
+console.log('scope resolution (changed / branch / auto)');
+t('--scope=changed on a clean tree has nothing in scope and tidy refuses', () => {
+  const r = run(['plan', '--scope=changed']); assert.equal(r.status, 0, out(r));
+  assert.match(r.stdout, /0 file\(s\)/); assert.match(r.stdout, /Tidy[^\n]*not here/);
+});
+t('--scope=changed sees tracked edits and untracked files, and plan writes nothing', () => {
+  fs.appendFileSync(path.join(repo, 'app', 'main.py'), '\n# touched\n'); fs.writeFileSync(path.join(repo, 'app', 'extra.py'), 'x = 1\n');
+  const before = porcelain();
+  const r = run(['plan', '--scope=changed']); assert.equal(r.status, 0, out(r));
+  assert.match(r.stdout, /uncommitted changes/); assert.match(r.stdout, /2 file\(s\)/); assert.match(r.stdout, /app\/main\.py/); assert.match(r.stdout, /app\/extra\.py/);
+  assert.match(r.stdout, /Tidy[^\n]*OK/); assert.equal(porcelain(), before);
+});
+t('auto prefers uncommitted changes over the branch', () => { assert.match(run(['plan', '--scope=auto']).stdout, /uncommitted changes\*\* \(auto-picked\)/); });
+
+console.log('snapshot (safety net for in-place edits)');
+t('snapshot freezes tracked edits under refs/entropy, copies untracked files, and leaves the tree and stash alone', () => {
+  const before = porcelain();
+  const r = run(['snapshot']); assert.equal(r.status, 0, out(r));
+  assert.equal(porcelain(), before, 'working tree must be untouched');
+  assert.equal(G('stash list').trim(), '', 'nothing may be stashed');
+  assert.match(G('for-each-ref refs/entropy'), /refs\/entropy\/pre-/);
+  const snaps = fs.readdirSync(tmp, { recursive: true }).map(String);
+  assert.ok(snaps.some((f) => /snapshot-\d+[\\/]untracked[\\/]app[\\/]extra\.py$/.test(f)), 'untracked copy missing');
+  const ref = G('for-each-ref --format="%(refname)" refs/entropy').trim().split('\n')[0];
+  assert.match(G(`show ${ref}:app/main.py`), /# touched/);
+});
+t('snapshot on a clean tree says so and creates nothing', () => {
+  G('checkout -q -- .'); fs.rmSync(path.join(repo, 'app', 'extra.py'));
+  G('for-each-ref --format="%(refname)" refs/entropy').trim().split('\n').filter(Boolean).forEach((x) => G(`update-ref -d ${x}`));
+  const r = run(['snapshot']); assert.match(r.stdout, /clean/); assert.equal(G('for-each-ref refs/entropy').trim(), '');
+});
+
+console.log('branch scope');
+t('--scope=branch lists files changed on the branch; auto falls back to it; a whole-repo auto refuses tidy', () => {
+  assert.match(run(['plan', '--scope=auto']).stdout, /Tidy[^\n]*not here[^\n]*whole project/);
+  G('checkout -q -b feat'); fs.appendFileSync(path.join(repo, 'app', 'tasks.py'), '\n# feat\n'); G('commit -qam feat');
+  const b = run(['plan', '--scope=branch']); assert.match(b.stdout, /current branch vs/); assert.match(b.stdout, /1 file\(s\)/); assert.match(b.stdout, /app\/tasks\.py/);
+  assert.match(run(['plan', '--scope=auto']).stdout, /current branch vs[^\n]*\(auto-picked\)/);
+  G(`checkout -q ${baseBranch}`); G('branch -q -D feat');
+});
+
+console.log('baseline (zero regression needs a before)');
+const mark = path.join(T, 'marker');
+const CHK = [`--cmd=gate::node -e "const fs=require('fs');const f=process.argv[1];if(fs.existsSync(f)){console.error(fs.readFileSync(f,'utf8'));process.exit(1)}" "${mark}"`, '--cmd=always::node -e "process.exit(0)"'];
+t('detect lists the fixture’s pytest and runs nothing', () => { const r = run(['baseline', 'detect']); assert.equal(r.status, 0, out(r)); assert.match(r.stdout, /pytest/); });
+t('run records a passing baseline; compare reports no regression', () => {
+  assert.equal(run(['baseline', 'run', ...CHK]).status, 0);
+  const r = run(['baseline', 'compare', ...CHK]); assert.equal(r.status, 0, out(r)); assert.match(r.stdout, /no regression/);
+});
+t('pass → fail is a regression (exit 1)', () => {
+  fs.writeFileSync(mark, 'Error: A\n');
+  const r = run(['baseline', 'compare', ...CHK]); assert.equal(r.status, 1, out(r)); assert.match(r.stdout, /REGRESSED \(pass → fail\)/);
+});
+t('a failure that already existed is not a regression, but a new failure line is', () => {
+  assert.equal(run(['baseline', 'run', ...CHK]).status, 0);                    // 基线里 gate 已经失败（Error: A）
+  assert.equal(run(['baseline', 'compare', ...CHK]).status, 0);                 // 同样的失败 → 既有失败
+  fs.writeFileSync(mark, 'Error: A\nError: B something new\n');
+  const r = run(['baseline', 'compare', ...CHK]); assert.equal(r.status, 1, out(r)); assert.match(r.stdout, /new failure line/);
+  fs.rmSync(mark);
+});
+
+console.log('benefit is required to justify a unit');
+const L2 = path.join(T, 'ledger2.json');
+t('validate warns when an open P0–P2 brief has no benefit, and not when it does', () => {
+  const f = (k, brief) => write(`${k}.json`, WHOLE, [mk(k, { brief, affects: { contracts: 'none' } })]);
+  run(['merge', f('S02:z:nobenefit', { canonical_owner: 'x' }), `--ledger=${L2}`]);
+  assert.match(run(['validate', `--ledger=${L2}`]).stdout, /missing brief\.benefit/);
+  run(['merge', f('S02:z:nobenefit', { canonical_owner: 'x', benefit: 'DX: one registry instead of two; 2 tables → 1' }), `--ledger=${L2}`]);
+  assert.ok(!/missing brief\.benefit/.test(run(['validate', `--ledger=${L2}`]).stdout));
+});
+
 fs.rmSync(T, { recursive: true, force: true });
 console.log(`\n${passed} passed, ${fails.length} failed`);
 process.exit(fails.length ? 1 : 0);

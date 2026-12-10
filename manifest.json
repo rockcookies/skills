@@ -24,8 +24,8 @@
       "rules": [],
       "commands": [],
       "repo": "https://github.com/antfu/skills",
-      "upstream_committed_sha": "891e3274dce6202665d6ad8bf5c5e629c102f31f",
-      "upstream_committed_at": "2026-12-04T19:28:23+09:00",
+      "upstream_committed_sha": "4d26183aa3b91563455ad335ddaecd110711b59c",
+      "upstream_committed_at": "2026-12-09T15:19:37+09:00",
       "items_digest": "sha256:fc52cccd7ede773817c9874a1c31b8d5a50390b0eb8c1f2387acff32780a96c9",
       "items_changed_at": "2026-11-27T02:52:15.351Z"
     },
@@ -97,8 +97,8 @@
       "rules": [],
       "commands": [],
       "repo": "https://github.com/cursor/plugins",
-      "upstream_committed_sha": "ab87fbc2134ca71833bfb23e44ac4cb398960053",
-      "upstream_committed_at": "2026-12-05T14:25:54-08:00",
+      "upstream_committed_sha": "86f7cdeff476dad1196e2edc7137488e68b97788",
+      "upstream_committed_at": "2026-12-09T23:49:15-08:00",
       "items_digest": "sha256:4dc2095e5f4f0590abcb7d0da140da2a771125872943cd6306435a781138707d",
       "items_changed_at": "2026-12-06T13:42:37.683Z"
     },
@@ -106,7 +106,7 @@
       "skills": [
         {
           "name": "codebase-entropy-audit",
-          "digest": "sha256:fa1d44b38667961de05a6748ea3defda571efe4bd856168138905f8ac4b962f4"
+          "digest": "sha256:6d017f15c77a36129f728591bd5b07b2ed1d1f8669f465f6149d7593db874563"
         },
         {
           "name": "git-atomic-commit",
@@ -225,8 +225,8 @@
       "rules": [],
       "commands": [],
       "repo": "https://github.com/pbakaus/impeccable",
-      "upstream_committed_sha": "2c8eadfe116fd49e53ac8bc7e0b90495758335e5",
-      "upstream_committed_at": "2026-12-05T16:46:20-08:00",
+      "upstream_committed_sha": "765eaf150c11e7460129e1d30643678d6eae55b2",
+      "upstream_committed_at": "2026-12-09T23:47:58-08:00",
       "items_digest": "sha256:76366085dd073109e88b9c2bd78eeabc688290e1c060b67fe535d4e41cb4145e",
       "items_changed_at": "2026-12-04T02:07:00.769Z"
     },
@@ -266,17 +266,17 @@
         },
         {
           "name": "ip-check",
-          "digest": "sha256:45bc4ce1e09d007f6eb484d87913658be2e435918d5e80302399a0dde03b7812"
+          "digest": "sha256:0862dd605816544c9ad666cb702e15dc193827db5b74c1060d046e41b1d31af7"
         }
       ],
       "agents": [],
       "rules": [],
       "commands": [],
       "repo": "https://github.com/majiayu000/spellbook",
-      "upstream_committed_sha": "ad9384675409745830136cf0539d3146131b1082",
-      "upstream_committed_at": "2026-11-30T22:14:21+08:00",
-      "items_digest": "sha256:0e42e61521b995b239a3b608968aa81926de086cbb2a2e9c220365612c0f9a88",
-      "items_changed_at": "2026-12-01T03:17:20.541Z"
+      "upstream_committed_sha": "b076e73dc548a5893e9334f0a1dbabb2bd70a973",
+      "upstream_committed_at": "2026-12-07T12:54:30+08:00",
+      "items_digest": "sha256:405ec29984448ea2aabbd981838f38c1f597d3db3d9ed7f051dbcef0685fb50e",
+      "items_changed_at": "2026-12-10T08:23:31.460Z"
     },
     "mattpocock": {
       "skills": [
@@ -403,17 +403,17 @@
       "skills": [
         {
           "name": "playwright-cli",
-          "digest": "sha256:d37c76d5f2b27ebca4444b1665cd72f284631aa7b146bb7388a11856afd75a85"
+          "digest": "sha256:213968a59d0e0a90b0f24d74bc27a7f887177b634e9767a57b6e3df16e61be08"
         }
       ],
       "agents": [],
       "rules": [],
       "commands": [],
       "repo": "https://github.com/microsoft/playwright-cli",
-      "upstream_committed_sha": "bca79d3697a752a0b7fbfaeb09bcff18b9dab0a2",
-      "upstream_committed_at": "2026-11-30T15:36:14-07:00",
-      "items_digest": "sha256:3cd20885bdbb8166769537d13a8f08ce6c8c62edcd69d7b2cf1c7c9c2ab6fcc9",
-      "items_changed_at": "2026-11-27T02:52:15.351Z"
+      "upstream_committed_sha": "783ef86e2b59985e5af2d0056c64801266c8e0a9",
+      "upstream_committed_at": "2026-12-09T15:28:27-08:00",
+      "items_digest": "sha256:30bf758fcf69c27d90d2c573a37690125c18c1e4fdc6c0b54914908613f07b55",
+      "items_changed_at": "2026-12-10T08:23:21.798Z"
     },
     "pstack": {
       "skills": [
@@ -659,8 +659,8 @@
       "rules": [],
       "commands": [],
       "repo": "https://github.com/backnotprop/pstack",
-      "upstream_committed_sha": "bbbb41f4b3545c444bbe0ffb6d67b2129af06c76",
-      "upstream_committed_at": "2026-12-06T12:07:15-05:00",
+      "upstream_committed_sha": "c1a4e9f5775f9230341c4863b8cbf2be90d668d8",
+      "upstream_committed_at": "2026-12-10T00:09:11-05:00",
       "items_digest": "sha256:0921d2d903163ebf4075f289d59090002d77b74b29c1447f95d42cec669aecbc",
       "items_changed_at": "2026-12-06T14:10:58.486Z"
     },
@@ -1003,8 +1003,8 @@
       "rules": [],
       "commands": [],
       "repo": "https://github.com/vercel-labs/skills",
-      "upstream_committed_sha": "71e158fd4abf3aa2f1c9d51d06e83d74a1cfa862",
-      "upstream_committed_at": "2026-12-04T03:27:36Z",
+      "upstream_committed_sha": "3ca7fc7f7fa409bd3039258f06d2f0747e0dc4c5",
+      "upstream_committed_at": "2026-12-10T16:49:42+09:00",
       "items_digest": "sha256:3c33b1d6dbe7c65349efaedd4f880597d528ccbc8fda96ea520adceadbd13091",
       "items_changed_at": "2026-11-27T02:52:15.351Z"
     },
@@ -1039,8 +1039,8 @@
       "rules": [],
       "commands": [],
       "repo": "https://github.com/vercel-labs/agent-browser",
-      "upstream_committed_sha": "f5457eab66a1f086deb6a0052bad0df7003a9b96",
-      "upstream_committed_at": "2026-12-05T18:35:25-05:00",
+      "upstream_committed_sha": "fd77245d0d287c96cf6810a1ef0baa41d11cf9bb",
+      "upstream_committed_at": "2026-12-10T01:40:31-05:00",
       "items_digest": "sha256:b2af49a7216d56ed2726ced343b0ca59a133237210fc77685f26d614487f8f97",
       "items_changed_at": "2026-11-27T02:52:15.351Z"
     },

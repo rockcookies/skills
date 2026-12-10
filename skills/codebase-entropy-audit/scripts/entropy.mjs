@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 // entropy.mjs — principle 叶子发现/校验 + 熵台账 merge/validate/report。零依赖，Node >= 18。
-// 用法: node entropy.mjs <plan|where|save|principles|show|doctor|merge|validate|report|next|set|verdict|dismiss> ...
+// 用法: node entropy.mjs <plan|baseline|snapshot|where|save|principles|show|doctor|merge|validate|report|next|set|verdict|dismiss> ...
 // 约定: 带值的参数一律写成 --k=v；--root 可重复。
 // 默认不写仓库：台账放在系统临时目录；仅当仓库里已有 .entropy/ 或 docs/entropy/ 的 ledger.json，或显式 save 时才落盘到仓库。
-// 读取回执（reads.jsonl）永远写系统临时目录，不写仓库。
+// 读取回执（reads.jsonl）永远写系统临时目录，不写仓库。baseline/snapshot 的产物同样只写系统临时目录（snapshot 另在 .git 里加一个 refs/entropy/ 引用）。
 // 环境变量: ENTROPY_PRINCIPLES_ROOT（叶子目录，按系统路径分隔符可多值）、ENTROPY_PRINCIPLES_LOCK（principles.lock.json）、CODEX_HOME。
 import fs from 'node:fs';
 import os from 'node:os';
@@ -359,6 +359,7 @@ function cmdValidate() {
     if (['P0', 'P1'].includes(f.severity) && !hasObserved(f)) errs.push(`${t}: ${f.severity} needs at least one observed evidence entry`);
     if (['P0', 'P1'].includes(f.severity) && f.status !== 'resolved' && f.verified == null) warns.push(`${t}: ${f.severity} not independently verified (verified=null); the report must mark it unverified`);
     if (!/^B/.test(f.signal) && ['open', 'in-progress'].includes(f.status) && ['P0', 'P1', 'P2'].includes(f.severity) && !f.brief?.canonical_owner) warns.push(`${t}: missing brief.canonical_owner, so reduce cannot pick it up`);
+    if (!/^B/.test(f.signal) && ['open', 'in-progress'].includes(f.status) && ['P0', 'P1', 'P2'].includes(f.severity) && !f.brief?.benefit) warns.push(`${t}: missing brief.benefit (UX/DX/AX: what the reader no longer has to know, with a checkable fact); without it the change cannot be justified or reverted by the reader-load check`);
     if (['blocked', 'accepted'].includes(f.status) && !f.note) errs.push(`${t}: ${f.status} requires a note (reason / owner / exit condition)`);
     if (f.status === 'resolved' && !f.commit) warns.push(`${t}: resolved but no commit recorded`);
     const bad = (f.principles ?? []).filter((p) => BAD.includes(p.verdict));
@@ -513,9 +514,9 @@ function cmdSave() {
 // ---------- plan：用 tokei 量规模，出分档审查计划（只读，不写任何文件） ----------
 // 档位阈值是默认启发式，不是测量结果；改这里就是改档位（tiers.md 只描述语义，不写数字）。
 const TIERS = {
-  S: { name: 'quick', max: 15000, workers: 'none (inline in the main thread)', signals: 'S01–S05, S10, S11, S16–S18', verify: 'none, everything stays unverified', cover: 'largest modules by code size + probe leads, no full coverage', out: '≤10 items in the conversation' },
-  M: { name: 'standard', max: 150000, workers: '4 read-only hunters in parallel + 1 verifier per P0/P1 candidate', signals: 'S01–S20', verify: 'P0/P1 independently verified', cover: 'repo-wide search + close reading of the modules the probes point at', out: 'conversation + temporary ledger' },
-  L: { name: 'deep', max: Infinity, workers: '≤6 scouts mapping slices + 4 hunters (plus H5 on request) + verifiers', signals: 'S01–S20 (plus the B lens on request)', verify: 'P0–P2 independently verified', cover: 'close reading by slice, plus an inspected / not-inspected coverage list', out: 'conversation + temporary ledger + coverage list' },
+  S: { name: 'quick', max: 15000, workers: 'none (inline in the main thread)', signals: 'S01–S05, S10, S11, S16–S18, S21', verify: 'none, everything stays unverified', cover: 'largest modules by code size + probe leads, no full coverage', out: '≤10 items in the conversation' },
+  M: { name: 'standard', max: 150000, workers: '4 read-only hunters in parallel + 1 verifier per P0/P1 candidate', signals: 'S01–S21', verify: 'P0/P1 independently verified', cover: 'repo-wide search + close reading of the modules the probes point at', out: 'conversation + temporary ledger' },
+  L: { name: 'deep', max: Infinity, workers: '≤6 scouts mapping slices + 4 hunters (plus H5 on request) + verifiers', signals: 'S01–S21 (plus the B lens on request)', verify: 'P0–P2 independently verified', cover: 'close reading by slice, plus an inspected / not-inspected coverage list', out: 'conversation + temporary ledger + coverage list' },
 };
 const DATA_LANGS = new Set(['Markdown', 'Plain Text', 'JSON', 'YAML', 'TOML', 'SVG', 'CSV', 'XML', 'INI', 'Properties', 'Lockfile', 'Ignore', 'Autoconf']);
 const TOKEI_EXCLUDES = ['node_modules', 'vendor', 'dist', 'build', 'target', '.next', 'coverage', '*.min.js', '*.lock', 'package-lock.json',
@@ -542,9 +543,9 @@ function listFiles(dir) {
   return out;
 }
 
-function measure(scopeAbs) {
+function measure(scopeAbs, paths) { // paths: 只量这些文件（diff 范围）；缺省量整个目录
   const bin = flag('tokei') ?? process.env.TOKEI ?? 'tokei';
-  const args = ['-o', 'json', ...TOKEI_EXCLUDES.flatMap((e) => ['-e', e]), '.'];
+  const args = ['-o', 'json', ...TOKEI_EXCLUDES.flatMap((e) => ['-e', e]), ...(paths ? (paths.length ? paths : ['__no_such_path__']) : ['.'])];
   const r = spawnSync(bin, args, { cwd: scopeAbs, maxBuffer: 1 << 29 });
   if (!r.error && r.status === 0) {
     try {
@@ -559,7 +560,7 @@ function measure(scopeAbs) {
     } catch { /* 落到 fallback */ }
   }
   const files = [];
-  for (const f of listFiles(scopeAbs)) {
+  for (const f of (paths ?? listFiles(scopeAbs))) {
     const lang = EXT_LANG[path.extname(f).slice(1).toLowerCase()];
     if (!lang || /(\.min\.|\.d\.ts$|\.pb\.|_gen\.go$|\.generated\.)/.test(f)) continue;
     try { files.push({ path: f, lang, code: fs.readFileSync(path.join(scopeAbs, f), 'utf8').split('\n').filter((l) => l.trim()).length }); } catch { /* 跳过 */ }
@@ -613,12 +614,55 @@ function detectStacks(scopeAbs) {
   return out;
 }
 
+// ---------- 范围解析：changed（未提交）| branch（当前分支相对基线）| auto | <目录> ----------
+// 范围只限定"改哪里"，不限定"查哪里"：调用方、引用、契约仍要全仓检索。
+const git = (args, cwd) => { const r = spawnSync('git', args, { cwd, encoding: 'utf8', maxBuffer: 1 << 28 }); return r.status === 0 ? r.stdout : null; };
+const nul = (s_) => (s_ ?? '').split('\0').filter(Boolean);
+const NOT_SOURCE = /^(\.entropy|docs\/entropy)\//;
+function baseRef(root) {
+  const head = git(['symbolic-ref', '--quiet', '--short', 'refs/remotes/origin/HEAD'], root)?.trim();
+  for (const c of [flag('base'), head, 'origin/main', 'origin/master', 'main', 'master', 'develop']) {
+    if (c && c !== true && git(['rev-parse', '--verify', '--quiet', c], root) !== null) return c;
+  }
+  return null;
+}
+function changedFiles(root) { // 已跟踪的改动（暂存+未暂存）+ 未跟踪文件；已删除的不算
+  const all = [...nul(git(['diff', 'HEAD', '--name-only', '--diff-filter=d', '-z'], root)), ...nul(git(['ls-files', '--others', '--exclude-standard', '-z'], root))];
+  return [...new Set(all)].filter((f) => !NOT_SOURCE.test(f) && fs.existsSync(path.join(root, f)));
+}
+function branchFiles(root) {
+  const base = baseRef(root);
+  if (!base) return { base: null, files: [] };
+  const mb = git(['merge-base', 'HEAD', base], root)?.trim();
+  if (!mb) return { base, files: [] };
+  const files = nul(git(['diff', '--name-only', '--diff-filter=d', '-z', `${mb}..HEAD`], root)).filter((f) => !NOT_SOURCE.test(f) && fs.existsSync(path.join(root, f)));
+  return { base, files };
+}
+function resolveScope(root) {
+  const sc = pos[0] ?? flag('scope');
+  if (sc === 'changed') return { kind: 'changed', files: changedFiles(root) };
+  if (sc === 'branch') { const b = branchFiles(root); return { kind: 'branch', base: b.base, files: b.files }; }
+  if (sc === 'auto') {
+    const c = changedFiles(root);
+    if (c.length) return { kind: 'changed', auto: true, files: c };
+    const b = branchFiles(root);
+    if (b.files.length) return { kind: 'branch', auto: true, base: b.base, files: b.files };
+    return { kind: 'repo', auto: true, files: null };
+  }
+  return { kind: sc && sc !== true ? 'dir' : 'repo', sc: sc === true ? undefined : sc, files: null };
+}
+
 function planData() {
   const root = repoRoot();
-  const sc = pos[0] ?? flag('scope'); // 位置参数按 cwd 解析，--scope 按仓库根解析
-  const scopeAbs = !sc ? root : path.isAbsolute(sc) ? sc : pos[0] ? path.resolve(sc) : path.resolve(root, sc);
-  const rel = path.relative(root, scopeAbs).replace(/\\/g, '/');
-  const m = measure(scopeAbs);
+  const R = resolveScope(root);
+  const sc = R.sc;
+  let scopeAbs = root, rel = '', m;
+  if (R.files) m = measure(root, R.files);
+  else {
+    scopeAbs = !sc ? root : path.isAbsolute(sc) ? sc : pos[0] ? path.resolve(sc) : path.resolve(root, sc); // 位置参数按 cwd 解析，--scope 按仓库根解析
+    rel = path.relative(root, scopeAbs).replace(/\\/g, '/');
+    m = measure(scopeAbs);
+  }
   const files = m.files.map((f) => ({ ...f, path: rel ? `${rel}/${f.path}` : f.path })).filter((f) => !DATA_LANGS.has(f.lang));
   const total = files.reduce((a, f) => a + f.code, 0);
   const langs = {};
@@ -635,8 +679,13 @@ function planData() {
   if (stacks.some((s) => s.startsWith('java'))) want.push('mvn');
   if (stacks.some((s) => s.startsWith('rust'))) want.push('cargo');
   const probes = Object.fromEntries(want.map((c) => [c, have(c)]));
+  const diffScope = R.files ? { kind: R.kind, auto: !!R.auto, base: R.base ?? null, files: R.files.length, non_source: R.files.length - files.length, list: R.files.slice(0, 40) } : null;
+  const tidy = R.kind === 'repo' ? { ok: false, reason: 'whole project: pick one module with --scope=<dir> (or choose a tier) instead of changing everything at once' }
+    : R.files && !R.files.length ? { ok: false, reason: R.kind === 'branch' && !R.base ? 'no base branch found (use --base=<ref>)' : 'nothing in scope' }
+    : recommended === 'L' ? { ok: false, reason: 'scope is large (tier L): choose a tier or narrow it with --scope=<dir>' }
+    : { ok: true, reason: R.kind === 'changed' ? 'edit in place after `snapshot`; do not auto-commit' : 'one commit per unit' };
   return {
-    root, scope: rel || '.', measured_by: m.source, source_code_lines: total, files: files.length,
+    root, scope: R.files ? R.kind : (rel || '.'), diff_scope: diffScope, tidy, measured_by: m.source, source_code_lines: total, files: files.length,
     languages: Object.entries(langs).sort((a, b) => b[1] - a[1]).slice(0, 6).map(([l, c]) => ({ lang: l, code: c, pct: Math.round((c / (total || 1)) * 100) })),
     stacks, modules: mods.slice(0, 12), large_files: files.filter((f) => f.code >= 1000).sort((a, b) => b.code - a.code).slice(0, 10),
     probes, recommended, slices: recommended === 'L' ? slices : undefined,
@@ -649,7 +698,8 @@ function cmdPlan() {
   const n = (x) => x.toLocaleString('en-US');
   const o = [];
   o.push('# Audit plan (read-only · not started · nothing written)', '',
-    `- Target: \`${P.root}\`${P.scope !== '.' ? ` · scope \`${P.scope}\`` : ''}`,
+    `- Target: \`${P.root}\`${P.diff_scope ? '' : P.scope !== '.' ? ` · scope \`${P.scope}\`` : ''}`,
+    ...(P.diff_scope ? [`- Scope: **${P.diff_scope.kind === 'changed' ? 'uncommitted changes' : `current branch vs \`${P.diff_scope.base ?? '?'}\``}**${P.diff_scope.auto ? ' (auto-picked)' : ''} — ${P.diff_scope.files} file(s)${P.diff_scope.non_source ? `, ${P.diff_scope.non_source} non-source` : ''}. Scope limits where you *change*, not where you *look*: callers and references are still searched repo-wide.`, ...P.diff_scope.list.slice(0, 15).map((f) => `  - \`${f}\``)] : []),
     `- Size: **${n(P.source_code_lines)}** source lines / ${P.files} files (docs and data files excluded; measured by: ${P.measured_by})`,
     `- Languages: ${P.languages.map((l) => `${l.lang} ${l.pct}%`).join(' · ') || '—'}`,
     `- Stacks: ${P.stacks.join(' | ') || 'none detected (audit with the generic signals)'}`,
@@ -666,11 +716,132 @@ function cmdPlan() {
   o.push('', `**Recommended: ${P.recommended} ${TIERS[P.recommended].name}** (${n(P.source_code_lines)} source lines; the thresholds are default heuristics, not measurements).`);
   if (P.slices) { o.push('', '### L-tier slices', ''); P.slices.forEach((s, i) => o.push(`- Slice ${i + 1} (${n(s.code)} lines): ${s.modules.join(', ')}`)); }
   if (P.modules.length >= 8 && P.source_code_lines > 60000) o.push('', `> Many modules: you can also audit one package at a time with \`--scope=<subdir>\`, which is cheaper than a repo-wide L tier and covers more for real.`);
+  o.push('', `**Tidy (audit + in-place reduce in one go): ${P.tidy.ok ? 'OK' : 'not here'}** — ${P.tidy.reason}.`);
   o.push('', '## How to continue', '', 'Reply `S` / `M` / `L`, or run `run M [--lens=bugs] [--save]` directly. Nothing is written to the repo by default; `--save` is what puts it in `.entropy/`.');
   console.log(o.join('\n'));
 }
 
-const CMDS = { plan: cmdPlan, where: cmdWhere, save: cmdSave, principles: cmdPrinciples, show: cmdShow, doctor: cmdDoctor, merge: cmdMerge, validate: cmdValidate,
+// ---------- baseline：改动前后跑同一批检查，区分"既有失败"与"回归" ----------
+// 会执行项目自己的检查命令（tsc/lint/test/go vet/…），可能写 dist/coverage 等；结束时列出工作区新增的变化。
+const stripAnsi = (t) => t.replace(/\x1b\[[0-9;]*[A-Za-z]/g, '');
+function detectChecks(root) {
+  const names = listFiles(root);
+  const has = (n) => fs.existsSync(path.join(root, n));
+  const checks = [];
+  if (has('package.json')) {
+    let scripts = {};
+    try { scripts = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8')).scripts ?? {}; } catch { /* 无效 package.json */ }
+    const pm = has('pnpm-lock.yaml') || has('pnpm-workspace.yaml') ? 'pnpm' : has('yarn.lock') ? 'yarn' : (has('bun.lockb') || has('bun.lock')) ? 'bun' : 'npm';
+    const pick = (keys) => keys.find((k) => scripts[k]);
+    const ts = pick(['typecheck', 'type-check', 'check-types', 'tsc']);
+    if (ts) checks.push({ name: 'typecheck', cmd: `${pm} run ${ts}`, cwd: '.' });
+    else if (has('tsconfig.json')) checks.push({ name: 'typecheck', cmd: 'npx --no-install tsc --noEmit', cwd: '.' });
+    if (scripts.lint) checks.push({ name: 'lint', cmd: `${pm} run lint`, cwd: '.' });
+    if (scripts.test && !/no test specified/.test(scripts.test)) checks.push({ name: 'test', cmd: `${pm} run test`, cwd: '.' });
+  }
+  for (const d of [...new Set(names.filter((n) => n.split('/').pop() === 'go.mod').map((n) => path.dirname(n)))].slice(0, 6)) {
+    checks.push({ name: `go vet (${d})`, cmd: 'go vet ./...', cwd: d }, { name: `go test (${d})`, cmd: 'go test ./...', cwd: d });
+  }
+  if (has('Cargo.toml')) checks.push({ name: 'cargo clippy', cmd: 'cargo clippy --all-targets', cwd: '.' }, { name: 'cargo test', cmd: 'cargo test', cwd: '.' });
+  if (has('pytest.ini') || has('conftest.py') || has('tests')) checks.push({ name: 'pytest', cmd: 'python3 -m pytest -q', cwd: '.' });
+  if (has('ruff.toml') || has('.ruff.toml')) checks.push({ name: 'ruff', cmd: 'ruff check .', cwd: '.' });
+  if (has('pom.xml')) checks.push({ name: 'mvn test', cmd: 'mvn -q -B test', cwd: '.' });
+  return checks;
+}
+const wcStatus = (root) => new Set(nul(git(['status', '--porcelain', '-z'], root)));
+function runChecks(root, checks) {
+  const timeout = Number(flag('timeout', 900)) * 1000;
+  return checks.map((c) => {
+    const t0 = Date.now();
+    const r = spawnSync(c.cmd, { cwd: path.join(root, c.cwd), shell: true, encoding: 'utf8', timeout, maxBuffer: 1 << 28, env: { ...process.env, CI: '1', FORCE_COLOR: '0' } });
+    const text = stripAnsi(`${r.stdout ?? ''}\n${r.stderr ?? ''}`).split('\n').map((l) => l.trimEnd()).filter(Boolean);
+    const timedOut = r.error?.code === 'ETIMEDOUT';
+    const missing = r.error?.code === 'ENOENT' || r.status === 127;
+    const status = missing ? 'skipped' : timedOut ? 'timeout' : r.status === 0 ? 'pass' : 'fail';
+    // 失败特征行：去掉 file:line:col、耗时与路径噪声，便于前后比较（启发式，不是精确解析）
+    const norm = (l) => l.replace(/:\d+(:\d+)?/g, '').replace(/\b\d+(\.\d+)?\s?(ms|s)\b/g, '').replace(/\s+/g, ' ').trim();
+    const failures = status === 'fail' ? [...new Set(text.filter((l) => /(error|fail|panic|✗|✖|×)/i.test(l)).map(norm))].slice(0, 60) : [];
+    return { ...c, status, code: r.status, ms: Date.now() - t0, failures, tail: text.slice(-12) };
+  });
+}
+function cmdBaseline() {
+  const root = repoRoot();
+  const sub = pos[0] ?? 'detect';
+  const custom = (flags.cmd ?? []).filter((x) => x !== true).map((x) => { const i = x.indexOf('::'); return i < 0 ? { name: x, cmd: x, cwd: '.' } : { name: x.slice(0, i), cmd: x.slice(i + 2), cwd: '.' }; });
+  const checks = custom.length ? custom : detectChecks(root);
+  const bp = path.join(tmpDir(), 'baseline.json');
+  if (sub === 'detect') {
+    if (flag('json')) return console.log(JSON.stringify(checks, null, 2));
+    console.log(['# Baseline checks (detected, not run)', '', ...(checks.length ? checks.map((c) => `- ${c.name}: \`${c.cmd}\`${c.cwd !== '.' ? ` (in ${c.cwd})` : ''}`) : ['(none detected — pass --cmd="name::command" once per check, or tell the user no automated check exists and say so in the report)']),
+      '', 'Run `baseline run` BEFORE changing anything, `baseline compare` after. Checks run with CI=1 (no watch mode). Only the repo-root package.json scripts are detected; monorepo packages need `--cmd`.'].join('\n'));
+    return;
+  }
+  if (!['run', 'compare'].includes(sub)) die('usage: baseline [detect|run|compare] [--cmd="name::command"]… [--timeout=900] [--json]');
+  if (!checks.length) die('no checks detected; pass --cmd="name::command"');
+  const before = wcStatus(root);
+  const results = runChecks(root, checks);
+  const created = [...wcStatus(root)].filter((x) => !before.has(x));
+  const doc = { created: new Date().toISOString(), head: git(['rev-parse', 'HEAD'], root)?.trim() ?? null, dirty: before.size > 0, results };
+  if (sub === 'run') {
+    writeJSON(bp, doc);
+    console.log(['# Baseline recorded', '', '| Check | Status | Time |', '|---|---|---|', ...results.map((r) => `| ${r.name} | ${r.status}${r.status === 'fail' ? ` (${r.failures.length} failure lines)` : ''} | ${(r.ms / 1000).toFixed(1)}s |`),
+      '', `Pre-existing failures are recorded, not blamed on later changes. Stored at \`${bp}\`.`, ...(created.length ? ['', `! Running the checks changed the working tree: ${created.slice(0, 8).join(', ')}`] : [])].join('\n'));
+    return;
+  }
+  if (!fs.existsSync(bp)) die('no baseline.json: run `baseline run` before changing anything');
+  const base = readJSON(bp);
+  const rows = []; let bad = 0;
+  for (const r of results) {
+    const b = base.results.find((x) => x.name === r.name && x.cmd === r.cmd);
+    let verdict = 'new check (no baseline)';
+    if (b) {
+      const fresh = r.failures.filter((l) => !b.failures.includes(l));
+      if (b.status === 'pass' && r.status === 'fail') { verdict = 'REGRESSED (pass → fail)'; bad++; }
+      else if (b.status === 'pass' && r.status === 'timeout') { verdict = 'REGRESSED (pass → timeout)'; bad++; }
+      else if (b.status === 'fail' && r.status === 'fail' && fresh.length) { verdict = `REGRESSED? still failing with ${fresh.length} new failure line(s)`; bad++; }
+      else if (b.status === 'fail' && r.status === 'fail') verdict = 'still failing (same as baseline)';
+      else if (b.status === 'fail' && r.status === 'pass') verdict = 'fixed';
+      else verdict = r.status === b.status ? `unchanged (${r.status})` : `${b.status} → ${r.status}`;
+      if (verdict.startsWith('REGRESSED')) r.new_failures = fresh;
+    }
+    rows.push({ r, b, verdict });
+  }
+  writeJSON(path.join(tmpDir(), 'after.json'), { ...doc, compared_to: base.created });
+  console.log(['# Baseline vs now', '', '| Check | Before | After | Verdict |', '|---|---|---|---|',
+    ...rows.map(({ r, b, verdict }) => `| ${r.name} | ${b?.status ?? '—'} | ${r.status} | ${verdict} |`),
+    ...rows.filter(({ r }) => r.new_failures?.length || (r.status === 'fail' && bad)).flatMap(({ r }) => ['', `**${r.name}** — tail of output:`, '```', ...r.tail, '```']),
+    '', bad ? `✗ ${bad} regression(s). Not allowed: fix or roll back the unit.` : '✓ no regression against the baseline.',
+    ...(created.length ? ['', `! Running the checks changed the working tree: ${created.slice(0, 8).join(', ')}`] : []),
+    ...(base.head && base.head !== doc.head ? ['', `note: HEAD moved since the baseline (${base.head.slice(0, 8)} → ${doc.head?.slice(0, 8)}); that is expected when commits were made in between.`] : [])].join('\n'));
+  process.exit(bad ? 1 : 0);
+}
+
+// ---------- snapshot：就地改用户未提交修改之前的安全网（不改工作区、不 stash、不 reset） ----------
+function cmdSnapshot() {
+  const root = repoRoot();
+  if (git(['rev-parse', 'HEAD'], root) === null) die('needs a git repo with at least one commit');
+  const stamp = new Date().toISOString().replace(/[-:T]/g, '').slice(0, 14);
+  const hash = (git(['stash', 'create', 'entropy: pre-refactor snapshot'], root) ?? '').trim(); // 只生成提交对象，不动工作区和 stash 列表
+  const untracked = nul(git(['ls-files', '--others', '--exclude-standard', '-z'], root)).filter((f) => !NOT_SOURCE.test(f));
+  if (!hash && !untracked.length) return console.log('Working tree is clean: nothing to snapshot (this is the branch/whole-project case; use a dedicated branch or worktree instead).');
+  const dir = path.join(tmpDir(), `snapshot-${stamp}`);
+  const ref = hash ? `refs/entropy/pre-${stamp}` : null;
+  if (ref && git(['update-ref', ref, hash], root) === null) die('could not create the snapshot ref');
+  const skipped = [];
+  for (const f of untracked) {
+    const src = path.join(root, f);
+    try { if (fs.statSync(src).size > 5 << 20) { skipped.push(f); continue; } fs.mkdirSync(path.dirname(path.join(dir, 'untracked', f)), { recursive: true }); fs.copyFileSync(src, path.join(dir, 'untracked', f)); } catch { skipped.push(f); }
+  }
+  const info = { created: new Date().toISOString(), head: git(['rev-parse', 'HEAD'], root).trim(), ref, hash: hash || null, untracked_copied: untracked.length - skipped.length, untracked_dir: untracked.length ? path.join(dir, 'untracked') : null, skipped_over_5mb_or_unreadable: skipped };
+  writeJSON(path.join(dir, 'snapshot.json'), info);
+  console.log(['# Snapshot taken (working tree untouched, nothing stashed)', '',
+    ref ? `- Tracked changes (staged + unstaged) frozen at \`${ref}\` (${hash.slice(0, 10)})` : '- No tracked changes',
+    untracked.length ? `- ${info.untracked_copied} untracked file(s) copied to \`${info.untracked_dir}\`${skipped.length ? `; skipped ${skipped.length} (too big/unreadable): ${skipped.slice(0, 5).join(', ')}` : ''}` : '- No untracked files',
+    '', 'See what the refactor changed since the snapshot: ' + (ref ? `\`git diff ${ref} --stat\`` : '(none tracked)'),
+    ref ? `Restore a tracked file: \`git restore --source=${ref} --worktree -- <path>\`` : '', 'Delete the ref when done: ' + (ref ? `\`git update-ref -d ${ref}\`` : '—')].filter(Boolean).join('\n'));
+}
+
+const CMDS = { plan: cmdPlan, baseline: cmdBaseline, snapshot: cmdSnapshot, where: cmdWhere, save: cmdSave, principles: cmdPrinciples, show: cmdShow, doctor: cmdDoctor, merge: cmdMerge, validate: cmdValidate,
   report: cmdReport, next: cmdNext, set: cmdSet, verdict: cmdVerdict, dismiss: cmdDismiss };
 if (!CMDS[cmd]) die(`usage: entropy.mjs <${Object.keys(CMDS).join('|')}> ...`);
 CMDS[cmd]();

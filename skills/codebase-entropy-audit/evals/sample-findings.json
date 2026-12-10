@@ -83,7 +83,8 @@
         "route": [
           "architect"
         ],
-        "risk": "低"
+        "risk": "低",
+        "benefit": "DX/AX: 区块键集由 SECTION_BUILDERS+SECTION_META 两张表收敛为一张；7 个键对 5 个渲染器的静默丢弃消失"
       },
       "verified": true,
       "verify_reason": "已复核 render_section 与 build_page，无其它兜底"
@@ -139,7 +140,8 @@
         "route": [
           "blast-radius"
         ],
-        "risk": "中：改变失败可见性"
+        "risk": "中：改变失败可见性",
+        "benefit": "UX/DX: 失败不再被吞成空结果；调用方能区分\"没数据\"与\"出错了\"；删 2 处 except-pass"
       },
       "verified": true,
       "verify_reason": "调用方未检查返回值是否为默认内容"
@@ -199,7 +201,8 @@
         "pin": "启动后各配置项取值不变",
         "enforce": "lint",
         "route": [],
-        "risk": "低"
+        "risk": "低",
+        "benefit": "DX: MAX_RETRIES 的 3 处读取点（默认值 5 与 3 冲突）收敛为 1 个 loader"
       }
     },
     {
@@ -247,7 +250,8 @@
         "pin": "重启后 jobs 保持",
         "enforce": "ci",
         "route": [],
-        "risk": "低"
+        "risk": "低",
+        "benefit": "AX: 删除 persist/restore/upload 3 个从不执行的声明，Agent 不会再当成真实流程去复制"
       }
     },
     {
@@ -292,7 +296,8 @@
         "pin": "run_all 后状态为 done",
         "enforce": "architecture",
         "route": [],
-        "risk": "低"
+        "risk": "低",
+        "benefit": "DX: 模块级可变状态收敛为显式所有者，读者不必推演事件循环交错"
       }
     },
     {
@@ -347,7 +352,8 @@
         "route": [
           "tdd"
         ],
-        "risk": "低"
+        "risk": "低",
+        "benefit": "DX: 把永真断言换成对 5 个区块输出的行为断言，改坏行为时测试会响"
       }
     },
     {
@@ -374,6 +380,54 @@
       },
       "root_cause": "同步阻塞调用混入 async 路径",
       "principles": []
+    },
+    {
+      "key": "S21:util:first-or-none-reimplements-builtin",
+      "signal": "S21",
+      "title": "first_or_none 手写了内置的 next(iter(items), None)",
+      "severity": "P3",
+      "confidence": "high",
+      "evidence": [
+        {
+          "path": "app/util.py",
+          "line": 4,
+          "symbol": "first_or_none",
+          "kind": "observed",
+          "note": "语义与 next(iter(items), None) 一致，唯一调用方 handlers.first_section"
+        }
+      ],
+      "affects": {
+        "concept": "取首元素",
+        "callers": [
+          "app/handlers.py:first_section"
+        ],
+        "contracts": "internal"
+      },
+      "root_cause": "手写了语言内置已有的能力；顺带的 join_path 与 posixpath.join 语义不同，已按反例排除",
+      "principles": [
+        {
+          "id": "principle-laziness-protocol",
+          "verdict": "suspected",
+          "read": false,
+          "why": "未读叶子，仅标 suspected"
+        }
+      ],
+      "brief": {
+        "canonical_owner": "内置 next(iter(items), None)",
+        "migrate": [
+          "app/handlers.py:first_section"
+        ],
+        "delete": [
+          "app/util.py:first_or_none"
+        ],
+        "pin": "first_section 对空/非空输入的行为测试",
+        "enforce": "lint",
+        "route": [
+          "pin"
+        ],
+        "risk": "低",
+        "benefit": "DX/AX: 少一个自写 helper，读者不必再确认它是否等价于内置；删 5 行、迁 1 个调用方"
+      }
     }
   ]
 }
