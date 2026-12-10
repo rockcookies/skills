@@ -9,6 +9,22 @@ E plan [dir] [--scope=dir]   # 内部调用 tokei -o json，按语言/模块/大
 tokei -f <dir>               # 看单文件代码行（代码行不含注释和空行，与 wc -l 不同）
 ```
 
+## 范围与基线（tidy 用）
+```
+E plan --scope=auto            # 未提交 → 当前分支 → 整仓，自动选；输出 Tidy 行说明能否直接 tidy
+E baseline detect|run|compare  # 项目自己的检查：改前记录、改后对比；只检测根 package.json 脚本、各 go.mod 目录、Cargo/pytest/ruff/mvn
+E snapshot                     # 范围是未提交修改、要就地改之前
+```
+`baseline` 会执行项目的检查命令（CI=1，无 watch），可能产生 dist/coverage 等；它会列出运行后工作区的新增变化。monorepo 子包的检查用 `--cmd="名::命令"` 补。
+
+## 依赖与现有能力（S21 的前提，每次现查，不凭记忆）
+```
+jq '.dependencies, .devDependencies' package.json           # 或各包的 package.json；先看仓库内共享包（@repo/*、workspace:*）
+go list -m all | head -60                                   # Go：标准库（slices/maps/cmp/errors/slog）优先，再看这里
+cargo tree --depth 1                                        # Rust
+rg -n "^(export )?(const|function) (debounce|throttle|deepClone|formatBytes|sleep|retry|chunk|uniq|groupBy)" <src>   # 手写常见工具函数的线索
+```
+
 ## 通用（所有语言）
 ```
 git ls-files | xargs wc -l | sort -rn | head -40            # 候选巨型文件（S14，仅代理）

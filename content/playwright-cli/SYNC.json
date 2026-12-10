@@ -1,13 +1,13 @@
 {
-  "upstream_committed_sha": "bca79d3697a752a0b7fbfaeb09bcff18b9dab0a2",
-  "upstream_committed_at": "2026-11-30T15:36:14-07:00",
-  "items_digest": "sha256:3cd20885bdbb8166769537d13a8f08ce6c8c62edcd69d7b2cf1c7c9c2ab6fcc9",
-  "items_changed_at": "2026-11-27T02:52:15.351Z",
+  "upstream_committed_sha": "783ef86e2b59985e5af2d0056c64801266c8e0a9",
+  "upstream_committed_at": "2026-12-09T15:28:27-08:00",
+  "items_digest": "sha256:30bf758fcf69c27d90d2c573a37690125c18c1e4fdc6c0b54914908613f07b55",
+  "items_changed_at": "2026-12-10T08:23:21.798Z",
   "items": [
     {
       "kind": "skill",
       "name": "playwright-cli",
-      "digest": "sha256:d37c76d5f2b27ebca4444b1665cd72f284631aa7b146bb7388a11856afd75a85"
+      "digest": "sha256:213968a59d0e0a90b0f24d74bc27a7f887177b634e9767a57b6e3df16e61be08"
     }
   ]
 }

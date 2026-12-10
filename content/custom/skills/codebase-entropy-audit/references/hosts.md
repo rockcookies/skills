@@ -13,6 +13,7 @@
 | todo / 计划清单 | 用它列 run 阶段 | 在对话里维护一份文字清单，每阶段完成后更新 | `no-todo-tool` |
 | 参数传递 | 取技能名之后的文本 | 从用户消息里读 `plan/run M/...`；没有就走 plan | — |
 | 读取回执可写 | `E show` 正常记录 | 回执写不了（只读沙箱）→ `read` 只能自报，`merge` 会标 `read_source=self-reported` | `no-read-receipts` |
+| 项目检查可执行（`baseline`） | `E baseline run/compare` | 沙箱里没装依赖、内网/镜像装不了、检查要联网 → 记 `baseline-unavailable`，汇报写"行为未经自动检查证明"，只做靠静态证据就能证明的单元，不新增依赖 | `baseline-unavailable` |
 | 联网/拉依赖的探针 | 按 `probes.md` 跑 | 记 `meta.probes: <tool>: 跳过(原因)` | `probe-skipped:<tool>` |
 
 ## 技能目录与叶子发现

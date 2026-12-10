@@ -13,8 +13,9 @@
 | S07 | 方法逐个委托给内嵌字段的 struct；接口定义在实现旁、只有一个实现 |
 | S08 | `Bind`/`json.Unmarshal` 之后内部层层 `if x == nil`；handler 直接用 `map[string]any` |
 | S11 | `staticcheck`（U1000）、`deadcode ./...`；声明了 `Start/Stop` 却没人接线；仅测试引用 |
-| S16 | `_ = err`、`if err != nil { log; return nil }`、`recover()` 吞 panic；`defer Close()` 忽略错误通常是噪声，别当主发现 |
+| S16 | `_ = err`、`if err != nil { log; return nil }`、`recover()` 吞 panic；`fmt.Errorf("…: %v", err)` 没用 `%w` 导致错误链断掉；`defer Close()` 忽略错误通常是噪声，别当主发现 |
 | S17 | asynq/cron 任务非幂等；分布式锁无过期或续期；`os.CreateTemp` 无清理 |
+| S21 | 手写 slice/map 工具而 `slices`/`maps`/`cmp` 已有；手写 `min/max`、`errors.Join` 式聚合；已依赖 `golang.org/x/sync` 却手写 `WaitGroup+err`（errgroup）；`samber/lo` 已在依赖又自写同类函数。有意零依赖的 `pkg/*` 不算 |
 | S18 | 包级 `var`/`map` 并发读写；`go func` 没有 ctx；`sync.Mutex` 包住大段业务 |
 | S20 | `t.Skip` 无理由；唯一断言是 `err == nil`；mock 返回值与被测对象互相耦合 |
 噪声：`*.pb.go`、`*_gen.go`、`mock*`、`testdata/`。
@@ -29,8 +30,9 @@
 | S08 | `req.body as X`；Fastify 路由缺 schema；zod parse 放在内部而不是边界 |
 | S09 | `any`、`as unknown as`、`@ts-ignore`；id 全是 `string`；为不变量而设的可选字段 |
 | S11 | `knip`、`ts-prune`；声明了 module/provider 但没人注入（Nest） |
-| S16 | `catch {}`、`.catch(() => {})`、`Promise.allSettled` 结果被忽略、`safeParse` 不看 error；`?.` 链掩盖必填字段 |
+| S16 | `catch {}`、`.catch(() => {})`、只 `throw e` 的 try/catch、`Promise.allSettled` 结果被忽略、`safeParse` 不看 error；`?.` 链掩盖必填字段 |
 | S18 | 模块级 `let`/单例缓存无失效；多处写同一份 store |
+| S21 | 手写 debounce/throttle/deepClone/formatBytes/sleep/retry/chunk，而项目已依赖 `es-toolkit`/`date-fns`/`ofetch`/`ufo` 等或仓库内共享包（`@repo/*`）已有；`structuredClone`、`Array.prototype.at`、`Object.groupBy` 等内置已够用。包名只是示例：以本仓库依赖清单为准，不推荐清单外的新包 |
 | S20 | `expect(true)`；`.not.toThrow()` 当唯一断言；`vi.mock` 替掉被测模块；`snapshot -u` 无评审；`test.skip` |
 
 ## TypeScript / React（TanStack Query / zustand / antd / Tailwind …）
@@ -38,7 +40,9 @@
 |---|---|
 | S05 | 服务端数据被复制进 zustand/`useState`（应由 Query 持有）；`useEffect` 里同步 state；`queryKey` 缺影响结果的维度 |
 | S01 | 设计 token 在 CSS / TS / JSON 各一份；表单 schema 与表格列定义各写一遍字段 |
-| S13 | 组件里多个必须同步的布尔 flag；多处 `switch(type)` 渲染分支 |
+| S13 | 组件里多个必须同步的布尔 flag（`isLoading`+`isError`+`isEmpty`，应是判别联合）；多处 `switch(type)` 渲染分支 |
+| S06 | 组件里直接 `fetch`/调 SDK 并写业务规则、请求与状态散在视图里（应在 hooks/store/service，视图保持纯粹）；深层无意义的 DOM 嵌套只当线索，不单独立项 |
+| S12 | `DESIGN.md`/设计 token 文档与实际样式、组件用法不一致 |
 | S14 | 巨型组件/巨型 hooks 文件，且近期高频改动 |
 | S16 | 错误边界缺失或把所有错误渲染成空白；Query 的 `onError` 全局吞掉 |
 | S19 | 命名/目录/样式规范只在文档里，没有 eslint/stylelint 规则 |
@@ -68,7 +72,7 @@
 | S20 | `@Disabled` 无理由；`assertTrue(true)`；Mockito 把被测行为 stub 掉 |
 
 ## Rust（serde / axum / actix）— 沿用 codebase-audit 的模式
-`#[serde(rename…)]` 与前端对不上（S01）；`deny_unknown_fields` 缺失、`skip_serializing_if`/`default` 造成静默差异（S16）；`let _ = expr`、`unwrap()`、`.ok()` 丢错误（S16）；`impl X` 方法过多、文件过长（S14）；`mod` 声明了但没接线（S11）。
+`#[serde(rename…)]` 与前端对不上（S01）；`deny_unknown_fields` 缺失、`skip_serializing_if`/`default` 造成静默差异（S16）；`let _ = expr`、`unwrap()`、`.ok()` 丢错误（S16）；`impl X` 方法过多、文件过长（S14）；`mod` 声明了但没接线（S11）；手写 `Display`/`Error`/迭代器工具而 `thiserror`/`anyhow`/`itertools`/`strum` 已在依赖（S21）；本可用 `?` 的 `match`+`return Err` 或 `unwrap`（S16）。
 
 ## Monorepo 与全栈
 - 前后端同时存在时，**契约一致性**是最值得花时间的地方：两边都读，包括渲染管线——后端能产出的类型 vs 前端有没有渲染器；后端发但前端不读 / 前端读但后端不发的字段；未知类型时是崩溃、空白还是优雅降级；序列化层是否静默丢字段（注意 zod 默认是 strip，`.strict()` 才会抛）。

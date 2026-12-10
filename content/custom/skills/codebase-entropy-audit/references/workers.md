@@ -9,18 +9,19 @@
 只引用你读过全文的 principle：先 `node <skill>/scripts/entropy.mjs show <id>`（会留下回执），再写 "read": true；没读就写 suspected。没有回执的 read:true 会被 merge 降级。
 过 signals.md 里该信号的「不算熵」检查后再上报；宁少而硬。没有发现也要写出你检查了什么、没检查什么。
 ```
+**范围**：`plan --scope=changed|branch|<目录>` 时，把范围文件清单写进 brief——hunter 只在范围内文件上**开案**，但调用方、重复定义、依赖清单、外部契约仍要全仓检索；范围外的问题只在 `affects.callers` 里提及，不单独立项。
 运行方式：用宿主提供的只读子代理能力派发，brief 里写明不要编辑文件，结束后检查 `git status`；宿主不支持子代理时顺序自审，并在报告里写明未做真实并行。Worker 读的是**本地工作区**，不要用 cloud worker。
 
 ## Hunter 切片（M/L 档 4 个，按信号族分，不按目录分——熵天然跨目录；S 档由主线程内联）
 | Hunter | 信号 | 重点 |
 |---|---|---|
-| H1 authority | S01–S05, S15 | 全仓搜重复定义、键集、配置读取点、平行实现、写入者清单、扩展成本 |
+| H1 authority | S01–S05, S15, S21 | 全仓搜重复定义、键集、配置读取点、平行实现、写入者清单、扩展成本；对照清单里的依赖/标准库/共享包找重造的轮子 |
 | H2 boundary | S06–S09, S13, S14 | 依赖方向、包可见性、浅层包装、边界校验、类型形状、分支膨胀、巨型文件 |
 | H3 residue | S10, S11, S16, S17, S18 | 双轨、死代码/幽灵声明、吞错与兜底、幂等、共享可变状态 |
 | H4 enforcement | S12, S19, S20 | 文档/规则矛盾、反复纠错、本地≠CI、测试强度、关键契约有无测试 |
 | H5 bugs（仅 `--lens=bugs`） | B01–B04 | 安全基础、依赖审计输出分类、并发与资源、生产危险默认；证据与脱敏规则同上，不挂原则判定 |
 
-每个 hunter 的 brief = 前言 + 本切片信号（从 signals.md 摘录对应小节）+ `stacks.md` 里检测到的技术栈小节 + `map.md` + 探针输出路径 + 输出格式。L 档再把 `E plan` 的切片作为「重点模块」传给 hunter（跨模块搜索照旧）。S 档只覆盖 H1（S01–S05）与 H3（S10、S11、S16–S18）的信号，由主线程内联完成。
+每个 hunter 的 brief = 前言 + 本切片信号（从 signals.md 摘录对应小节）+ `stacks.md` 里检测到的技术栈小节 + `map.md` + 探针输出路径 + 输出格式。L 档再把 `E plan` 的切片作为「重点模块」传给 hunter（跨模块搜索照旧）。S 档只覆盖 H1（S01–S05、S21）与 H3（S10、S11、S16–S18）的信号，由主线程内联完成。
 
 ## Hunter 输出
 只输出 JSON：`{ "findings": [ … ] }`，每条形状同 `ledger.md` 的 findings 项（无 id；`principles[].read` 如实填）；末尾加 `"checked": ["…"], "not_checked": ["…"]`。不要自行标 `verified`。
