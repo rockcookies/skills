@@ -1,18 +1,18 @@
 {
-  "upstream_committed_sha": "6b3f0eeb78eb739953aad31009169458bb4a1509",
-  "upstream_committed_at": "2026-12-03T23:45:29+08:00",
-  "items_digest": "sha256:a36da55797199dbed459a38623846dc09eda0c2e6b4f43e4b1e29fb219c3947b",
-  "items_changed_at": "2026-12-04T02:07:02.068Z",
+  "upstream_committed_sha": "2f8342772cb4bd42625604e75f04d26f94c973d1",
+  "upstream_committed_at": "2026-12-11T19:02:52+08:00",
+  "items_digest": "sha256:4da59863d63d086fec8f45e767f56884ec5254a36043604e1c040abfb5651da8",
+  "items_changed_at": "2026-12-12T12:44:28.714Z",
   "items": [
     {
       "kind": "rule",
       "name": "anti-patterns",
-      "digest": "sha256:b7d0725f0cce7a6d1718a5e5ed0b1556042c613646f3a154ca54ee73f8fe26a5"
+      "digest": "sha256:db1cc376839cb20748ba435edbb640d0f8a87c905160e931419d704ccaacce1f"
     },
     {
       "kind": "skill",
       "name": "check",
-      "digest": "sha256:ac0d09ddfb0e6a5cddddb6225291eab6cd9b0f2b11879c80d84a5aedbec69b2c"
+      "digest": "sha256:6c79177979102d436e60bb1b2f1478d1ae253bd6b803bf75d4725444e148b956"
     },
     {
       "kind": "rule",
@@ -37,27 +37,27 @@
     {
       "kind": "skill",
       "name": "health",
-      "digest": "sha256:2c7ad7e86c17b39228f09cdfd0437bb18edb42ba6093a0767ae7cd8f306b1a57"
+      "digest": "sha256:682b6b16240d3296a5397fb34eba7cef4e68be5e108c9dc582783ea9c5eb3ca9"
     },
     {
       "kind": "skill",
       "name": "hunt",
-      "digest": "sha256:ed4608120c9994417fa26d4a8444715ac88ab025c8e94c51f4d3ed6aeda5c787"
+      "digest": "sha256:826dfaad35d70030565e51a405043ee0479c0421be644d5c6a4254cd0568db37"
     },
     {
       "kind": "skill",
       "name": "learn",
-      "digest": "sha256:561278ddb4ae8e993284b4fa4c820dbf57880aee8f63aa81f86b619e21675380"
+      "digest": "sha256:8078acd8a4ca760fd3344f0a8d411ffed6d2131e6fddc261beafd805f82e2d6a"
     },
     {
       "kind": "skill",
       "name": "read",
-      "digest": "sha256:101605b172cc0dbf7492b5f07f42b84a9901705c05c0e3df07c4dc486c5d5132"
+      "digest": "sha256:ebba5041d62ab834fb8d6cfef50e699083faca6ed53de2c0b01231e463acabe5"
     },
     {
       "kind": "skill",
       "name": "think",
-      "digest": "sha256:a7ac35376fce2d79c437384069064c46e8174715a283d329d3b281bbf6e0557b"
+      "digest": "sha256:70796e54f82f333013487d168e7a2cf90fa7ebab602a8d5a980f77564c68a15b"
     },
     {
       "kind": "skill",

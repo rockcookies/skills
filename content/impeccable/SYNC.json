@@ -1,13 +1,13 @@
 {
-  "upstream_committed_sha": "765eaf150c11e7460129e1d30643678d6eae55b2",
-  "upstream_committed_at": "2026-12-09T23:47:58-08:00",
-  "items_digest": "sha256:76366085dd073109e88b9c2bd78eeabc688290e1c060b67fe535d4e41cb4145e",
-  "items_changed_at": "2026-12-04T02:07:00.769Z",
+  "upstream_committed_sha": "d5d8b7526ed8818e8715ae446ed60dc3d949c900",
+  "upstream_committed_at": "2026-12-12T01:35:15-08:00",
+  "items_digest": "sha256:13c6570367293bda958e54b6558c7cd1f1879d783cc89f6fe274343181f486a9",
+  "items_changed_at": "2026-12-12T12:44:25.373Z",
   "items": [
     {
       "kind": "skill",
       "name": "impeccable",
-      "digest": "sha256:31ceba620dde05aaf3e9e8c16bb0bf96ad08abb7e6d04ba2332b024adfcfb174"
+      "digest": "sha256:ed4ca29e929902bfd7fa46be866d72b34ecec9123fb1d4b06b46cfb2b454f5e6"
     },
     {
       "kind": "agent",
@@ -27,7 +27,7 @@
     {
       "kind": "agent",
       "name": "impeccable-manual-edit-applier",
-      "digest": "sha256:f0e5afc1c223a017c5afd16b894b766a145fdaade79dcb71dd3360f0595253da"
+      "digest": "sha256:129d4113a8bebf34c99ac1ad57eae576aae9a88ddd93c3c72a15e0133bc8b6ff"
     },
     {
       "kind": "agent",
