@@ -97,8 +97,8 @@
       "rules": [],
       "commands": [],
       "repo": "https://github.com/cursor/plugins",
-      "upstream_committed_sha": "86f7cdeff476dad1196e2edc7137488e68b97788",
-      "upstream_committed_at": "2026-12-09T23:49:15-08:00",
+      "upstream_committed_sha": "c6a1d764ee9eb0308ee099e17c04e566c76128b9",
+      "upstream_committed_at": "2026-12-11T17:00:27-08:00",
       "items_digest": "sha256:4dc2095e5f4f0590abcb7d0da140da2a771125872943cd6306435a781138707d",
       "items_changed_at": "2026-12-06T13:42:37.683Z"
     },
@@ -197,7 +197,7 @@
       "skills": [
         {
           "name": "impeccable",
-          "digest": "sha256:31ceba620dde05aaf3e9e8c16bb0bf96ad08abb7e6d04ba2332b024adfcfb174"
+          "digest": "sha256:ed4ca29e929902bfd7fa46be866d72b34ecec9123fb1d4b06b46cfb2b454f5e6"
         }
       ],
       "agents": [
@@ -215,7 +215,7 @@
         },
         {
           "name": "impeccable-manual-edit-applier",
-          "digest": "sha256:f0e5afc1c223a017c5afd16b894b766a145fdaade79dcb71dd3360f0595253da"
+          "digest": "sha256:129d4113a8bebf34c99ac1ad57eae576aae9a88ddd93c3c72a15e0133bc8b6ff"
         },
         {
           "name": "impeccable-motion-reviewer",
@@ -225,10 +225,10 @@
       "rules": [],
       "commands": [],
       "repo": "https://github.com/pbakaus/impeccable",
-      "upstream_committed_sha": "765eaf150c11e7460129e1d30643678d6eae55b2",
-      "upstream_committed_at": "2026-12-09T23:47:58-08:00",
-      "items_digest": "sha256:76366085dd073109e88b9c2bd78eeabc688290e1c060b67fe535d4e41cb4145e",
-      "items_changed_at": "2026-12-04T02:07:00.769Z"
+      "upstream_committed_sha": "d5d8b7526ed8818e8715ae446ed60dc3d949c900",
+      "upstream_committed_at": "2026-12-12T01:35:15-08:00",
+      "items_digest": "sha256:13c6570367293bda958e54b6558c7cd1f1879d783cc89f6fe274343181f486a9",
+      "items_changed_at": "2026-12-12T12:44:25.373Z"
     },
     "lieflat-less-ai-tone": {
       "skills": [
@@ -273,8 +273,8 @@
       "rules": [],
       "commands": [],
       "repo": "https://github.com/majiayu000/spellbook",
-      "upstream_committed_sha": "b076e73dc548a5893e9334f0a1dbabb2bd70a973",
-      "upstream_committed_at": "2026-12-07T12:54:30+08:00",
+      "upstream_committed_sha": "96329c10bef1846e3277ffbbd3cef83079fdca17",
+      "upstream_committed_at": "2026-12-12T17:00:37+08:00",
       "items_digest": "sha256:405ec29984448ea2aabbd981838f38c1f597d3db3d9ed7f051dbcef0685fb50e",
       "items_changed_at": "2026-12-10T08:23:31.460Z"
     },
@@ -403,17 +403,17 @@
       "skills": [
         {
           "name": "playwright-cli",
-          "digest": "sha256:213968a59d0e0a90b0f24d74bc27a7f887177b634e9767a57b6e3df16e61be08"
+          "digest": "sha256:4ed52e4cf5895b829496e69f9e21addcef8340f8b91985efe2fbda5296be996a"
         }
       ],
       "agents": [],
       "rules": [],
       "commands": [],
       "repo": "https://github.com/microsoft/playwright-cli",
-      "upstream_committed_sha": "783ef86e2b59985e5af2d0056c64801266c8e0a9",
-      "upstream_committed_at": "2026-12-09T15:28:27-08:00",
-      "items_digest": "sha256:30bf758fcf69c27d90d2c573a37690125c18c1e4fdc6c0b54914908613f07b55",
-      "items_changed_at": "2026-12-10T08:23:21.798Z"
+      "upstream_committed_sha": "9d4d8e9a9070b2cb3438e64477b2f2674f52bce0",
+      "upstream_committed_at": "2026-12-10T14:24:02-08:00",
+      "items_digest": "sha256:ee01d2f501e03d4d39ce26d4faa4ac77d714863cd8d91e7b20805c4455f3df95",
+      "items_changed_at": "2026-12-12T12:44:21.407Z"
     },
     "pstack": {
       "skills": [
@@ -659,8 +659,8 @@
       "rules": [],
       "commands": [],
       "repo": "https://github.com/backnotprop/pstack",
-      "upstream_committed_sha": "c1a4e9f5775f9230341c4863b8cbf2be90d668d8",
-      "upstream_committed_at": "2026-12-10T00:09:11-05:00",
+      "upstream_committed_sha": "94ebba6275c36a116d99b2057deb94ae8123bcd4",
+      "upstream_committed_at": "2026-12-12T00:20:11-05:00",
       "items_digest": "sha256:0921d2d903163ebf4075f289d59090002d77b74b29c1447f95d42cec669aecbc",
       "items_changed_at": "2026-12-06T14:10:58.486Z"
     },
@@ -926,27 +926,27 @@
       "skills": [
         {
           "name": "check",
-          "digest": "sha256:ac0d09ddfb0e6a5cddddb6225291eab6cd9b0f2b11879c80d84a5aedbec69b2c"
+          "digest": "sha256:6c79177979102d436e60bb1b2f1478d1ae253bd6b803bf75d4725444e148b956"
         },
         {
           "name": "health",
-          "digest": "sha256:2c7ad7e86c17b39228f09cdfd0437bb18edb42ba6093a0767ae7cd8f306b1a57"
+          "digest": "sha256:682b6b16240d3296a5397fb34eba7cef4e68be5e108c9dc582783ea9c5eb3ca9"
         },
         {
           "name": "hunt",
-          "digest": "sha256:ed4608120c9994417fa26d4a8444715ac88ab025c8e94c51f4d3ed6aeda5c787"
+          "digest": "sha256:826dfaad35d70030565e51a405043ee0479c0421be644d5c6a4254cd0568db37"
         },
         {
           "name": "learn",
-          "digest": "sha256:561278ddb4ae8e993284b4fa4c820dbf57880aee8f63aa81f86b619e21675380"
+          "digest": "sha256:8078acd8a4ca760fd3344f0a8d411ffed6d2131e6fddc261beafd805f82e2d6a"
         },
         {
           "name": "read",
-          "digest": "sha256:101605b172cc0dbf7492b5f07f42b84a9901705c05c0e3df07c4dc486c5d5132"
+          "digest": "sha256:ebba5041d62ab834fb8d6cfef50e699083faca6ed53de2c0b01231e463acabe5"
         },
         {
           "name": "think",
-          "digest": "sha256:a7ac35376fce2d79c437384069064c46e8174715a283d329d3b281bbf6e0557b"
+          "digest": "sha256:70796e54f82f333013487d168e7a2cf90fa7ebab602a8d5a980f77564c68a15b"
         },
         {
           "name": "ui",
@@ -961,7 +961,7 @@
       "rules": [
         {
           "name": "anti-patterns",
-          "digest": "sha256:b7d0725f0cce7a6d1718a5e5ed0b1556042c613646f3a154ca54ee73f8fe26a5"
+          "digest": "sha256:db1cc376839cb20748ba435edbb640d0f8a87c905160e931419d704ccaacce1f"
         },
         {
           "name": "chinese",
@@ -986,11 +986,11 @@
       ],
       "commands": [],
       "repo": "https://github.com/tw93/Waza",
-      "pin": "v3.43.0",
-      "upstream_committed_sha": "6b3f0eeb78eb739953aad31009169458bb4a1509",
-      "upstream_committed_at": "2026-12-03T23:45:29+08:00",
-      "items_digest": "sha256:a36da55797199dbed459a38623846dc09eda0c2e6b4f43e4b1e29fb219c3947b",
-      "items_changed_at": "2026-12-04T02:07:02.068Z"
+      "pin": "v3.44.0",
+      "upstream_committed_sha": "2f8342772cb4bd42625604e75f04d26f94c973d1",
+      "upstream_committed_at": "2026-12-11T19:02:52+08:00",
+      "items_digest": "sha256:4da59863d63d086fec8f45e767f56884ec5254a36043604e1c040abfb5651da8",
+      "items_changed_at": "2026-12-12T12:44:28.714Z"
     },
     "vercel": {
       "skills": [
@@ -1003,8 +1003,8 @@
       "rules": [],
       "commands": [],
       "repo": "https://github.com/vercel-labs/skills",
-      "upstream_committed_sha": "3ca7fc7f7fa409bd3039258f06d2f0747e0dc4c5",
-      "upstream_committed_at": "2026-12-10T16:49:42+09:00",
+      "upstream_committed_sha": "d6a9216cb6f70efaec9906aa923dd4a3d4b1f5a3",
+      "upstream_committed_at": "2026-12-11T13:30:39+09:00",
       "items_digest": "sha256:3c33b1d6dbe7c65349efaedd4f880597d528ccbc8fda96ea520adceadbd13091",
       "items_changed_at": "2026-11-27T02:52:15.351Z"
     },
@@ -1012,7 +1012,7 @@
       "skills": [
         {
           "name": "react-best-practices",
-          "digest": "sha256:32260448efd515e228b1a04233adb19c56ecab3e96c7dea3630d455cefce0f7d"
+          "digest": "sha256:b1eff74105af62b6ced15bbf8c4686859e9a86b162baec99d13bb85771779624"
         },
         {
           "name": "web-design-guidelines",
@@ -1023,10 +1023,10 @@
       "rules": [],
       "commands": [],
       "repo": "https://github.com/vercel-labs/agent-skills",
-      "upstream_committed_sha": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
-      "upstream_committed_at": "2026-11-20T11:19:46-08:00",
-      "items_digest": "sha256:5803719c4f386c5ef9c779fdd234dceee6d92cf2ba4b815a0cd6c4078ab25c0d",
-      "items_changed_at": "2026-11-27T02:52:15.351Z"
+      "upstream_committed_sha": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+      "upstream_committed_at": "2026-12-11T13:33:57+01:00",
+      "items_digest": "sha256:a6077eaa3349b6baf985f2279f2e03d9623ba0f9fb1d4baa686ac848abdbd35c",
+      "items_changed_at": "2026-12-12T12:44:20.782Z"
     },
     "vercel-agent-browser": {
       "skills": [
@@ -1039,8 +1039,8 @@
       "rules": [],
       "commands": [],
       "repo": "https://github.com/vercel-labs/agent-browser",
-      "upstream_committed_sha": "fd77245d0d287c96cf6810a1ef0baa41d11cf9bb",
-      "upstream_committed_at": "2026-12-10T01:40:31-05:00",
+      "upstream_committed_sha": "8e9f220d597179f9176e1b0c99f569fd2ef40f8e",
+      "upstream_committed_at": "2026-12-11T22:11:09-08:00",
       "items_digest": "sha256:b2af49a7216d56ed2726ced343b0ca59a133237210fc77685f26d614487f8f97",
       "items_changed_at": "2026-11-27T02:52:15.351Z"
     },
