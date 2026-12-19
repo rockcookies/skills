@@ -295,6 +295,12 @@ export const repositories: Record<string, RepositoryConfig> = {
       { name: 'kami', source: './skills/kami/SKILL.md' }
     ],
   },
+  'sorrycc': {
+    url: 'https://github.com/sorrycc/skills',
+    skills: [
+      { name: 'review-like-cc', source: './skills/review-like-cc/SKILL.md' },
+    ]
+  },
   'majiayu-spellbook': {
     url: 'https://github.com/majiayu000/spellbook',
     skills: [

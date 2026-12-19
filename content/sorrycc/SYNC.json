@@ -1,0 +1,13 @@
+{
+  "upstream_committed_sha": "46dcafce7ec7a8a0ba3524a4647b370661a09465",
+  "upstream_committed_at": "2026-12-19T15:37:41+08:00",
+  "items_digest": "sha256:5e171a4ae70a3e41d6405884ae13b62d6effaa87fc196871c805500577e3b315",
+  "items_changed_at": "2026-12-19T09:08:57.383Z",
+  "items": [
+    {
+      "kind": "skill",
+      "name": "review-like-cc",
+      "digest": "sha256:30a8522a2feef8dda6ddf855b403bc5b67149ea1ae1b8ce350e217e2bfb5e54f"
+    }
+  ]
+}

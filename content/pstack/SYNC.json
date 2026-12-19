@@ -1,8 +1,8 @@
 {
-  "upstream_committed_sha": "94ebba6275c36a116d99b2057deb94ae8123bcd4",
-  "upstream_committed_at": "2026-12-12T00:20:11-05:00",
-  "items_digest": "sha256:0921d2d903163ebf4075f289d59090002d77b74b29c1447f95d42cec669aecbc",
-  "items_changed_at": "2026-12-06T14:10:58.486Z",
+  "upstream_committed_sha": "f115ac97a2e064d75975573d22354b192c0d8551",
+  "upstream_committed_at": "2026-12-19T00:45:13-05:00",
+  "items_digest": "sha256:7dccc0ff337c746475fc62d0ddee70313d5673db5188ad741e51b80177f348da",
+  "items_changed_at": "2026-12-19T08:12:35.896Z",
   "items": [
     {
       "kind": "skill",
@@ -257,7 +257,7 @@
     {
       "kind": "skill",
       "name": "setup-pstack",
-      "digest": "sha256:e75e1f9260d340d39896f23aec4ec92eca2caf12819cb631c57b7c90ddf464a1"
+      "digest": "sha256:03e95620aa42bed244384ac9885737bc7bc82ca805bd484eac612c70c53a7317"
     },
     {
       "kind": "skill",
