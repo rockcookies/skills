@@ -41,7 +41,6 @@ export const dependencies: Dependencies = {
     retro: { skills: ['writing-for-agents'] },
 
     check: { skills: ['write'] },
-    health: { skills: ['retro'] },
     learn: { skills: ['read', 'write'] },
     kami: { skills: ['write'] },
 
