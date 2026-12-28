@@ -290,7 +290,7 @@ export const repositories: Record<string, RepositoryConfig> = {
   },
   'tw93-kami': {
     url: 'https://github.com/tw93/Kami',
-    tag: 'V1.21.0',
+    tag: 'V1.22.0',
     skills: [
       { name: 'kami', source: './skills/kami/SKILL.md' }
     ],
