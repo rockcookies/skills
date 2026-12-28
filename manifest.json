@@ -44,8 +44,8 @@
       "rules": [],
       "commands": [],
       "repo": "https://github.com/anthropics/skills",
-      "upstream_committed_sha": "c82f95bc9d46711013adb11f692bcd915f559ce0",
-      "upstream_committed_at": "2026-12-04T09:28:56-08:00",
+      "upstream_committed_sha": "719bc4d770751e89b8937629f83a2f87bcdef070",
+      "upstream_committed_at": "2026-12-22T19:49:57Z",
       "items_digest": "sha256:2b26594e869cbdc1b30618cf0b1b50c0a2471620300a751de8adcb75ccfe03bb",
       "items_changed_at": "2026-11-27T02:52:15.351Z"
     },
@@ -97,8 +97,8 @@
       "rules": [],
       "commands": [],
       "repo": "https://github.com/cursor/plugins",
-      "upstream_committed_sha": "37a77f767cd0a409a746e00bff005f6a9166d218",
-      "upstream_committed_at": "2026-12-18T16:03:45-08:00",
+      "upstream_committed_sha": "3f7f415a493a0d5d42c8a178469f0146e8e7f6a1",
+      "upstream_committed_at": "2026-12-24T13:41:33+05:30",
       "items_digest": "sha256:4dc2095e5f4f0590abcb7d0da140da2a771125872943cd6306435a781138707d",
       "items_changed_at": "2026-12-06T13:42:37.683Z"
     },
@@ -197,7 +197,7 @@
       "skills": [
         {
           "name": "impeccable",
-          "digest": "sha256:8caca00b9c32a6c03178c0b3ac5e0ec883a9144b1a9975ae68fe076fd067d68b"
+          "digest": "sha256:f13b94b1849303ff88c2a1147c556952435ecf92547d9c5285d358d2898df132"
         }
       ],
       "agents": [
@@ -225,10 +225,10 @@
       "rules": [],
       "commands": [],
       "repo": "https://github.com/pbakaus/impeccable",
-      "upstream_committed_sha": "46fe6de8d5e75961bf8c950f2b6126ca9044c7a6",
-      "upstream_committed_at": "2026-12-19T00:40:54-08:00",
-      "items_digest": "sha256:52385b14fa8a5feaed2465bdec01246289c813032b9768585848c5b7bdb0a042",
-      "items_changed_at": "2026-12-19T08:12:34.585Z"
+      "upstream_committed_sha": "6e7765487e0753ba4ac7fd9cd8af6b6086e7d78a",
+      "upstream_committed_at": "2026-12-27T02:19:25+05:00",
+      "items_digest": "sha256:dd42bb18b90226839466002317e367e11124ea064e201522802dc121cab56a94",
+      "items_changed_at": "2026-12-28T01:03:58.970Z"
     },
     "lieflat-less-ai-tone": {
       "skills": [
@@ -273,8 +273,8 @@
       "rules": [],
       "commands": [],
       "repo": "https://github.com/majiayu000/spellbook",
-      "upstream_committed_sha": "992cfb32cae265e1d9f10daa32d8fe22c3235e2b",
-      "upstream_committed_at": "2026-12-18T08:43:19Z",
+      "upstream_committed_sha": "42914dca447b1c2fd72b7e093782b37adac900dd",
+      "upstream_committed_at": "2026-12-27T17:56:55+08:00",
       "items_digest": "sha256:405ec29984448ea2aabbd981838f38c1f597d3db3d9ed7f051dbcef0685fb50e",
       "items_changed_at": "2026-12-10T08:23:31.460Z"
     },
@@ -410,8 +410,8 @@
       "rules": [],
       "commands": [],
       "repo": "https://github.com/microsoft/playwright-cli",
-      "upstream_committed_sha": "d699ce8a1bab86b75e25caf3c465b821b1ca24a1",
-      "upstream_committed_at": "2026-12-17T15:22:43-08:00",
+      "upstream_committed_sha": "e21cc1fbaaff0f57dedc4e1a07f174978f729403",
+      "upstream_committed_at": "2026-12-21T14:50:24Z",
       "items_digest": "sha256:ee01d2f501e03d4d39ce26d4faa4ac77d714863cd8d91e7b20805c4455f3df95",
       "items_changed_at": "2026-12-12T12:44:21.407Z"
     },
@@ -659,8 +659,8 @@
       "rules": [],
       "commands": [],
       "repo": "https://github.com/backnotprop/pstack",
-      "upstream_committed_sha": "f115ac97a2e064d75975573d22354b192c0d8551",
-      "upstream_committed_at": "2026-12-19T00:45:13-05:00",
+      "upstream_committed_sha": "8b6f0a1f7f2bb11009816b76701f03ed5ebb56c7",
+      "upstream_committed_at": "2026-12-24T15:09:40-05:00",
       "items_digest": "sha256:7dccc0ff337c746475fc62d0ddee70313d5673db5188ad741e51b80177f348da",
       "items_changed_at": "2026-12-19T08:12:35.896Z"
     },
@@ -888,8 +888,8 @@
       "rules": [],
       "commands": [],
       "repo": "https://github.com/sorrycc/skills",
-      "upstream_committed_sha": "46dcafce7ec7a8a0ba3524a4647b370661a09465",
-      "upstream_committed_at": "2026-12-19T15:37:41+08:00",
+      "upstream_committed_sha": "2f468ca2dab9fc4b19e6d072abcc01fc34f702ba",
+      "upstream_committed_at": "2026-12-23T15:23:40+08:00",
       "items_digest": "sha256:5e171a4ae70a3e41d6405884ae13b62d6effaa87fc196871c805500577e3b315",
       "items_changed_at": "2026-12-19T09:08:57.383Z"
     },
@@ -925,52 +925,52 @@
       "skills": [
         {
           "name": "kami",
-          "digest": "sha256:55f24d2951ff3330d1cf55b0ab7003e2e8f6f25c0545e32903a60b70a0669826"
+          "digest": "sha256:66a13de97714ea84835c294ad33d70f708b0080f7384da894eb6f2c948690963"
         }
       ],
       "agents": [],
       "rules": [],
       "commands": [],
       "repo": "https://github.com/tw93/Kami",
-      "pin": "V1.21.0",
-      "upstream_committed_sha": "c75d3c7a832c0452ac59a545667f76e488f04ea8",
-      "upstream_committed_at": "2026-12-03T23:18:49+08:00",
-      "items_digest": "sha256:411268408ec49ec80f1357fb6d44a99570fbc739f3e4931d8744452740fa9cb7",
-      "items_changed_at": "2026-12-04T02:14:20.802Z"
+      "pin": "V1.22.0",
+      "upstream_committed_sha": "ebb5de6f9ddbbc19b4c3c47156868856ec403800",
+      "upstream_committed_at": "2026-12-26T07:53:09+08:00",
+      "items_digest": "sha256:c6d1d7272af11f284f7d931dc3584b80be4d5d15aeaead20fb323a46e9efb137",
+      "items_changed_at": "2026-12-28T01:04:04.371Z"
     },
     "tw93-waza": {
       "skills": [
         {
           "name": "check",
-          "digest": "sha256:6c79177979102d436e60bb1b2f1478d1ae253bd6b803bf75d4725444e148b956"
+          "digest": "sha256:74a5f523db44c2377515f0996b18fdd6c935895ef39c082b8a2d936127291c7f"
         },
         {
           "name": "health",
-          "digest": "sha256:682b6b16240d3296a5397fb34eba7cef4e68be5e108c9dc582783ea9c5eb3ca9"
+          "digest": "sha256:71f7675e855b48b86bb0af44db8bba7c6c85c2551b2d734f319a10e6933bc6ef"
         },
         {
           "name": "hunt",
-          "digest": "sha256:826dfaad35d70030565e51a405043ee0479c0421be644d5c6a4254cd0568db37"
+          "digest": "sha256:0b3169cbbe788354635b574689dfb1b738ca3615b4d13db1cfc18e24484ae489"
         },
         {
           "name": "learn",
-          "digest": "sha256:8078acd8a4ca760fd3344f0a8d411ffed6d2131e6fddc261beafd805f82e2d6a"
+          "digest": "sha256:5fdf7eadb666f98eca3a060597ce517e2e2be85507d4070ff344aa5b3b95ff6d"
         },
         {
           "name": "read",
-          "digest": "sha256:ebba5041d62ab834fb8d6cfef50e699083faca6ed53de2c0b01231e463acabe5"
+          "digest": "sha256:da4dee4de795a15c9656c5eba5dcc86e5c1cf7ab89e48bc581f7dbddcffe1a03"
         },
         {
           "name": "think",
-          "digest": "sha256:70796e54f82f333013487d168e7a2cf90fa7ebab602a8d5a980f77564c68a15b"
+          "digest": "sha256:87f104c37111d1802cfdd9fc9ee04e5c87ae2f8d610d4fdb16681174b9008db6"
         },
         {
           "name": "ui",
-          "digest": "sha256:5ff76e2d0c2b1f829d497bc650bca7837d77dc8bb90b5c6264b6bbd43cbd04e0"
+          "digest": "sha256:4a39b80a0f217ceb7365f48d11328eff8aacaaf00af44f35b71a6eb1419c0fa9"
         },
         {
           "name": "write",
-          "digest": "sha256:126b9226e5f7bb24fe1dd2beb418a5d2fa700ded6fdb01db06ea8f4fdaa9ae30"
+          "digest": "sha256:cef96106bbe742b638f413420753645162a8a3965a254ac18e907a5460da57b8"
         }
       ],
       "agents": [],
@@ -1002,27 +1002,27 @@
       ],
       "commands": [],
       "repo": "https://github.com/tw93/Waza",
-      "pin": "v3.44.0",
-      "upstream_committed_sha": "2f8342772cb4bd42625604e75f04d26f94c973d1",
-      "upstream_committed_at": "2026-12-11T19:02:52+08:00",
-      "items_digest": "sha256:4da59863d63d086fec8f45e767f56884ec5254a36043604e1c040abfb5651da8",
-      "items_changed_at": "2026-12-12T12:44:28.714Z"
+      "pin": "v3.45.0",
+      "upstream_committed_sha": "388e3e07fbe34bf8d083168ad3f729fa025b2666",
+      "upstream_committed_at": "2026-12-26T07:54:09+08:00",
+      "items_digest": "sha256:a9379f71b7a32e158b216bbf5a60cc37d72a0a0701b78c9d5e359af1dd8b5676",
+      "items_changed_at": "2026-12-28T01:04:03.613Z"
     },
     "vercel": {
       "skills": [
         {
           "name": "find-skills",
-          "digest": "sha256:6629e598516ac06e51467cde978018c1d963fd670c830f2379376f776c6af811"
+          "digest": "sha256:414ba6b651a11fc8c21aa5abb5f88a3b0d3fe550b3830a6eff5122bf57507ecf"
         }
       ],
       "agents": [],
       "rules": [],
       "commands": [],
       "repo": "https://github.com/vercel-labs/skills",
-      "upstream_committed_sha": "97dc068369c333513f644050f39315cb745d73d4",
-      "upstream_committed_at": "2026-12-17T14:11:03+09:00",
-      "items_digest": "sha256:ffce60d1f36558e60c29c4664cc542a70fb893596a47b1043535fa1c16ab7dcc",
-      "items_changed_at": "2026-12-19T08:12:30.349Z"
+      "upstream_committed_sha": "cf40f6eb937e8ec9212250622e95d59b276f6802",
+      "upstream_committed_at": "2026-12-23T15:25:25+09:00",
+      "items_digest": "sha256:327f38a43ddc1e42dc7b6706970f47f164aeaa93cc130b1f7619779a98aad039",
+      "items_changed_at": "2026-12-28T01:03:50.565Z"
     },
     "vercel-agent": {
       "skills": [
@@ -1048,17 +1048,17 @@
       "skills": [
         {
           "name": "agent-browser",
-          "digest": "sha256:ed54d64e9dbc89a2e37636b325abeb704464fefffefc07ed7938208b046508ef"
+          "digest": "sha256:6ed179182862852ce654f946dba4882b0f764f3ea1c973d562d6d9c90a08c410"
         }
       ],
       "agents": [],
       "rules": [],
       "commands": [],
       "repo": "https://github.com/vercel-labs/agent-browser",
-      "upstream_committed_sha": "bc164e7293773c52daa7444d79984543099a5c2f",
-      "upstream_committed_at": "2026-12-19T03:26:52-05:00",
-      "items_digest": "sha256:b2af49a7216d56ed2726ced343b0ca59a133237210fc77685f26d614487f8f97",
-      "items_changed_at": "2026-11-27T02:52:15.351Z"
+      "upstream_committed_sha": "e461e8e92fc8b90d1952259f52b0351045ee6594",
+      "upstream_committed_at": "2026-12-25T21:45:02-05:00",
+      "items_digest": "sha256:161660d065d088143d52546d6a6dfb0d59707ba7b63eb72c4673427dd83e464b",
+      "items_changed_at": "2026-12-28T01:03:51.039Z"
     },
     "vuejs-ai": {
       "skills": [

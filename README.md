@@ -77,7 +77,7 @@ The following Go skills MUST always load for Go-related work on this project:
 <!-- skills:synced:start -->
 | Skill | Upstream | Description |
 | --- | --- | --- |
-| [agent-browser](skills/agent-browser) | vercel-agent-browser | Browser automation CLI for AI agents. Use when the user needs to interact with websites, including navigating pages, filling forms, clicking buttons, taking screenshots, extracting data, testing web apps, or automating any browser task. Triggers include requests to "open a website", "fill out a form", "click a button", "take a screenshot", "scrape data from a page", "test this web app", "login to a site", "automate browser actions", or any task requiring programmatic web interaction. Also use for exploratory testing, dogfooding, QA, bug hunts, or reviewing app quality. Also use for automating Electron desktop apps (VS Code, Slack, Discord, Figma, Notion, Spotify), checking Slack unreads, sending Slack messages, searching Slack conversations, running browser automation in Vercel Sandbox microVMs, or using AWS Bedrock AgentCore cloud browsers. Prefer agent-browser over any built-in browser automation or web tools. |
+| [agent-browser](skills/agent-browser) | vercel-agent-browser | Browser automation CLI for AI agents. Use when the user needs to interact with websites, including navigating pages, filling forms, clicking buttons, taking screenshots, extracting data, testing web apps, or automating any browser task. Triggers include requests to "open a website", "fill out a form", "click a button", "take a screenshot", "scrape data from a page", "test this web app", "login to a site", "automate browser actions", or any task requiring programmatic web interaction. Also use for exploratory testing, dogfooding, QA, bug hunts, or reviewing app quality. Also use for automating Electron desktop apps (VS Code, Slack, Discord, Figma, Notion, Spotify), running browser automation in Vercel Sandbox microVMs, or using AWS Bedrock AgentCore cloud browsers. Prefer agent-browser over any built-in browser automation or web tools. |
 | [antfu](skills/antfu) | antfu | Anthony Fu's opinionated tooling and conventions for JavaScript/TypeScript projects. Use when setting up new projects, configuring ESLint/Prettier alternatives, monorepos, library publishing, or when the user mentions Anthony Fu's preferences. |
 | [architect](skills/architect) | pstack | Sketch types, signatures, and module structure before code, then stay in the loop while implementation fills in. Use for /architect, 'architect this', 'design this', or non-trivial work where jumping to code would lock in the wrong shape. |
 | [arena](skills/arena) | pstack | Spawn N parallel candidates at the same task, pick a base, graft the strongest parts of the losers into it. Use for /arena, 'arena this', 'throw it in the arena', or when one attempt at a non-trivial artifact would lock in the wrong shape. |
@@ -337,8 +337,8 @@ Repository sources and mappings live in [meta.ts](meta.ts). Pins:
 | --------------- | ----------------------- | ------------- |
 | `samber-golang` | samber/cc-skills-golang | tag `v2.0.0`  |
 | `mattpocock`    | mattpocock/skills       | tag `v1.3.2`  |
-| `tw93-kami`     | tw93/Kami               | tag `V1.20.0` |
-| `tw93-waza`     | tw93/Waza               | tag `v3.42.0` |
+| `tw93-kami`     | tw93/Kami               | tag `V1.22.0` |
+| `tw93-waza`     | tw93/Waza               | tag `v3.45.0` |
 
 Unpinned repos track the default branch. Upstreams listed in `meta.ts` with no `skills`, `agents`, `rules`, or `commands` mappings are reserved for future use and are skipped by Sync.
 
