@@ -1,13 +1,13 @@
 {
-  "upstream_committed_sha": "bc164e7293773c52daa7444d79984543099a5c2f",
-  "upstream_committed_at": "2026-12-19T03:26:52-05:00",
-  "items_digest": "sha256:b2af49a7216d56ed2726ced343b0ca59a133237210fc77685f26d614487f8f97",
-  "items_changed_at": "2026-11-27T02:52:15.351Z",
+  "upstream_committed_sha": "e461e8e92fc8b90d1952259f52b0351045ee6594",
+  "upstream_committed_at": "2026-12-25T21:45:02-05:00",
+  "items_digest": "sha256:161660d065d088143d52546d6a6dfb0d59707ba7b63eb72c4673427dd83e464b",
+  "items_changed_at": "2026-12-28T01:03:51.039Z",
   "items": [
     {
       "kind": "skill",
       "name": "agent-browser",
-      "digest": "sha256:ed54d64e9dbc89a2e37636b325abeb704464fefffefc07ed7938208b046508ef"
+      "digest": "sha256:6ed179182862852ce654f946dba4882b0f764f3ea1c973d562d6d9c90a08c410"
     }
   ]
 }

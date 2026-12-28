@@ -1,13 +1,13 @@
 {
-  "upstream_committed_sha": "97dc068369c333513f644050f39315cb745d73d4",
-  "upstream_committed_at": "2026-12-17T14:11:03+09:00",
-  "items_digest": "sha256:ffce60d1f36558e60c29c4664cc542a70fb893596a47b1043535fa1c16ab7dcc",
-  "items_changed_at": "2026-12-19T08:12:30.349Z",
+  "upstream_committed_sha": "cf40f6eb937e8ec9212250622e95d59b276f6802",
+  "upstream_committed_at": "2026-12-23T15:25:25+09:00",
+  "items_digest": "sha256:327f38a43ddc1e42dc7b6706970f47f164aeaa93cc130b1f7619779a98aad039",
+  "items_changed_at": "2026-12-28T01:03:50.565Z",
   "items": [
     {
       "kind": "skill",
       "name": "find-skills",
-      "digest": "sha256:6629e598516ac06e51467cde978018c1d963fd670c830f2379376f776c6af811"
+      "digest": "sha256:414ba6b651a11fc8c21aa5abb5f88a3b0d3fe550b3830a6eff5122bf57507ecf"
     }
   ]
 }
